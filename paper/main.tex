@@ -1,0 +1,1329 @@
+% This file uses only the standard AMS and LaTeX packages listed below.
+% The bibliography is embedded. No shell escape or external data files are required.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[textwidth=150mm,textheight=228mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Integral zero-sum identities in rank three and periodicity of incidence thresholds},pdfauthor={}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\charac}{\operatorname{char}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\repo}{https://github.com/wanli1145/davenport-c5}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\title[Integral zero-sum identities and incidence thresholds]{Integral zero-sum identities in rank three\\ and periodicity of incidence thresholds}
+\date{Research draft, 15 December 2026}
+\subjclass[2020]{Primary 11B75. Secondary 11P70, 05D05, 20K01}
+\keywords{Davenport constant, zero-sum sequence, incidence identity, finite abelian group, polynomial method}
+\begin{abstract}
+We give a computer-assisted proof that every sequence of $5t+13$ elements
+of $C_5^3$ admits an integral zero-sum incidence identity of degree $t$.
+This yields the Davenport constant of
+$C_{5p^a}\oplus C_{5p^b}\oplus C_{5p^c}$ for primes $p\ne5$ and
+$0\le a\le b\le c$. The finite step uses covers by at most seven
+zero-sum sets. In every positive degree the largest minimum total absolute weight
+at this length is exactly $2^{t+2}-1$. For each $m\ge2$ an explicit sequence in $C_m^3$ of length
+$m(t+3)-2$ attains this same minimum.
+We also prove a periodicity theorem independent of the computation.
+For a finite abelian group of exponent $mq$, let $q$ be the full
+characteristic part of the exponent, with $q=1$ in characteristic zero.
+We compress two Hamming layers to show that the degree-$t$ incidence
+threshold over the field is eventually $mt$ plus a function of $t$
+modulo $q$. In characteristic two we obtain the exact threshold
+$2m(h+1)+r$ on $C_{2m}$ in degree $2h+r$ for odd $m>1$ and $r=0,1$.
+Here the correction has least period two.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $C_n=\ZZ/n\ZZ$, with $C_1$ trivial. For a finite abelian group $G$
+written additively, let $D(G)$ be the least length forcing a nonempty
+zero-sum subsequence. Throughout, equal entries at different positions
+are distinguished. For $G=\bigoplus_{i=1}^d C_{n_i}$ with
+$n_1\mid\cdots\mid n_d$, the sequence formed by taking $n_i-1$ copies of
+each standard generator shows that
+\[
+ D(G)\ \ge\ D^*(G):=1+\sum_{i=1}^d(n_i-1).
+\]
+The question of equality in rank three is a longstanding problem
+in zero-sum theory \cite[Conjecture~3.5]{GG}. In higher rank there are
+counterexamples even for equal cyclic factors. For fixed rank and
+sufficiently large equal factors, Gao, Geroldinger, Wang and Zeng
+\cite[Theorems~1.1 and~1.2]{GGWZ} obtain equality. Our application
+allows three different orders.
+
+For a sequence $U=(u_i)_{i\in V}$ over $G$, write
+$\sigma(E)=\sum_{i\in E}u_i$ and
+$\cZ(U)=\{E\subseteq V:E\ne\varnothing,\ \sigma(E)=0\}$.
+Following Pop, Rad and \c{T}urca\c{s} \cite{PRT}, an $I_t$-identity
+over a commutative ring $R$ is a family $(w_E)_{E\in\cZ(U)}$ in $R$
+satisfying
+\begin{equation}\label{eq:moment}
+ \sum_{E\in\cZ(U)} w_E=1,\qquad
+ \sum_{\substack{E\in\cZ(U)\\J\subseteq E}} w_E=0
+       \quad(1\le |J|\le t).
+\end{equation}
+The degree $t$ is a nonnegative integer. An identity over $\ZZ$ is
+called integral. For a field $K$, denote by $\kappa_t(G;K)$ the least
+length at which every sequence over $G$ has such an identity over $K$.
+In particular $\kappa_0(G;K)=D(G)$. Define
+\[
+ \lambda_t(U)=\min \left\{\sum_E|w_E|:
+                 w\text{ is an integral } I_t\text{-identity on }U\right\},
+\]
+with value $+\infty$ if the family is empty.
+
+\begin{theorem}[Rank three at modulus five]\label{thm:main}
+Every sequence of $5t+13$ elements of $C_5^3$ admits an integral
+$I_t$-identity. For each $t\ge1$, the sharp norm bound is
+\[
+ \max_{U\in(C_5^3)^{5t+13}}\lambda_t(U)=2^{t+2}-1.
+\]
+For each field $K$ one has
+\[
+ \kappa_t(C_5^3;K)=\begin{cases}
+  5t+13 & \charac K\ne5,\\
+  t+13 & \charac K=5 .
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{cor}\label{cor:D}
+For every prime $p\ne5$ and all integers $0\le a\le b\le c$,
+\[
+ D(C_{5p^a}\oplus C_{5p^b}\oplus C_{5p^c})=5(p^a+p^b+p^c)-2.
+\]
+\end{cor}
+
+The case $p=5$ follows separately from the $p$-group formula.
+In particular Corollary~\ref{cor:D} gives
+$D(C_5\oplus C_{35}\oplus C_{245})=283$.
+The contribution for $p>5$ and $c>0$ cannot be obtained by
+interchanging the kernel and quotient in \cite[Corollary~C]{PRT},
+whose displayed groups have order divisible by $2$ or $3$.
+Some cases with $p=2,3$ do overlap with that corollary.
+
+\subsection{The two-position gap}
+Pop, Rad and \c{T}urca\c{s} established integral identities at length
+$m(t+3)-2$ on $C_m^3$ for $m=2,3,4$ \cite[Theorem~B]{PRT}.
+Their transfer theorem, together with their general lower bound
+for $\kappa_t$, reduces the next modulus to an upper bound on the
+quotient. A difficulty already occurs before one considers the kernel.
+The least length forcing $s$ pairwise disjoint nonempty zero-sum
+subsequences of $C_5^3$ is $5s+10$ for $s\ge2$
+\cite[Theorem~1.1]{Yiu}. The lower bound alone
+\cite[Theorem~4.1]{FS} shows that an argument requiring $t+1$
+disjoint blocks would need at least $5t+15$ positions.
+
+We compensate for the missing two positions by bounding the number
+of blocks in a uniform cover. Appending the negative of the total
+sum lets us move a deletion to any convenient position. In positive degree the
+branch without short zero sums has only three possible lengths,
+namely $19,24,29$.
+At each length we remove $t-1$ disjoint zero-sum blocks and cover
+the remaining positions exactly $r$ times by $2r+1$ proper zero-sum
+blocks, with $r\le3$. The bound on $r$ matters. Without a bound the
+covering condition is an equivalent formulation of the first-degree
+identity. The example following \cite[Lemma~5.3]{PRT} already contains
+a five-block construction of this type. We prove that seven blocks
+are sometimes necessary, by a parity obstruction valid for every
+modulus $m\ge2$. In higher degree a layer argument gives the
+exact norm. It recovers the missing mass in a signed array either
+by slicing at a single position or by exhibiting a quadratic test
+on which the top layer is forced to be negative.
+
+\subsection{Growth over arbitrary fields}
+The second main result holds without any enumeration. For a group
+of exponent $n$ and a field $K$ of characteristic $p>0$, write
+$n=mq$ with $q$ the largest power of $p$ dividing $n$. In characteristic
+zero put $q=1$ and $m=n$.
+
+\begin{theorem}[Eventual periodicity]\label{thm:period}
+For every finite abelian group $G$ and every field $K$, there are
+integers $c_0,\ldots,c_{q-1}$ such that
+\[
+ \kappa_t(G;K)=mt+c_{t\bmod q}\qquad\text{for all sufficiently large }t .
+\]
+In particular $\lim_{t\to\infty}\kappa_t(G;K)/t=m$.
+\end{theorem}
+
+For the disjoint-block invariant, eventual arithmetic progression
+was proved by Freeze and Schmid \cite{FS}. Here the interaction with
+the characteristic is essential. The proof compares layer averages
+on $n+q-1$ identical entries. It never divides by a binomial coefficient
+that vanishes in $K$. In Section~\ref{sec:mixed} we also obtain exact
+values of the incidence thresholds for the groups in
+Corollary~\ref{cor:D} along an infinite progression, starting at zero.
+The correction term really can oscillate. For odd $m>1$ and
+$\charac K=2$, Theorem~\ref{thm:cyclic} gives
+\[
+ \kappa_t(C_{2m};K)-mt=
+ \begin{cases}2m & t\text{ even},\\ m+1 & t\text{ odd}.\end{cases}
+\]
+Here compression combines with the Erd\H{o}s--Ginzburg--Ziv theorem
+to give both residue classes in every degree.
+
+\subsection{Dependencies}
+The proof of Theorem~\ref{thm:period} uses only polynomial duality
+and a determinant calculation. The computer-assisted input to
+Theorem~\ref{thm:main} is isolated in Proposition~\ref{prop:F}.
+Section~\ref{sec:odd} gives a second way of treating the listed
+representatives, and a separate construction for repeated directions
+over groups of arbitrary exponent.
+It is independent of the cover certificates but uses the same
+representative lists when applied to $C_5^3$.
+
+\section{Polynomial identities and compression}\label{sec:poly}
+
+Write $\one_E$ for the indicator vector of $E$. Evaluating monomials
+shows that \eqref{eq:moment} is equivalent to
+\begin{equation}\label{eq:evaluation}
+       \sum_E w_EP(\one_E)=P(0)\qquad(\deg P\le t).
+\end{equation}
+On the Boolean cube one may reduce $x_i^2$ to $x_i$, so it suffices to
+consider multilinear polynomials. Integral weights work in any
+commutative coefficient ring. Identities extend to longer sequences
+by giving zero weight to the other blocks.
+
+Over a field, an identity fails to exist precisely when there is
+a polynomial of degree at most $t$ equal to $1$ at $0$ and $0$ at all
+$\one_E$ for $E\in\cZ(U)$. We call this a \emph{separator}. Indeed,
+evaluation at $0$ then lies outside the span of the other evaluation
+functionals, and the converse follows by finite-dimensional duality
+\cite[Lemma~2.1]{PRT}. The threshold is finite since $(t+1)D(G)$
+terms supply $t+1$ disjoint nonempty zero-sum blocks. Assign weight
+$(-1)^{j+1}$ to the union of any $j\ge1$ of them. Every monomial of
+positive degree at most $t$ misses a block and cancels in pairs.
+
+\begin{lemma}[Interpolation on multiples, cf.\ {\cite[Proposition~4.1]{PRT}}]
+\label{lem:det}
+If $m$ is a positive integer invertible in $K$, the matrix
+$\bigl(\binom{mk}{j}\bigr)_{0\le k,j\le h}$ is invertible over $K$.
+\end{lemma}
+\begin{proof}
+Expand $(1+X)^{mk}$ in powers of $(1+X)^m-1$ with coefficients
+$\binom{k}{i}$. Taking the coefficients of $X^j$ gives a factorization
+into a lower unitriangular matrix and an upper triangular matrix with
+diagonal $m^i$. The determinant over the integers is $m^{h(h+1)/2}$.
+This proof involves no division by $j!$.
+\end{proof}
+
+To see what is missing from the usual bounds, write $G=Q\oplus H$
+with $\exp Q=m$ and $H$ the primary part for the characteristic
+(trivial in characteristic zero). Put $s=D(H)-1$ and let $D_j(Q)$
+denote the least length forcing $j$ disjoint nonempty zero sums.
+Proposition~\ref{prop:shift} below and inclusion-exclusion give
+\[
+ m(t+1)\le\kappa_t(G;K)\le\kappa_{t+s}(Q;K)
+       \le D_{t+s+1}(Q)=mt+O_G(1).
+\]
+The lower bound is proved below and the last estimate follows from
+\cite[Lemma~5.1]{FS}. When $q=1$, a long sequence has $m$ identical
+entries, so a single lift suffices to increase the degree by one.
+When $m=1$, Section~\ref{sec:mixed} gives an exact formula.
+For $m,q>1$ bounded error does not give stabilization on residue
+classes. We need a gain of $q$ degrees from $mq$ positions.
+For background on Boolean layers and modular symmetric polynomials
+see \cite{Sri}. Here we average near the two ends of the cube,
+using complementary counts to avoid noninvertible denominators.
+
+\begin{lemma}[Two-layer compression]\label{lem:compress}
+Let $n=mq$ as in Theorem~\ref{thm:period}. Suppose that $ng=0$ and
+that $U$ contains a specified set of $N=n+q-1$ entries equal
+to $g$. If $U$ admits a separator over $K$ of degree at most $t+q$,
+then deleting $n$ entries from that set leaves a sequence admitting
+a separator of degree at most $t$.
+\end{lemma}
+
+\begin{proof}
+Let $P$ be a multilinear separator for $U$. Denote the variables
+outside that set by $x$ and the $q-1$ surviving variables by $y$.
+On the Boolean cube set $k=|y|$ and define
+\begin{equation}\label{eq:layers}
+ P'(x,y)=
+ \frac{\sum_{|A|=k} P(x,\one_A)}{\binom Nk}
+ -
+ \frac{\sum_{|A|=n+k}P(x,\one_A)}{\binom N{n+k}},
+\end{equation}
+where $A$ ranges over subsets of the specified set. For $0\le i<q$,
+$\binom Ni=\binom{q-1}i=(-1)^i$ in $K$. Indeed in positive
+characteristic $(1+X)^q=1+X^q$, so that coefficients below degree
+$q$ in $(1+X)^N$ agree with those of $(1+X)^{q-1}$ and hence
+of $(1+X)^{-1}$. For $q=1$ this is just the constant coefficient.
+By symmetry both denominators in \eqref{eq:layers} are units.
+
+Both layers have the same group sum. At the origin their means are
+$1$ and $0$ respectively. A nonempty zero sum in the shortened
+sequence gives nonempty zero sums throughout both layers. Thus
+$P'$ has the required values.
+
+It remains to check the degree. Consider the product of $j$ distinct
+variables from the set in a monomial, and write $j\equiv d\pmod q$ with
+$0\le d<q$. On the second layer the omitted $q-1-k$ entries must
+avoid these $j$ positions. The mean is therefore
+\begin{equation}\label{eq:mean}
+ \frac{\binom{N-j}{q-1-k}}{\binom{N}{q-1-k}}
+ =\frac{\binom{q-1-d}{q-1-k}}{\binom{q-1}{q-1-k}}
+ =\frac{\binom{k}{d}}{\binom{q-1}{d}}\quad\text{in }K .
+\end{equation}
+For the first equality, $N-j$ is a nonnegative integer with
+remainder $q-1-d$ modulo $q$, so the same coefficient comparison
+applies. The second is an integer identity after cross multiplication.
+When $k<d$ both numerators vanish. The first layer mean agrees
+with \eqref{eq:mean} if $j<q$, by counting ordered incidences to
+obtain $\binom{k}{j}/\binom{N}{j}$. If $j\ge q$ the first mean is zero.
+
+Consequently the factor from this set vanishes for $j<q$. For $j\ge q$
+it is replaced by the negative of the elementary symmetric
+polynomial of degree $d$ in $y$, divided by $\binom{q-1}{d}$.
+Its degree has decreased by $j-d\ge q$. The outside variables
+were unchanged. This proves the lemma, including the case $q=1$
+in which no variables from the set survive.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:period}]
+Write $\kappa_t=\kappa_t(G;K)$. An element of order $m$ exists
+by the structure theorem for finite abelian groups. Repeat it
+$m(t+1)-1$ times. The possible sizes of zero-sum sets, including
+the empty set, are $mk$ for $0\le k\le t$. By Lemma~\ref{lem:det}
+a linear combination of elementary symmetric polynomials of degrees
+$0,\ldots,t$ separates the empty set. Thus $\kappa_t\ge m(t+1)$.
+
+As soon as $\kappa_t+n>|G|(n+q-2)$, any sequence of length
+$\kappa_t+n$ contains $n+q-1$ copies of some element. A separator
+of degree at most $t+q$ would contradict the definition of
+$\kappa_t$ by Lemma~\ref{lem:compress}. Hence for all sufficiently
+large $t$,
+\[
+              \kappa_{t+q}\le\kappa_t+n .
+\]
+Along each residue class modulo $q$ the integers $\kappa_t-mt$ are
+eventually nonincreasing and bounded below by $m$. They stabilize.
+\end{proof}
+
+This proves periodicity of the correction term with a period
+dividing $q$. Neither the least period nor the first index of
+stabilization is asserted. The argument only averages on the
+two specified layers, whose sizes are invertible in the field.
+
+\section{Deletion, lifting and uniform covers}\label{sec:ops}
+
+A \emph{block} is a nonempty zero-sum position set. A block over $C_m^3$
+is \emph{short} if its size is at most $m$. We use $U\setminus z$
+for deletion of one position, and $v^{[h]}$ for $h$ copies of $v$.
+
+\begin{lemma}[Moving the deleted position]\label{lem:move}
+Suppose that $S$ has sum zero and $S\setminus z$ has an integral
+$I_t$-identity of norm $L$. For every $j$ the sequence $S\setminus j$
+has such an identity of norm at most $L$.
+\end{lemma}
+
+\begin{proof}
+Regard the old blocks as proper subsets of $S$. Keep each block
+avoiding $j$. Replace every block containing $j$ by its complement
+in $S$, multiplying its weight by $(-1)^t$. These complements are
+nonempty since they contain $z$, and each has sum zero.
+For a multilinear test polynomial $P$ of degree at most $t$ in the
+remaining coordinates $x$, let $y$ denote the variable at $j$ and set
+\begin{equation}\label{eq:complement}
+ R(x,y)=(1-y)P(x)+(-1)^t yP(1-x).
+\end{equation}
+The terms of degree $t+1$ cancel because complementing the variables
+multiplies the homogeneous part of degree $t$ by $(-1)^t$.
+The new sum on $P$ is the old sum on $R$, which is $P(0)$.
+Combining repeated contributions cannot increase the norm.
+\end{proof}
+
+Equivalently, apply the complement construction of
+\cite[Lemma~2.2(3)]{PRT} to $S\setminus z\subset S$ in degree $t+1$
+and test the result on $(1-y)P(x)$. This gives the same weights.
+
+\begin{lemma}[Disjoint lift, {\cite[Lemma~2.2(2)]{PRT}}]\label{lem:lift}
+If a subsequence has an integral $I_s$-identity of norm $L$ and
+there is a block $A$ disjoint from it, their union has an integral
+$I_{s+1}$-identity of norm at most $2L+1$.
+\end{lemma}
+\begin{proof}
+Keep each $w_E$, put weight $1$ on $A$, and put weight $-w_E$ on
+$E\cup A$. For $\deg P\le s+1$, the difference
+$P(x,0_A)-P(x,1_A)$ has degree at most $s$ in $x$, since each
+surviving term involved a variable in $A$. Evaluating the difference
+by the old identity and adding $P(0,1_A)$ gives $P(0,0_A)$.
+The same construction works over any field if we omit the norm bound.
+\end{proof}
+
+\begin{lemma}[Cost of a uniform cover]\label{lem:cover}
+Let $S$ be a nonempty sequence of sum zero and $z$ one of its
+positions. Then $\lambda_1(S\setminus z)$ equals the least $2r+1$
+for which $2r+1$ proper blocks of $S$ cover each position exactly
+$r$ times. Repetitions of a block are allowed and the minimum of
+the empty family is $+\infty$.
+\end{lemma}
+\begin{proof}
+Give weight $1$ to the $r+1$ blocks avoiding $z$. Complement the
+other $r$ blocks in $S$ and give them weight $-1$. For any position
+$i\ne z$ occurring together with $z$ in $c$ blocks, each sign now
+occurs $r-c$ times at $i$. This gives an identity of norm at most
+$2r+1$.
+
+Conversely, expand each integer coefficient into unit terms of its
+sign. If there are $r$ negative terms there are $r+1$ positive
+ones. Complement each negative block in $S$. The new collection
+covers $z$ exactly $r$ times. At any other position its multiplicity
+is $r$ plus the old signed incidence sum, hence $r$. All blocks are
+proper and nonempty.
+\end{proof}
+
+\begin{cor}\label{cor:criterion}
+Let $S$ have sum zero. If we can remove $t-1$ disjoint blocks and
+cover the nonempty remainder by $2r+1$ proper blocks with constant
+multiplicity $r$, then for every deletion $z$,
+\[
+                    \lambda_t(S\setminus z)\le 2^t(r+1)-1 .
+\]
+\end{cor}
+\begin{proof}
+Delete one position in the remainder and use Lemma~\ref{lem:cover}.
+Restore the removed blocks by $t-1$ lifts, each replacing a bound $L$
+by $2L+1$. Apply
+Lemma~\ref{lem:move} to restore the specified deletion.
+\end{proof}
+
+\section{The finite assertion over \texorpdfstring{$C_5^3$}{C5 cubed}}
+\label{sec:finite}
+
+Put $Q=\FF_5^3$. In what follows a proper block of a remainder
+is required to be a proper subset of that remainder.
+
+\begin{prop}[Finite assertion]\label{prop:F}
+The following statements hold over $Q$.
+\begin{enumerate}
+\item Every sequence of length $33$ has a short block.
+\item Let $1\le t\le3$. Suppose that $S$ has length $5t+14$, has
+sum zero and has no short block. One can remove $t-1$ disjoint
+blocks so that the nonempty remainder has a cover by $2r+1$ proper
+blocks of constant multiplicity $r$, with $1\le r\le3$.
+\end{enumerate}
+\end{prop}
+
+The first assertion is known, since $\eta(C_5^3)=33$ by
+\cite[Theorem~1.7]{GHST}. Here $\eta$ is the least length forcing a
+nonempty zero sum of length at most the exponent. We also check this
+assertion directly. The second assertion is the principal finite
+input. We first give the deduction from it.
+
+\begin{prop}\label{prop:upper}
+Assuming Proposition~\ref{prop:F}, every $U$ over $Q$ of length
+$L_t=5t+13$ satisfies $\lambda_0(U)=1$ if $t=0$ and
+$\lambda_t(U)\le 2^{t+2}-1$ if $t\ge1$.
+\end{prop}
+
+\begin{proof}
+The case $t=0$ follows from $D(Q)=13$, for which a short proof
+is recalled in Lemma~\ref{lem:kernel}. For $t\ge1$, append
+$-\sigma(U)$ to obtain $S$ of sum zero. If there is a short block
+$A$ in $S$, first delete any position outside $A$. Setting aside
+$A$ leaves $L_t-|A|\ge L_{t-1}$ terms. Apply induction to these
+terms, lift across $A$ and move the deletion to the appended term.
+For $t=1$ this gives norm at most $3$. Thereafter the bound follows
+from $2(2^{t+1}-1)+1=2^{t+2}-1$.
+
+If there is no short block, then $t\le3$ by the first assertion of
+Proposition~\ref{prop:F}. Its second assertion and
+Corollary~\ref{cor:criterion} give the required bound.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:F} by exhaustive verification}
+We describe the enumeration precisely enough to specify a verifier
+without the search procedure that found the certificates. The data
+and two checkers are available in \cite{data}. The reader can ignore
+the certificate generators. We use a basis normalization and subset-sum
+updates related to those in \cite[Sections~4--5]{Yiu}. Here the
+normalization must also work at the shorter lengths.
+
+\subsubsection*{Coordinates and rank}
+Encode $(x,y,z)$ as $x+5y+25z$ with digits between $0$ and $4$.
+Add coordinates independently modulo $5$. A sequence without a short
+block omits $0$ and has multiplicities at most four. Every sequence of
+rank at most two embeds in the plane $z=0$. Starting with the empty
+word, append values from $1$ to $24$ in nondecreasing order, allowing
+repetitions, and reject precisely the extensions creating a short block.
+This visits $288\,025$ prefixes including the empty one, with maximum
+length $12$. Reaching length $13$ would signal failure.
+
+For a full-rank multiset, successively choose a value of greatest
+multiplicity outside the span of the previously chosen ones. Send
+the three chosen values to $e_1,e_2,e_3$ by a linear automorphism.
+Their multiplicities satisfy $4\ge\alpha\ge\beta\ge\gamma\ge1$.
+The multiplicity cap is $\alpha$ on the first axis, $\beta$ off
+that axis in the first coordinate plane, and $\gamma$ outside
+the plane. Conversely, when the three standard basis vectors
+occur with the stated multiplicities and the caps hold, that basis
+is a valid greedy choice. This describes all ties without a
+canonical tie-breaking convention. There are $\binom63=20$
+triples of multiplicities.
+
+\subsubsection*{Enumerating normalized words}
+Insert all the prescribed copies of the standard basis vectors.
+No short block arises among them by independence. Fill the
+remaining positions in nondecreasing code order, excluding the
+three basis codes and respecting the caps. For a prefix $W$ let
+$D_h(W)$ be the negatives of the sums of exactly $h$ positions,
+$0\le h\le4$. Initially only $D_0=\{0\}$ is nonempty. Appending $v$
+is forbidden exactly when
+$v\in D_0\cup\cdots\cup D_4$. Otherwise update, in decreasing order,
+\[
+                 D_h\gets D_h\cup(D_{h-1}-v),\qquad h=4,3,2,1.
+\]
+This follows by separating the sums using the new position from those
+avoiding it. Descending order prevents reuse. A forbidden value stays
+forbidden. The code represents each set by $125$ bits and translates
+it by cyclic shifts in the three digits. At initialization all $125^2$
+translations of singletons are compared with coordinate addition.
+The shifts preserve unions.
+
+For clarity, the following is the recursion of \code{cover/check.cpp}.
+Here $C$ is the candidate set before removing newly forbidden values,
+$h$ is the number of positions left and $a$ the required remaining sum.
+For length $33$ the sum parameter is ignored.
+\begin{quote}\begin{minipage}{\linewidth}\small
+\begin{verbatim}
+visit(prefix, C, h, a):
+    remove all currently forbidden values from C
+    if h = 1:
+        if length = 33: fail if C is nonempty
+        otherwise: if a belongs to C, check the leaf prefix + [a]
+        return
+    while C is nonempty:
+        if alpha * size(C) < h: return
+        remove its smallest element v from C
+        C' = C
+        if the new count of v is below its cap: insert v into C'
+        visit(prefix + [v], C', h-1, a-v)
+\end{verbatim}
+\end{minipage}\end{quote}
+Every eligible completion is reached. Its next value is present in
+the loop, smaller values will never be needed, and a repeat remains
+available until its cap is reached. If $M_v$ copies of $v$ are already
+present and $a_v$ is its cap, an extension has at most
+$\sum_{v\in C}(a_v-M_v)\le\alpha|C|$ more positions. This justifies
+the capacity test. At the last position the target sum forces the
+value. At length $33$ even one legal last value would contradict the
+claim. This unrestricted run terminates normally after $280\,986\,047$
+recursive calls, with no such extension.
+
+\subsubsection*{Checking a leaf}
+For each row on the list of length $n$, check its length, zero sum and
+lack of short blocks. Expand it in every allowed greedy basis.
+For each basis evaluate all $125$ linear combinations and invert
+this table to express every value of the row in that basis.
+Store the three multiplicities followed by the sorted nonbasis
+codes, with repetitions, as a full key. Equality is checked on
+the entire key. Linear automorphisms preserve zero sums and the
+positions of equal values can be matched by an arbitrary bijection.
+
+Every leaf must match a stored key, with just one additional
+acceptance rule at length $19$. Two disjoint blocks of length six
+leave a block of length seven, so the three form a cover with $r=1$.
+To check this rule, enumerate possible first six-term zero sums
+as submultisets. For each, compute sums of exactly six remaining
+positions by the same descending recurrence with positive shifts.
+Accept only if $0$ is reachable. Choosing one copy among equal
+available values in this subroutine loses no possibilities because
+the remaining multiplicities are the same. An unmatched leaf that
+fails this test stops the verifier.
+
+\begin{table}[ht]
+\caption{Coverage of the normalized words. A dash means the extra
+test is not called.}\label{tab:coverage}
+\centering
+\begin{tabular}{rrrrr}
+\hline
+$n$ & Words & Key matches & $6+6+7$ & Listed rows\\
+\hline
+19 & $1\,714\,217$ & $414\,977$ & $1\,299\,240$ & $101\,822$\\
+24 & $115\,459$ & $115\,459$ & --- & $5\,764$\\
+29 & $147$ & $147$ & --- & $3$\\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:coverage} records the run. A second implementation,
+\code{enumeration/scan.cpp}, visits distinct values by decreasing
+multiplicity and reduces by changes of basis. It regenerates the three
+lists byte for byte. Its counts of normalized words agree separately
+for all twenty multiplicity triples at each length. Completeness of
+the first check does not require uniqueness of the listed rows.
+
+\subsubsection*{Checking the witnesses}
+Row $i$ of \code{enumeration/S19.txt}, for example, is paired with
+row $i$ of \code{linear/S19.cert}. Each certificate is a list of
+integers representing subsets by bit masks, with bit zero referring
+to the first position. The checker \code{linear/verify.py} tests
+these conditions.
+\begin{enumerate}
+\item Every block is nonempty, uses only existing positions and
+has sum zero in each of the three coordinates modulo five.
+\item The first $t-1$ masks are disjoint. Each subsequent mask is
+proper in the remaining positions and uses none of the removed ones.
+\item There are $2r+1$ subsequent masks with $1\le r\le3$ and each
+remaining position occurs in exactly $r$ of them.
+\end{enumerate}
+Together with the leaf check these conditions prove the second part
+of Proposition~\ref{prop:F}. Table~\ref{tab:cert} counts the
+witnesses actually supplied. The extra column reports a redundant
+direct verification of \eqref{eq:moment}. For every deletion the
+checker constructs the signed blocks, recomputes their validity and
+accumulates the weight on each subset of size at most $t$ of each
+block. A subset not encountered has signed sum zero. There are
+$2\,073\,041$ such deletion checks in total.
+\begin{table}[ht]
+\caption{Uniform covers in the certificate files.}\label{tab:cert}
+\centering
+\begin{tabular}{rrrrr}
+\hline
+$n$ & $r=1$ & $r=2$ & $r=3$ & Deletions checked\\
+\hline
+19 & 0 & $101\,817$ & 5 & $1\,934\,618$\\
+24 & $2\,054$ & $3\,710$ & 0 & $138\,336$\\
+29 & 0 & 3 & 0 & 87\\
+\hline
+\end{tabular}
+\end{table}
+This completes the computer-assisted proof of Proposition~\ref{prop:F}.
+\nobreak\hfill\qedsymbol
+
+\subsection{The three certificates at length 29}
+To illustrate the calculation we give all three highest-degree
+rows in a form that can be checked by hand. Each eight-digit string
+is a vector of multiplicities in the order of the eight codes
+in the first column. The triple $(A_1,A_2,R)$ consists of the two
+removed blocks and the remainder. The last column gives the five
+covering blocks.
+\begin{center}\small
+\begin{tabular}{lll}
+\hline
+Codes and input & $A_1,A_2,R$ & Cover of $R$\\
+\hline
+$1,5,6,25,26,32,37,57$ & \code{10014000} & \code{00020203 13010002}\\
+\code{44444333} & \code{11400000} & \code{02000230 11030020}\\
+ & \code{23030333} & \code{20000211}\\
+\hline
+$1,5,6,25,27,34,44,107$ & \code{10011210} & \code{04000230 20001130}\\
+\code{44444441} & \code{10032000} & \code{10300101 03101001}\\
+ & \code{24401231} & \code{11400000}\\
+\hline
+$1,5,6,25,32,38,49,69$ & \code{10013100} & \code{10020113 21000301}\\
+\code{44443433} & \code{11400000} & \code{12030001 02000121}\\
+ & \code{23030333} & \code{01010130}\\
+\hline
+\end{tabular}
+\end{center}
+For instance the first $A_1$ has ordinary coordinate sum $(5,0,5)$.
+Each covering vector is bounded by $R$ componentwise and their sum
+is $2R$. For each value of positive multiplicity in $R$, take its
+positions in cyclic order, continuing from one block to the next.
+No block uses a position twice and the list goes around exactly twice.
+Thus the table gives covers of positions, even in the presence of
+repeated values.
+
+\section{The sharp integer norm in every degree}
+
+We prove a matching lower bound by considering a single sequence
+at each modulus and degree. The norm is the number of signed unit
+terms counted with multiplicity. It need not equal the number of
+distinct blocks of nonzero weight. Adjoining the empty set with
+weight $-1$ and separating the signs gives a $[t]$-trade in the
+sense of \cite{GKKK}, allowing repetitions. Its volume is half
+the augmented norm. The unrestricted minimum nonzero volume is
+$2^t$ \cite[Lemma~4]{GKKK}. For the zero-sum support below and
+the prescribed empty-set coefficient, we prove twice this minimum.
+
+\begin{theorem}\label{thm:norm-lower}
+Let $m\ge2$ and $t\ge1$ be integers. In $C_m^3$ put $g=e_1+e_2+e_3$
+and $f_i=g-e_i$. For the sequence
+\[
+ U_t=e_1^{[tm-1]}e_2^{[m-1]}e_3^{[m-1]}g^{[m-2]}f_1f_2f_3
+\]
+of length $(t+3)m-2$ one has $\lambda_t(U_t)=2^{t+2}-1$.
+\end{theorem}
+
+\begin{proof}
+For the upper bound, complete $U_1$ by one further copy of $g$ to a
+zero-sum sequence $S$. For $\{i,j,k\}=\{1,2,3\}$ take
+\[
+ Z_i=e_j^{[m-1]}e_k^{[m-1]}f_i,\qquad
+ Y_i=g^{[m-1]}e_i f_i,\qquad
+ V=e_1^{[m-2]}e_2^{[m-2]}e_3^{[m-2]}f_1f_2f_3.
+\]
+Take one specified copy of $e_i$ in $Y_i$ and all its other copies in
+$V$. These seven proper zero-sum blocks cover every position exactly
+three times. Orienting at the added copy of $g$ gives $\lambda_1(U_1)\le7$.
+For $m=2$ these are the Fano lines used in \cite[Section~5.1]{PRT}.
+Passing from $U_s$ to $U_{s+1}$ appends a zero-sum block of $m$ copies of
+$e_1$. The disjoint-block lift takes a norm bound $L$ to $2L+1$.
+This proves the upper bound.
+
+For the lower bound fix an integral identity, adjoin the empty set with
+weight $w_\varnothing=-1$, and extend the weights by zero to the whole
+Boolean cube. The resulting array annihilates all polynomials of degree
+at most $t$, since multilinearization preserves values on the cube and
+does not increase degree. We prove that its norm is at least $2^{t+2}$.
+
+We work over $\QQ$ in the following layer calculation.
+For each position set, sum the ordinary $0,1$ coordinates of its vectors
+and divide the three sums by $m$, calling the results $j,u,v$ respectively.
+These are linear forms in the position indicators. On the support of the
+array they are integers, with $0\le j\le t$ and $u,v\in\{0,1\}$, since
+the three totals before division are $(t+1)m-1,2m-1,2m-1$.
+Write
+\[
+ T_j(P)=(-1)^j\sum_{E:\,j(E)=j}w_E P(\mathbf1_E),\qquad
+ b_j=\binom tj,\quad c_j=\binom{t-1}{j-1},
+\]
+where $c_0=0$. Here and below sums over position sets can be restricted
+to the support. Moments against powers of the first linear form give
+\[
+\begin{aligned}
+ T_j(1)&=0,\\
+ T_j(P)&=b_jT_0(P)&&(\deg P\le1),\\
+ T_j(P)&=(b_j-c_j)T_0(P)+c_jT_t(P)&&(\deg P\le2).
+\end{aligned}
+\]
+Indeed, for $\deg P\le d$ one has
+$\sum_j(-1)^jj^aT_j(P)=0$ for $0\le a\le t-d$. For $d=0,1,2$
+the corresponding Vandermonde systems have nullities $0,1,2$.
+The vectors $(b_j)$ and $(c_j)$ have the required vanishings by finite
+differences, and their endpoint values give the displayed formulas.
+For $t=1,d=2$ the system has no equations.
+
+The only zero-sum sets with $j=0$ are $\varnothing$ and $Z_1$.
+Consequently $Z_1$ has weight $1$ and $T_j(u)=T_j(v)=b_j$.
+No set has $(j,u,v)=(t,0,0)$, since the $tm-1$ copies of $e_1$ cannot
+supply $tm$ in the first coordinate. Thus
+$T_t((1-u)(1-v))=0$, so $T_t(uv)=2$.
+The signed masses in layer $j$, with signs adjusted by $(-1)^j$, are
+therefore
+\[
+\begin{array}{c|rrrr}
+ (u,v)&(1,1)&(1,0)&(0,1)&(0,0)\\ \hline
+ \text{mass}&b_j+c_j&-c_j&-c_j&c_j-b_j .
+\end{array}
+\]
+The sum of their absolute values over all layers is
+$\sum_j(2b_j+2c_j)=3\cdot2^t$. It remains to gain $2^t$ in the
+$(1,1)$ cells.
+
+Suppose first that a position $i$ labelled $g$ occurs in some nonzero
+term. All sets containing $i$ lie in $(1,1)$ on the support, and
+$T_j(x_i)=0$ for every $j$ since $T_0(x_i)=0$. Removing these terms
+does not change any of the displayed masses. Their array on the
+remaining variables, obtained by fixing $x_i=1$, is nonzero and
+annihilates every polynomial of degree at most $t-1$, by testing the
+original array against $x_i$ times that polynomial. Such an integral
+array has norm at least $2^t$ by the trade bound above. We recall
+the short argument. In fact a nonzero integral array killing
+degrees below $d$ has norm at least $2^d$, by induction from $d=0$.
+For $d>0$ the sum is zero, so two support points differ in a coordinate.
+Both slices there are nonzero and annihilate degrees below $d-1$, by
+multiplying tests by that coordinate or its complement. This proves the
+desired gain in this case.
+
+Otherwise all positions labelled $g$ are absent from the support. Let
+$h,l,r$ denote the indicators of $f_1,f_2,f_3$, respectively. In layer
+$t$, the $(1,0)$ cell must have $(h,l,r)=(0,0,1)$ and the $(0,1)$ cell
+must have $(0,1,0)$, because a single active coordinate among the last
+two requires all its available basis copies and one pair vector.
+Since $T_t(h)=1$ and $T_t(l)=T_t(r)=0$, the three individual indicator
+masses restricted to the top $(1,1)$ cell are all $1$. Each coordinate
+there needs at least one pair vector meeting it, since the available
+basis copies fall short by one in every coordinate. The only possible
+triples are
+\[
+ (0,1,1),\quad(1,1,0),\quad(1,0,1),\quad(1,1,1).
+\]
+Their masses must be $1,1,1,-1$, respectively, because the total is $2$
+and each indicator is zero in exactly one of these four triples.
+
+For each position $i$ labelled $e_2$, put $P_i=(u-x_i)l$.
+On the support this is a $0,1$ indicator confined to $(1,1)$, since
+$x_i\le u$ and $l\le v$. Moreover $T_0(P_i)=0$. In the top $(1,1)$
+cell, the number of omitted $e_2$ positions is $h+r-1$, so
+\[
+ \sum_{i:\,e_2}T_t(P_i)=T_t\bigl(\mathbf1_{(1,1)}\,l(h+r-1)\bigr)=-1 .
+\]
+Here the indicator on the right is only used to sum over the cell.
+For some $i$ we thus have $T_t(P_i)\le-1$ by integrality.
+The quadratic moment formula gives $T_j(P_i)\le-c_j$ in every layer.
+The signed mass $b_j+c_j$ of the $(1,1)$ cell is positive, and a subset
+of that cell carries signed mass at most $-c_j$. Its norm is therefore
+at least $b_j+c_j+2c_j$. This gains $2\sum_jc_j=2^t$, as required.
+Removing the empty set subtracts one from the norm and proves the theorem.
+\end{proof}
+
+
+For $m=5$ and $t=1$, completing $U_1$ gives row 51 of the
+19-term list. The obstruction in degree one can also be seen without
+the layer argument. In a five-block double cover each coordinate
+has total integer contribution $4m$, so one block must omit it.
+That block is necessarily $Z_i$. After these three forced blocks
+every copy of each basis vector has been used twice, and each of the
+remaining two blocks must contain all $m-1$ copies of $g$. The pair
+vectors in either block must then supply exactly one in each of the
+three coordinates. This is impossible since their total coordinate
+contribution is even. A three-block single cover would give a
+five-block double cover by adding a proper block and its complement.
+
+\section{Transfer and exact thresholds}\label{sec:mixed}
+
+\begin{lemma}[Kernel polynomial, cf.\ {\cite[Lemma~3.1]{PRT}}]
+\label{lem:kernel}
+Let $H=\bigoplus_{i=1}^d C_{p^{a_i}}$ and
+$s=\sum_i(p^{a_i}-1)$. For any sequence $(h_j)$ in $H$ and any field
+$K$ of characteristic $p$ there is a multilinear polynomial $P_H$
+over $K$ of degree at most $s$ indicating zero sums on Boolean inputs.
+Moreover $D(H)=s+1$.
+\end{lemma}
+\begin{proof}
+Write $[h]$ for the basis elements of the group algebra $K[H]$,
+so that $[0]=1$. For the standard generators put $Y_i=[e_i]-1$.
+Then $Y_i^{p^{a_i}}=[p^{a_i}e_i]-1=0$, including when $a_i=0$.
+Every $[h]-1$ belongs to the ideal generated by the $Y_i$, since
+$[h]$ is a product of powers of $1+Y_i$. The $(s+1)$st power of
+that ideal vanishes by counting degrees. Take $P_H$ to be the
+coefficient of $[0]$ in
+\[
+                   \prod_j\bigl(1+x_j([h_j]-1)\bigr).
+\]
+The product at $\one_E$ is $[\sum_{j\in E}h_j]$, as required.
+For $s+1$ terms the product $\prod_j([h_j]-1)$ vanishes. In its
+expansion the empty subset contributes $(-1)^{s+1}[0]$, so there
+is a nonempty zero sum. The generator construction gives equality.
+\end{proof}
+
+\begin{prop}[Transfer in positive degree]\label{prop:shift}
+For any finite abelian group $Q$, with $H,K,s$ as above,
+\[
+                   \kappa_t(Q\oplus H;K)\le \kappa_{s+t}(Q;K).
+\]
+\end{prop}
+\begin{proof}
+Take an $I_{s+t}$-identity on the $Q$-projection and test it on
+$P_H F$ for each polynomial $F$ of degree at most $t$.
+Since $P_H(0)=1$, keeping precisely the blocks with zero $H$-sum
+gives \eqref{eq:evaluation} on $Q\oplus H$.
+\end{proof}
+
+This is the polynomial argument of \cite[Theorem~A]{PRT} with
+an extra test factor. For a $p$-group alone it gives
+$\kappa_t(H;K)=s+1+t$. Indeed $\kappa_u(\{0\};K)=u+1$ by
+inclusion-exclusion and the separator $\prod_{i=1}^u(1-x_i)$.
+For the reverse bound on $H$, take a zero-sum-free sequence of
+length $s$ and add $t$ zero terms. The product over the zero
+positions separates the empty set.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:upper} and Theorem~\ref{thm:norm-lower}
+give the integral result and the exact maximum norm.
+The preceding $p$-group calculation handles characteristic five.
+For the other fields, take $5t+4$ copies of $e_1$ and four copies
+each of $e_2,e_3$. A nonempty zero sum uses the first kind alone,
+in a positive multiple of five. Lemma~\ref{lem:det} applied to the
+first group of variables gives a separator of degree at most $t$.
+This is the case $m=5$ of \cite[Proposition~4.1]{PRT}.
+Reduction of the integral identity supplies the matching upper bound.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:D}]
+Use the Chinese remainder theorem with $Q=C_5^3$ and
+$H=C_{p^a}\oplus C_{p^b}\oplus C_{p^c}$. Then
+$s=p^a+p^b+p^c-3$. Proposition~\ref{prop:shift} at $t=0$ gives
+$D(Q\oplus H)\le5s+13=5(p^a+p^b+p^c)-2$. Taking each of the
+original cyclic generators with multiplicity one less than its
+order gives the opposite inequality.
+\end{proof}
+
+The norm bound has a uniform consequence for the kernel labels.
+Fix $H$ as in Lemma~\ref{lem:kernel}, with $p\ne5$ and $s=D(H)-1\ge1$.
+For each sequence of $5s+13$ terms of $C_5^3$ one can list at most
+$2^{s+2}-1$ nonempty zero sums before seeing any labels in $H$.
+For every assignment of labels to the positions, some member of
+the list has label sum zero. Indeed take the support of an integral
+identity from Theorem~\ref{thm:main}. Testing against $P_H$ shows
+that the surviving weight is one in characteristic $p$. The bound
+on list size follows from the norm, with no assertion of optimality
+for the number of distinct sets.
+
+The next statement isolates the use of the modulus. It also applies
+to the quotients in \cite[Theorem~B]{PRT}.
+
+\begin{theorem}\label{thm:mixed}
+Let $d\ge1$, $m\ge2$ and let $K$ have prime characteristic $p\nmid m$,
+and suppose for every $u\ge0$ that
+\[
+             \kappa_u(C_m^d;K)\le 1+d(m-1)+mu .
+\]
+For $G=\bigoplus_{i=1}^d C_{mp^{a_i}}$, with
+$0\le a_1\le\cdots\le a_d$, set $q_0=p^{a_1}$ and write
+$t=q_0h+r$, $0\le r<q_0$. Then $D(G)=D^*(G)$ and
+\[
+ D(G)+m q_0 h+r\ \le\ \kappa_t(G;K)\ \le\ D(G)+mt .
+\]
+In particular $\kappa_t(G;K)=D(G)+mt$ whenever $q_0\mid t$.
+\end{theorem}
+\begin{proof}
+Apply Proposition~\ref{prop:shift} with $s=\sum_i(p^{a_i}-1)$.
+The resulting upper bound is
+$1+d(m-1)+m(s+t)=D^*(G)+mt$. At $t=0$ this proves the
+Davenport formula.
+
+For the lower bound take the standard sequence of length $D^*(G)-1$,
+add $mq_0 h$ further copies of the first generator and add $r$ zeros.
+Only the first generator and the zeros can occur in a zero sum.
+The possible numbers of the first generator are $mq_0 k$ for
+$0\le k\le h$. On such a choice the elementary symmetric polynomial
+of degree $q_0j$ in the first group of variables takes value
+\[
+                  \binom{mq_0 k}{q_0 j}=\binom{mk}{j}
+                       \quad\text{in }K ,
+\]
+by $(1+X)^{q_0}=1+X^{q_0}$. By Lemma~\ref{lem:det} a linear
+combination of these polynomials, $0\le j\le h$, equals one at
+$k=0$ and zero at $1\le k\le h$. Multiply it by $\prod(1-x_i)$
+over the $r$ zero positions to obtain a separator of degree at most
+$q_0h+r=t$.
+\end{proof}
+
+Taking $d=3,m=5$ gives exact values for every $t$ if $a=0$ in
+Corollary~\ref{cor:D}. For $a>0$ the two bounds differ by $4r$.
+Here $q_0$ is the smallest primary order in the three factors.
+The period supplied by Theorem~\ref{thm:period} uses the largest
+one, namely $p^c$.
+
+\subsection{A family with least period two}\label{sec:cyclic}
+
+The gap in Theorem~\ref{thm:mixed} can be closed in the following
+case. The compression lemma is used here at finite degrees.
+
+\begin{theorem}\label{thm:cyclic}
+Let $K$ have characteristic two, let $m>1$ be odd and put $n=2m$.
+For $h\ge0$ and $r\in\{0,1\}$ one has
+\[
+             \kappa_{2h+r}(C_n;K)=n(h+1)+r .
+\]
+Thus the correction to $mt$ has least period two, starting at $t=0$.
+\end{theorem}
+\begin{proof}
+The cyclic group $C_m$ has Davenport constant $m$ by the partial
+sum argument. Disjoint blocks give $\kappa_j(C_m;K)\le m(j+1)$.
+Theorem~\ref{thm:mixed} now proves both lower bounds and equality
+in even degrees.
+
+In degree one, failure of the identity implies failure over
+$\FF_2$, since a solution there works in $K$. An affine separator
+over $\FF_2$ assigns labels $b_i\in C_2$ so that every nonempty
+zero sum has label sum one. But any $2m+1$ terms in $C_{2m}\oplus C_2$
+contain a nonempty zero sum. Indeed, project onto $C_2^2$ and extract
+$m-1$ disjoint zero sums of length at most two there. At each step
+at least five positions are available, so a zero or a repeated value
+suffices. At least three positions remain, giving one more zero sum
+of length at most three. The $m$ sums in the original group belong
+to a cyclic kernel of order $m$, so a nonempty subcollection sums to
+zero. Applied to the labelled terms this is a contradiction.
+
+Suppose now $h\ge1$ and take $n(h+1)+1$ terms. If any value occurs
+at least $n+1$ times, Lemma~\ref{lem:compress} with $q=2$ would send
+a separator of degree at most $2h+1$ to one of degree at most $2h-1$
+on $nh+1$ terms, contradicting induction.
+
+Otherwise select $2n+1$ terms. Each multiplicity is at most $n$,
+so trimming multiplicities to $n-1$ discards at most two terms.
+By the Erd\H{o}s--Ginzburg--Ziv theorem \cite{EGZ} the remaining
+terms contain a zero sum of length $n$. It cannot be minimal.
+Indeed, in any ordering of a minimal zero sum of length $n$ the
+first $n-1$ partial sums run through all nonzero residues. Swapping
+two adjacent terms can change just one partial sum, which therefore
+stays fixed. All terms would be equal, contrary to the trimming.
+Thus we have two disjoint nonempty zero sums of total length $n$.
+On removing them from the original sequence, induction supplies
+an identity of degree $2h-1$. Apply the weight construction in
+Lemma~\ref{lem:lift} twice over $K$.
+This proves the formula. The corrections for even and odd degrees
+are $2m$ and $m+1$ respectively, which differ for $m>1$.
+\end{proof}
+
+\section{Further integral constructions}\label{sec:odd}
+
+We give an independent construction of the weights needed on the
+listed rows. Its applicability extends beyond the finite calculation.
+Character products have been used extensively in zero-sum theory,
+for instance in \cite{Sm}. The point here is to allow characters
+at which the covering multiplicity is one below the usual vanishing
+bound.
+
+\subsection{A Fourier criterion over odd moduli}
+\label{sec:primitivecover}
+
+Let $m\ge 3$ be odd, let $A=\mathbb Z/m\mathbb Z$, and let $Q$ be
+a finite abelian group annihilated by $m$. Write $Q^\vee=\operatorname{Hom}(Q,A)$.
+A function $g:A\to\mathbb Z$ will be called even if $g(-x)=g(x)$.
+We require the following vanishing condition for every prime $\ell\mid m$:
+\begin{equation}\label{eq:vanishingfiber}
+    \sum_{j=0}^{\ell-1}g(x+jm/\ell)=0 \qquad (x\in A).
+\end{equation}
+Equivalently, in $g(x)=\sum_{a\in A}\widehat g(a)\zeta^{ax}$ with
+$\zeta=\exp(2\pi i/m)$, only units $a\in A^\times$ can have nonzero
+coefficients. Indeed, summing any frequency over one such fibre kills
+it unless $\ell\mid a$, in which case it is multiplied by $\ell$.
+
+\begin{prop}\label{prop:fourier}
+Let $S=(u_1,\ldots,u_n)$ have sum zero in $Q$, with $n>t\ge 0$ and
+$n+t$ even. Choose $b_i\in A$, put $B=\sum_i b_i$, and suppose $g$ is
+even, satisfies \eqref{eq:vanishingfiber} and has $g(B)=1$.
+For $f\in Q^\vee$ put $r_i=f(u_i)-b_i$.
+Suppose that every $f$ has at least $t$ zero residuals.
+For each $f$ having exactly $t$ zero residuals, suppose that at least
+one of the following conditions holds.
+\begin{enumerate}
+\item The multiset of nonzero residuals is a union of complete copies
+of $A\setminus\{0\}$ and two further terms $x,y$ satisfying
+$g(x+y)=g(x-y)$.
+\item There is a unit $h$ with $h^2=-1$ in $A$ and $g(hx)=g(x)$ for every $x$. The nonzero residuals
+can be partitioned into an odd number of pairs of the form
+$(x,\pm hx)$.
+\end{enumerate}
+After deleting any position, the resulting sequence admits an
+integral $I_t$ identity. On every nonempty zero-sum position set
+$E$ avoiding the deleted position, take
+\[
+    w_E=(-1)^{|E|+1}g\bigl(B-2\textstyle\sum_{i\in E}b_i\bigr).
+\]
+
+\end{prop}
+\begin{proof}
+Let $b_E=\sum_{i\in E}b_i$ and $\sigma(E)=\sum_{i\in E}u_i$.
+For any polynomial $R$ put
+\[
+  \Lambda(R)=\sum_{\substack{E\subseteq[n]\\ \sigma(E)=0}}
+            (-1)^{|E|}g(B-2b_E)R(\mathbf 1_E).
+\]
+The sum includes both empty and full sets. Because $mQ=0$, the maps
+$x\mapsto\zeta^{f(x)}$ run over all complex characters of $Q$.
+Multiplication by $2a$ is invertible for $a\in A^\times$.
+By character orthogonality and expansion of the subset sum,
+\[
+ \Lambda(x_J)=\frac{(-1)^{|J|}}{|Q|}
+ \sum_{f\in Q^\vee}\sum_{a\in A^\times}
+ \widehat g(a)\zeta^{aB}
+ \prod_{i\in J}\zeta^{2ar_i}
+ \prod_{i\notin J}(1-\zeta^{2ar_i}).
+\]
+For $|J|\le t$ a nonzero contribution requires that $J$ be precisely
+the set of zero residuals and $|J|=t$. In that case
+$\sum_i r_i=-B$, so the summand after removing $\widehat g(a)$ is
+$\prod_{i\notin J} D_a(r_i)$ with $D_a(x)=\zeta^{-ax}-\zeta^{ax}$.
+
+Each complete copy in condition (1) contributes
+\[
+ \prod_{v\ne 0} D_a(v)
+   =\prod_{v=1}^{m-1}(1-\zeta^v)=m
+\]
+since $\sum_{v\ne 0}v=0$ in $A$ and $2a$ is a unit. If there are
+$k$ such copies, the weighted sum over $a$ is
+$2m^k(g(x+y)-g(x-y))=0$.
+In condition (2), the symmetry of $g$ implies that $\widehat g(ha)=
+\widehat g(a)$ for all $a$.
+Under $a\mapsto ha$ every pair product changes sign since
+$D_a(-x)=-D_a(x)$. As the number of pairs is odd, the sum is zero.
+
+Thus $\Lambda$ annihilates all multilinear polynomials of degree at most
+$t$. With $z$ the deleted variable and $x$ the remaining variables, take
+$R(x,z)=(1-z)P(x)+(-1)^tzP(1-x)$ for a multilinear $P$ of degree
+at most $t$. The degree-$t$ homogeneous parts agree after the sign
+change, so $R$ also has degree at most $t$. Pairing $E$ avoiding $z$
+with its complement gives two equal contributions since $g$ is even
+and $n+t$ is even. Moving the empty set term of $\Lambda(R)/2$ to
+the other side gives the claimed identity. The calculation is over
+$\mathbb C$, but the resulting moment equations hold in $\mathbb Z$.
+
+\end{proof}
+\subsection{A family in every odd modulus at least five}
+For these moduli there exists an even $g$ satisfying
+\eqref{eq:vanishingfiber} and $g(2)=g(4)=1$.
+For a prime $\ell$ use $g_\ell(x)=1-\ell\mathbf 1_{x=0}$.
+For a prime power $q=\ell^k$, $k>1$, assign value $1$ on
+$\{\pm2,\pm4\}$ modulo $q$. Each fibre modulo $q/\ell$ meeting
+this set contains at most two prescribed points, since $q/\ell$
+is odd and at least three. The fibre and its negative are distinct,
+as no prescribed point is zero modulo $q/\ell$.
+Choose one unassigned point in each such fibre, compatibly with
+negation, and give it the negative of the number of prescribed
+points in the fibre. Set all other values to zero.
+The product of the local functions under the Chinese remainder
+isomorphism has the required properties. Indeed, translation by
+$m/\ell$ traverses the relevant local fibre and fixes every other
+component.
+
+Take $d\ge1$, $Q=A^d$ and vectors $v_1,\ldots,v_{t+d}$ such that every $d$
+of them form a basis. Form $S$ by taking $m-1$ copies of each $v_j$,
+with offsets running through $A\setminus\{0\}$, followed by $t+2$
+arbitrary terms with sum $\sum_jv_j$ and offsets $0$ repeated $t$
+times, then $1,3$. Thus $\sigma(S)=0$ and $B=4$. Every nonzero $f$
+annihilates at most $d-1$ of the $v_j$, hence has at least $t+1$
+zero residuals. For $f=0$ there are exactly $t$ zero residuals, and
+condition (1) holds with $x=-1$, $y=-3$. Every deletion therefore
+has an integral $I_t$ at length
+\[
+             (m-1)(t+d)+t+1=mt+d(m-1)+1 .
+\]
+For a prime modulus and $t+d\le m+1$, the required vectors can be
+taken from $(1,s,\ldots,s^{d-1})$ for $s\in A$, together with the
+last coordinate vector, by the Vandermonde determinant.
+
+For $d=3,t=1$, take the three standard generators and their sum $v$,
+then use $v-e_i$ as the last three terms. This is precisely the
+four-direction example used for the seven-block bound. All entries
+are nonzero binary vectors and each has multiplicity less than $m$.
+In a zero-sum subsequence of length at most $m$, any coordinate
+appearing at all would have to be $1$ in all $m$ positions. All
+terms would coincide, which is impossible. The example thus has
+no short zero-sum subsequence. The construction concerns the indicated
+sequences and gives no universal bound for all sequences over $A^d$.
+
+\subsection{An example of degree two without short blocks}
+For $m\ge7$ coprime to $6$, take $d=3$ and $t=2$.
+The five repeated directions are
+\[
+   e_1,\quad e_2,\quad e_3,\quad u=(1,1,1),\quad v=(1,2,3).
+\]
+The four single terms are
+\[
+    (0,1,-2),\qquad (1,0,1),\qquad (1,0,2),\qquad (1,3,4).
+\]
+The determinants of the triples have absolute values in $\{1,2,3\}$
+and the four single terms sum to $(3,4,5)$, the sum of the five
+directions. Hence every deletion has an integral $I_2$ at length $5m-2$.
+
+Suppose a nonempty zero-sum subsequence has length at most $m$.
+Since first coordinates are binary, either all are zero or there
+are exactly $m$ terms with first coordinate one. In the former case
+the available terms are $e_2,e_3,(0,1,-2)$. The same argument on the
+second coordinate leaves only $m-1$ copies of $e_2$ together with
+$(0,1,-2)$ as a possible selection, whose third sum is nonzero.
+In the latter case write $i,j,k$ for the counts of $e_1,u,v$ and
+$\alpha,\beta,\gamma\in\{0,1\}$ for the counts of the last three
+single terms, in order. The difference of the third and second
+coordinate sums is
+\[
+ k+\alpha+2\beta+\gamma=m+\beta-i-j.
+\]
+It lies between $0$ and $m+1$. If zero, only $e_1,u$ can occur, and
+the second sum forces $j=0$, impossible. If equal to $m$, then
+$i+j=\beta$ and the second coordinate sum is
+$2m+j-2\alpha-4\beta+\gamma$.
+For $\beta=1$ its difference from $2m$ is between $-6$ and $-2$.
+For $\beta=0$ divisibility by $m$ requires $\alpha=\gamma=0$,
+giving $k=m$, again impossible. Thus this whole family avoids
+the short-block induction step. The restriction $m\ge7$ matters
+here. At $m=5$, $u+2v+(1,0,1)+(1,0,2)=(5,5,10)$ gives a short block.
+
+\subsection{Application to the finite lists}
+At $m=5$ use $g(x)=1-5\one_{\{x=0\}}$ and $h=2$ in
+Proposition~\ref{prop:fourier}. Then $g(B)=1$ whenever $B\ne0$.
+Each row of \code{structural/C19.txt}, \code{C24.txt} or
+\code{C29.txt} assigns one digit $b_i$ to each position of the
+corresponding representative. The program \code{structural/check.py}
+checks $B\ne0$ and runs over all $125$ linear functionals, including
+the zero functional. At a functional with exactly $t$ zero residuals,
+the numbers of residuals in $\{\pm1\}$ and in $\{\pm2\}$ are both
+$2t+7$. Pairing these two classes gives the odd number of pairs in
+the second condition of the proposition.
+\begin{center}
+\begin{tabular}{rrr}
+\hline
+Length & At least $t+1$ zeros throughout & Uses the boundary case\\
+\hline
+19 & $101\,821$ & 1\\
+24 & $5\,731$ & 33\\
+29 & 2 & 1\\
+\hline
+\end{tabular}
+\end{center}
+These counts describe the supplied offsets. They do not assert
+that alternative offsets cannot do better. The construction yields
+integral identities but is not used to bound their norms.
+
+\subsection{An integral construction for every modulus}\label{sec:fibres}
+The following sufficient condition also works in even order. Its
+coefficients require no division.
+
+\begin{prop}\label{prop:fibres}
+Let $v_1,\ldots,v_s$ in a finite abelian group $Q$ satisfy $m_i v_i=0$
+with $m_i\ge2$. Suppose that after omitting any set of at most $t$
+indices the remaining vectors still generate $Q$. Form $U$ from
+$m_i-1$ copies of each $v_i$ and any $t+1$ additional terms in $Q$. Then
+\[
+ \lambda_t(U)\ \le\ 2^{t+1}\frac{\prod_i m_i}{|Q|}-1 .
+\]
+\end{prop}
+\begin{proof}
+Order the positions within each repeated group. For every subset $A$
+of the additional positions and each tuple $0\le k_i<m_i$ satisfying
+\[
+                 \sum_i k_i v_i=-\sigma(A),
+\]
+take the union of $A$ and the first $k_i$ positions in each group,
+with coefficient $(-1)^{|A|}$. This includes the empty set once.
+For a test monomial $x_J$ of degree at most $t$, fix the counts
+in the groups meeting $J$. The remaining groups still generate $Q$,
+so the homomorphism from the product of their cyclic groups onto
+$Q$ has fibres of constant size. Thus for these fixed counts the
+number of completions is independent of $A$. Toggle an additional
+position outside $J$. The test value stays fixed and the sign
+reverses, proving cancellation. The same argument includes $J$
+empty. Remove the empty set and reverse all signs. There are
+$\prod_i m_i/|Q|$ choices of the counts per $A$ before this removal,
+which gives the bound.
+\end{proof}
+
+For $Q=C_m^d$ take $s=t+d$, $m_i=m$ and any directions such that every
+$d$ form a basis. This gives the length $mt+d(m-1)+1$ with arbitrary
+additional terms. One may also complete to a zero-sum sequence by
+adding one term and then delete any position by Lemma~\ref{lem:move}.
+In particular $e_1,e_2,e_3,e_1+e_2+e_3$ work in degree one for all
+$m\ge2$. The norm bound here need not be sharp.
+
+\section{Further questions}
+The extremal sequence of Theorem~\ref{thm:norm-lower} makes sense
+for every $m$. For which $m$ does every sequence of length
+$(t+3)m-2$ over $C_m^3$ admit an integral $I_t$-identity with
+norm at most $2^{t+2}-1$ for every $t\ge1$? Already in degree
+one this asks whether the seven-block bound is uniform in the
+modulus. The examples of Section~\ref{sec:odd} supply particular
+families, leaving the universal quantifier open beyond the cases
+established here or in the literature.
+
+A separate question is to determine the constants $c_i$ in
+Theorem~\ref{thm:period}. For the groups of
+Theorem~\ref{thm:mixed}, one has $\kappa_t=D(G)+mt$ whenever
+$q_0\mid t$. For the other classes its bounds leave a gap of
+$(m-1)r$, resolved for one family in Theorem~\ref{thm:cyclic}. It would be useful to know whether
+the least period of the correction can depend on a smaller primary
+order than the one in the exponent.
+
+\section*{Reproduction and scope of verification}
+The data in \cite{data} are pinned to a single Git commit.
+The SHA-256 digest of the standalone release asset
+\code{Davenport-C5-proof.zip} is the concatenation of the two lines
+\begin{center}\ttfamily\small
+8e6f0f49c4445a2ce7eb614f084e785f\\
+b89a19165df4d68aa07b7adf580793ca
+\end{center}
+After extraction, enter the \code{davenport} directory and run
+\begin{center}
+\code{python3 replay.py --regenerate --alternate}
+\end{center}
+with Python 3.10 or newer and a C++17 compiler supporting unsigned
+128-bit integers. This checks the manifest, regenerates the input
+lists, verifies coverage and integer moments, and checks the
+alternative offsets. The finite calculation uses exact arithmetic.
+Its correctness relies on the covering argument, the implementations,
+and the computing environment. The main verification requires only
+\code{python3 replay.py} and does not require the generators to be
+complete.
+
+The optional flag \code{--lean lean} runs five files with Lean
+4.36.0. They cover the generator lower bound, the algebra of three
+moment constructions and three concrete 29-term certificates.
+They do not verify exhaustiveness or the full theorems in this paper.
+The first public archive predates the all-degree norm proof, the
+periodicity result and the general odd-modulus criterion.
+
+\section*{Acknowledgements and development note}
+Generative AI tools, including OpenAI Codex, played a substantial
+role in proposing mathematical arguments, implementing and testing
+the verification programs, checking the arguments and writing this
+draft. The project was directed by a human user. Independent human
+verification of the whole manuscript is pending. The public repository identifies
+the depositing account. No author list has been assigned to this
+research draft. The results have not undergone journal peer review.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{EGZ}
+P.~Erd\H{o}s, A.~Ginzburg and A.~Ziv,
+\emph{Theorem in the additive number theory},
+Bull. Res. Council Israel F \textbf{10} (1961), 41--43.
+
+\bibitem{FS}
+M.~Freeze and W.~A. Schmid,
+\emph{Remarks on a generalization of the Davenport constant},
+\arx{0905.4248v2}.
+
+\bibitem{GG}
+W.~Gao and A.~Geroldinger,
+\emph{Zero-sum problems in finite abelian groups. A survey},
+Expo. Math. \textbf{24} (2006), 337--369.
+\href{https://doi.org/10.1016/j.exmath.2006.07.002}{doi:10.1016/j.exmath.2006.07.002}.
+
+\bibitem{GGWZ}
+W.~Gao, A.~Geroldinger, G.~Wang and X.~Zeng,
+\emph{A disproof of the van Emde Boas--Kruyswijk conjecture on the
+Davenport constant}, preprint (2026), \arx{2611.24775v5}.
+
+\bibitem{GHST}
+W.~D. Gao, Q.~H. Hou, W.~A. Schmid and R.~Thangadurai,
+\emph{On short zero-sum subsequences. II},
+Integers \textbf{7} (2007), A21.
+\href{https://doi.org/10.5281/zenodo.8281159}{doi:10.5281/zenodo.8281159}.
+
+\bibitem{GKKK}
+E.~Ghorbani, S.~Kamali, G.~B. Khosrovshahi and D.~S. Krotov,
+\emph{On the volumes and affine types of trades}, \arx{1810.02296}.
+
+\bibitem{PRT}
+C.~G. Pop, G.~C. Rad and G.~C. \c{T}urca\c{s},
+\emph{Integral zero-sum incidence identities and Davenport constants
+in rank three}, preprint (2026), \arx{2611.20197v1}.
+
+\bibitem{Sm}
+D.~Smertnig,
+\emph{On the Davenport constant and group algebras},
+\arx{0907.4913}.
+
+\bibitem{Sri}
+S.~Srinivasan, \emph{A robust version of Heged\H{u}s's lemma,
+with applications}, TheoretiCS \textbf{2} (2023), article 5, 1--38.
+\href{https://doi.org/10.46298/theoretics.23.5}{doi:10.46298/theoretics.23.5}.
+
+\bibitem{Yiu}
+S.~C. Yiu,
+\emph{The fourth generalized Davenport constant of $C_5^3$},
+preprint (2026), \arx{2609.04950v1}.
+
+\bibitem{data}
+\emph{Integral zero-sum identities for $C_5^3$ and Davenport constants
+in rank three}, research data and verification code,
+\href{https://github.com/wanli1145/davenport-c5/releases/tag/v1.0.0}{GitHub release v1.0.0},
+\href{https://github.com/wanli1145/davenport-c5/tree/70b11b36deb29a682a96880be9a908b31aead8b1}{commit \code{70b11b36deb2}}.
+\end{thebibliography}
+\end{document}

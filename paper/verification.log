@@ -1,0 +1,201 @@
+Checking norm
+24 exact checks passed, 2<=m<=7, 1<=t<=4
+Checking layers
+Cases, including some q smaller than the p-part of n: 187
+Exact layer comparisons: 146146
+PASS
+Checking odd_moduli
+m=7 t=2 n=34 min_nonzero=3 short_free=True moments=596 OK
+m=9 t=1 n=35 min_nonzero=2 short_free=True moments=36 OK
+m=13 t=1 n=51 min_nonzero=2 short_free=True moments=52 OK
+Checking fibres
+fibre test (6, 6, 6) degree 1 choices 46656 moments 1073088 OK
+fibre test (4,) degree 2 choices 64 moments 5056 OK
+fibre test (2, 3) degree 2 choices 216 moments 17064 OK
+Checking cyclic
+cyclic 6 degree 0 threshold 6 multisets 462 lower OK
+cyclic 6 degree 1 threshold 7 multisets 792 lower OK
+cyclic 6 degree 2 threshold 12 multisets 6188 lower OK
+cyclic 6 degree 3 threshold 13 multisets 8568 lower OK
+cyclic 10 degree 1 threshold 11 multisets 167960 lower OK
+SHA256 manifest matched: 38 files
+plane nodes=288025 max=12
+444 : 0 words
+443 : 0 words
+442 : 0 words
+441 : 0 words
+433 : 0 words
+432 : 0 words
+431 : 0 words
+422 : 0 words
+421 : 0 words
+411 : 0 words
+333 : 0 words
+332 : 0 words
+331 : 0 words
+322 : 0 words
+321 : 0 words
+311 : 0 words
+222 : 0 words
+221 : 0 words
+211 : 0 words
+111 : 0 words
+n=33 nodes=280986047 leaves=0 covered=0 easy=0
+length 29 planar_nodes 49673 planar_max 12
+444 nodes 17907219 leaves 147 classes 3 out 3 basis_check 147 multisets 2232000
+443 nodes 5937448 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+442 nodes 3391352 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+441 nodes 1325857 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+433 nodes 4333651 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+432 nodes 2333676 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+431 nodes 914228 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+422 nodes 3135073 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+421 nodes 1298005 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+411 nodes 1602195 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+333 nodes 3726206 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+332 nodes 1933081 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+331 nodes 775994 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+322 nodes 2588714 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+321 nodes 1109017 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+311 nodes 1344128 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+222 nodes 4152697 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+221 nodes 1948365 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+211 nodes 2379916 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+111 nodes 5139816 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+total nodes 67276638 leaves 147 classes 3 out 3 basis_check 147 multisets 2232000
+byte-exact regeneration: S29.txt
+rows 3 expanded 147
+444 : 147 words
+443 : 0 words
+442 : 0 words
+441 : 0 words
+433 : 0 words
+432 : 0 words
+431 : 0 words
+422 : 0 words
+421 : 0 words
+411 : 0 words
+333 : 0 words
+332 : 0 words
+331 : 0 words
+322 : 0 words
+321 : 0 words
+311 : 0 words
+222 : 0 words
+221 : 0 words
+211 : 0 words
+111 : 0 words
+n=29 nodes=451824187 leaves=147 covered=147 easy=0
+length 24 planar_nodes 49673 planar_max 12
+444 nodes 53083489 leaves 114605 classes 5691 out 5691 basis_check 114605 multisets 8380478000
+443 nodes 19670084 leaves 854 classes 73 out 73 basis_check 854 multisets 100440000
+442 nodes 12632368 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+441 nodes 3677517 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+433 nodes 12124684 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+432 nodes 7594087 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+431 nodes 2377682 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+422 nodes 10397883 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+421 nodes 3360169 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+411 nodes 4425595 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+333 nodes 9273358 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+332 nodes 5743375 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+331 nodes 1922386 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+322 nodes 7862093 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+321 nodes 2709091 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+311 nodes 3527269 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+222 nodes 12566867 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+221 nodes 4629113 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+211 nodes 6105184 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+111 nodes 13662533 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+total nodes 197344827 leaves 115459 classes 5764 out 5764 basis_check 115459 multisets 8480918000
+byte-exact regeneration: S24.txt
+rows 5764 expanded 115459
+444 : 114605 words
+443 : 854 words
+442 : 0 words
+441 : 0 words
+433 : 0 words
+432 : 0 words
+431 : 0 words
+422 : 0 words
+421 : 0 words
+411 : 0 words
+333 : 0 words
+332 : 0 words
+331 : 0 words
+322 : 0 words
+321 : 0 words
+311 : 0 words
+222 : 0 words
+221 : 0 words
+211 : 0 words
+111 : 0 words
+n=24 nodes=921120208 leaves=115459 covered=115459 easy=0
+length 19 planar_nodes 49673 planar_max 12
+444 nodes 10219022 leaves 182789 classes 29157 out 8522 basis_check 182789 multisets 43165888000
+443 nodes 21239745 leaves 274997 classes 109011 out 29669 basis_check 274997 multisets 161805864000
+442 nodes 41008547 leaves 292566 classes 57928 out 17051 basis_check 292566 multisets 85949856000
+441 nodes 17706690 leaves 1265 classes 55 out 2 basis_check 1265 multisets 72912000
+433 nodes 31904047 leaves 274028 classes 81348 out 21551 basis_check 274028 multisets 120876192000
+432 nodes 41718317 leaves 167718 classes 53449 out 18918 basis_check 167718 multisets 79474080000
+431 nodes 10309424 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+422 nodes 68429304 leaves 193875 classes 13961 out 6020 basis_check 193875 multisets 20727096000
+421 nodes 14039294 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+411 nodes 17286257 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+333 nodes 36343187 leaves 174307 classes 11362 out 89 basis_check 174307 multisets 16769760000
+332 nodes 33609612 leaves 56035 classes 6881 out 0 basis_check 56035 multisets 10189080000
+331 nodes 7131476 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+322 nodes 48468323 leaves 47101 classes 2595 out 0 basis_check 47101 multisets 3842016000
+321 nodes 9863735 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+311 nodes 12643273 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+222 nodes 77635179 leaves 49536 classes 431 out 0 basis_check 49536 multisets 627936000
+221 nodes 16611975 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+211 nodes 21777839 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+111 nodes 46879306 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+total nodes 584824552 leaves 1714217 classes 366178 out 101822 basis_check 1714217 multisets 543500680000
+byte-exact regeneration: S19.txt
+rows 101822 expanded 414977
+444 : 182789 words
+443 : 274997 words
+442 : 292566 words
+441 : 1265 words
+433 : 274028 words
+432 : 167718 words
+431 : 0 words
+422 : 193875 words
+421 : 0 words
+411 : 0 words
+333 : 174307 words
+332 : 56035 words
+331 : 0 words
+322 : 47101 words
+321 : 0 words
+311 : 0 words
+222 : 49536 words
+221 : 0 words
+211 : 0 words
+111 : 0 words
+n=19 nodes=1560338345 leaves=1714217 covered=414977 easy=1299240
+S19 count=101822 cover_sizes={5: 101817, 7: 5} removed_sizes={(): 101822} direct_checks=1934618
+S24 count=5764 cover_sizes={3: 2054, 5: 3710} removed_sizes={(6,): 5763, (7,): 1} direct_checks=138336
+S29 count=3 cover_sizes={5: 3} removed_sizes={(6, 6): 3} direct_checks=87
+S19.txt 836f1efec23339f685e876c5a0f6663cc1dfbed0926e20dbe0aca4b484e9a109
+C19.txt 265d1ed23779e1312f74e9d3f75553456de7b5f0e658b5da3028c2d67868e1fa
+n=19, t=1, rows=101822, strict=101821, balanced=1, balanced_points=1
+S24.txt c51f7fee5055e6d2db3e9914703ee5b222990877b646e57090c79b0560a61d1d
+C24.txt dd3dee6594efe46286e24dab99edfcf2494e3aef5ca639afca957d1195251c1f
+n=24, t=2, rows=5764, strict=5731, balanced=33, balanced_points=33
+S29.txt 53b795e70420d831708cc0615a7b80cd01282a30b40edc039ce7c69233231772
+C29.txt 288316384d047876b02c71fd896829da65b3c96ba9893ad0f2db4759dab5a3ec
+n=29, t=3, rows=3, strict=2, balanced=1, balanced_points=1
+'Davenport.Base29.valid1' does not depend on any axioms
+'Davenport.Base29.valid2' does not depend on any axioms
+'Davenport.Base29.valid3' does not depend on any axioms
+'Davenport.Cover.odd_cover' depends on axioms: [propext, Quot.sound]
+'Davenport.Deletion.change_deletion' depends on axioms: [propext, Quot.sound]
+'Davenport.Lift.lift_identity' depends on axioms: [propext, Quot.sound]
+'Davenport.Lower.mixed_lower_bound' depends on axioms: [propext, Quot.sound]
+'Davenport.Lower.standard_length' depends on axioms: [propext, Quot.sound]
+'Davenport.Lower.standard_free' depends on axioms: [propext, Quot.sound]
+'Davenport.Lower.mixed_witness' depends on axioms: [propext, Quot.sound]
+PASS: finite coverage and all integer moment certificates. This is not a Lean proof of the main theorem.

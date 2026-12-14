@@ -1,14 +1,21 @@
-# Integral zero-sum identities for $C_5^3$ and Davenport constants in rank three
+# Integral zero-sum identities in rank three and periodicity of incidence thresholds
 
-**First public research draft · v1.0.0 · Released by [@wanli1145](https://github.com/wanli1145)**
+**Research draft v2.0.0** · Deposited by [@wanli1145](https://github.com/wanli1145) · [Release and checksums](https://github.com/wanli1145/davenport-c5/releases/tag/v2.0.0)
 
-[Full manuscript in Chinese](davenport/证明稿.md) · [Offline MathML edition](https://github.com/wanli1145/davenport-c5/releases/download/v1.0.0/Davenport-C5-manuscript.html) · [Proof package](https://github.com/wanli1145/davenport-c5/releases/download/v1.0.0/Davenport-C5-proof.zip) · [Reproduction guide](davenport/README.md)
+[English paper, 17 pages](paper/main.pdf) · [LaTeX](paper/main.tex) · [Offline reproducibility package](https://github.com/wanli1145/davenport-c5/releases/download/v2.0.0/Davenport-C5-v2-reproducibility.zip) · [Verification guide](paper/README.md)
 
-This repository records a proposed computer-assisted proof. It has not undergone journal peer review. The Lean files cover selected statements. The exhaustive search and the complete upper bound have **not** been verified end to end in Lean. The publishing account identifies the depositor. No paper author list is assigned in this version.
+The draft presents a computer-assisted result on $C_5^3$ and a separate periodicity theorem for finite abelian groups over fields. Generative AI contributed substantially to the mathematics, code, checks and writing. The depositing account identifies the publisher of the files. No paper authors have been assigned. Independent human verification and journal peer review are pending.
 
-## Main claim
+## What changes in v2
 
-For every prime $p>5$ and integers $0\leq a\leq b\leq c$, the draft proposes
+- **Sharp integer weights.** For $t\ge 1$, among sequences of $5t+13$ terms over $C_5^3$, the largest minimum sum of absolute integral weights in a degree-$t$ identity is $2^{t+2}-1$. The upper bound uses the finite computation. Section 5 gives an explicit extremal sequence at every modulus, without claiming a universal upper bound at larger moduli.
+- **Periodicity.** Write the group exponent as $mq$, with $q$ the full power of the field characteristic dividing it, or $q=1$ in characteristic zero. The draft shows that the incidence threshold eventually equals $mt$ plus a function of $t$ modulo $q$. Section 2 is independent of the enumeration.
+- **Exact oscillation.** For odd $m>1$ in characteristic two, Theorem 6.4 gives $\kappa_{2h+r}(C_{2m})=2m(h+1)+r$ for $h\ge0$ and $r=0,1$. The correction has least period two.
+- **Further constructions.** Section 7 gives a character criterion over odd moduli and a sufficient condition for repeated directions in arbitrary finite abelian groups.
+
+## The Davenport application
+
+For every prime $p\ne5$ and integers $0\leq a\leq b\leq c$, the draft proposes
 
 $$
 D(C_{5p^a}\oplus C_{5p^b}\oplus C_{5p^c})=5(p^a+p^b+p^c)-2.
@@ -25,7 +32,7 @@ $$
 
 This is the proposed $m=5$ extension of [Pop, Rad and Țurcaș, Theorem B](https://arxiv.org/abs/2611.20197), whose incidence identities and transfer principle provide the starting point. Their Theorem B treats $m=2,3,4$. We make no claim of priority over other work.
 
-## Proof and verification
+## Finite proof and verification
 
 Append the negative total to make a zero-sum sequence. Changing the deleted position preserves the moment conditions by signed complementation. A short zero-sum block then permits induction. For the remaining low degrees, remove $t-1$ disjoint zero-sum blocks and cover the remainder with $2r+1$ proper zero-sum blocks, each position appearing exactly $r$ times. Orienting the blocks at a deleted position supplies the first moments. Successively restoring the removed blocks raises the degree. A group-algebra argument transfers the resulting identity to the stated family.
 
@@ -37,27 +44,18 @@ Append the negative total to make a zero-sum sequence. Changing the deleted posi
 
 At length 19 the verifier can also accept a direct partition into blocks of sizes 6, 6 and 7. It separately checks the rank-at-most-two case and the short zero-sum bound at length 33. The [coverage checker](davenport/cover/check.cpp) expands representatives and traverses normalized words independently of the [generator](davenport/enumeration/scan.cpp). The [integer checker](davenport/linear/verify.py) verifies every deletion. An [alternative Fourier construction](davenport/structural/README.md) uses the same classification.
 
-From the repository root, using Python 3.10+ and Clang or GCC with C++17 and unsigned 128-bit integers, run
+From the repository root, use Python 3.10 or later and a C++17 compiler supporting unsigned 128-bit integers.
 
 ```sh
-cd davenport
-python3 replay.py
+python3 -IB paper/verify.py --full
 ```
 
-For byte-for-byte regeneration of the representative lists, the alternative certificates and the [five auxiliary Lean files](davenport/formal/), use Lean 4.36.0 with `Init` and run the following from `davenport/`.
+This runs five supplementary checks, verifies the pinned data, regenerates the lists and checks both certificate constructions. Add `--lean lean` for the five auxiliary Lean 4.36.0 files. Those files do not formalize the full enumeration or the main theorems. See the [reference run](paper/verification.log) for comparison.
 
-```sh
-python3 replay.py --regenerate --alternate --lean lean
-```
+## Version history
 
-The verified [file manifest](davenport/SHA256SUMS) and [reference log](davenport/verification.log) are included. The SHA-256 digest of the release asset `Davenport-C5-proof.zip` is
-
-```text
-8e6f0f49c4445a2ce7eb614f084e785fb89a19165df4d68aa07b7adf580793ca
-```
-
-GitHub's automatically generated source archives have different contents and hashes. The standalone HTML file uses MathML and can be opened offline. AI tools assisted with the mathematical arguments, code, tests and exposition. Independent scrutiny is welcome, especially of the normalization and pruning in the finite search.
+The [original Chinese draft](davenport/证明稿.md) and the [v1.0.0 release](https://github.com/wanli1145/davenport-c5/releases/tag/v1.0.0) remain available. The 39 files under `davenport/` are unchanged from [the first commit](https://github.com/wanli1145/davenport-c5/tree/70b11b36deb29a682a96880be9a908b31aead8b1). The English revision and additional results are recorded separately in v2.0.0.
 
 ## 中文说明
 
-本仓库由 **@wanli1145** 发布首版研究草稿，暂不列论文作者。全文、源码、整数证书、替代构造和五份 Lean 辅助文件均收录在首版中。本文提出秩三 Davenport 常数一个混合素数族的计算机辅助证明，保留三个不同指数。论文尚未经过期刊同行评审，整体上界尚未在 Lean 中形式化。请从[正文第 4、5 节](davenport/证明稿.md)和[重放说明](davenport/README.md)开始复核。
+[英文修订稿](paper/main.pdf)新增全阶整数权范数的精确极值、任意有限阿贝尔群上关联阈值的最终周期性，以及特征 2 下循环群的精确公式。[首版中文稿](davenport/证明稿.md)及复验材料保留原样。发布账号为 @wanli1145，暂不列论文作者。研究使用了生成式 AI，全文尚待独立人工复核，未经过期刊同行评审，Lean 仅覆盖局部结论。
