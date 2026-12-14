@@ -1,0 +1,3 @@
+S19 count=101822 cover_sizes={5: 101817, 7: 5} removed_sizes={(): 101822} direct_checks=1934618
+S24 count=5764 cover_sizes={3: 2054, 5: 3710} removed_sizes={(6,): 5763, (7,): 1} direct_checks=138336
+S29 count=3 cover_sizes={5: 3} removed_sizes={(6, 6): 3} direct_checks=87

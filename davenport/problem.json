@@ -1,0 +1,5 @@
+{
+  "title": "秩三 Davenport 常数的混合素数族",
+  "question": "设 C_n=ℤ/nℤ（包括 C_1 为平凡群）。对有限交换群 G，D(G) 是最小的正整数 L，使 G 中任意长 L 的序列（允许重复，按位置取子列，每个位置至多取一次）必有非空零和子列。证明或否证：对每个素数 p>5 和所有整数 0≤a≤b≤c，都有 D(C_{5p^a} ⊕ C_{5p^b} ⊕ C_{5p^c}) = 5(p^a+p^b+p^c)−2。保留全部参数和精确常数，不假设三因子等阶。需要无条件的全称证明或可验证反例，区分子引理和主定理。",
+  "keywords": "Davenport constant rank three, integral zero-sum incidence identities, short zero-sum sequences elementary abelian group, multiwise Davenport constants"
+}

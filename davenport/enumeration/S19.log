@@ -1,0 +1,22 @@
+length 19 planar_nodes 49673 planar_max 12
+444 nodes 10219022 leaves 182789 classes 29157 out 8522 basis_check 182789 multisets 43165888000
+443 nodes 21239745 leaves 274997 classes 109011 out 29669 basis_check 274997 multisets 161805864000
+442 nodes 41008547 leaves 292566 classes 57928 out 17051 basis_check 292566 multisets 85949856000
+441 nodes 17706690 leaves 1265 classes 55 out 2 basis_check 1265 multisets 72912000
+433 nodes 31904047 leaves 274028 classes 81348 out 21551 basis_check 274028 multisets 120876192000
+432 nodes 41718317 leaves 167718 classes 53449 out 18918 basis_check 167718 multisets 79474080000
+431 nodes 10309424 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+422 nodes 68429304 leaves 193875 classes 13961 out 6020 basis_check 193875 multisets 20727096000
+421 nodes 14039294 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+411 nodes 17286257 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+333 nodes 36343187 leaves 174307 classes 11362 out 89 basis_check 174307 multisets 16769760000
+332 nodes 33609612 leaves 56035 classes 6881 out 0 basis_check 56035 multisets 10189080000
+331 nodes 7131476 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+322 nodes 48468323 leaves 47101 classes 2595 out 0 basis_check 47101 multisets 3842016000
+321 nodes 9863735 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+311 nodes 12643273 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+222 nodes 77635179 leaves 49536 classes 431 out 0 basis_check 49536 multisets 627936000
+221 nodes 16611975 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+211 nodes 21777839 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+111 nodes 46879306 leaves 0 classes 0 out 0 basis_check 0 multisets 0
+total nodes 584824552 leaves 1714217 classes 366178 out 101822 basis_check 1714217 multisets 543500680000
