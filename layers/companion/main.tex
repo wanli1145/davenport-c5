@@ -1,0 +1,1093 @@
+% This file uses only the standard AMS and LaTeX packages listed below.
+% The bibliography is embedded. No shell escape or external data files are required.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[textwidth=150mm,textheight=228mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Davenport constants in rank three and missing sums in doubled groups},pdfauthor={}}
+
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\charac}{\operatorname{char}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\repo}{https://github.com/wanli1145/davenport-c5}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\title[Davenport constants in rank three]{Davenport constants in rank three and\\ missing sums in doubled groups}
+
+\date{Research draft, 15 December 2026}
+\subjclass[2020]{Primary 11B75. Secondary 11P70, 05D05, 20K01}
+\keywords{Davenport constant, zero-sum sequence, finite abelian group, uniform cover}
+\begin{abstract}
+Let $a,b$ be positive integers with $a\mid b$. We give a
+computer-assisted proof of
+$D(C_m\oplus C_{ma}\oplus C_{mb})=m(1+a+b)-2$
+for $m\in\{2,3,4,5,6,8,10\}$.
+The main structural result determines the van Emde Boas invariant
+of $K=C_2\oplus C_{2a}\oplus C_{2b}$. At length $D(K)-2$ the
+missing subset sums of a zero-sum-free sequence lie in a coset
+avoiding zero. The proof of this assertion needs no enumeration.
+It uses a prescribed quotient for completions in rank two and a
+configuration on the six edges of a tetrahedron. Uniform covers
+over $C_j^3$ for $2\le j\le5$ then transfer the result to groups
+with first invariant factor $2j$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $C_n=\ZZ/n\ZZ$, with $C_1$ trivial. For a finite abelian group $G$
+written additively, let $D(G)$ be the least length forcing a nonempty
+zero-sum subsequence. Throughout, equal entries at different positions
+are distinguished. For $G=\bigoplus_{i=1}^d C_{n_i}$ with
+$n_1\mid\cdots\mid n_d$, the sequence formed by taking $n_i-1$ copies of
+each standard generator shows that
+\[
+ D(G)\ \ge\ D^*(G):=1+\sum_{i=1}^d(n_i-1).
+\]
+The question of equality in rank three is a longstanding problem
+in zero-sum theory \cite[Conjecture~3.5]{GG}. In higher rank there are
+counterexamples even for equal cyclic factors. For fixed rank and
+sufficiently large equal factors, Gao, Geroldinger, Wang and Zeng
+\cite[Theorems~1.1 and~1.2]{GGWZ} obtain equality. Our application
+allows three different orders.
+
+\begin{theorem}[Small first invariant factor]\label{thm:ranktwo}
+Let $2\le m\le5$. For all positive integers $a\mid b$,
+\[
+ \boxed{D(C_m\oplus C_{ma}\oplus C_{mb})=m(1+a+b)-2.}
+\]
+More generally, let $H$ be a subgroup of a finite abelian group $G$
+with $G/H\simeq C_m^3$. If $H$ is trivial or its van Emde Boas
+invariant satisfies $\nu(H)=D(H)-2$, then
+\[
+ D(G)\le m(D(H)+2)-2 .
+\]
+\end{theorem}
+
+\begin{theorem}[Doubled groups]\label{thm:double}
+Let $a\mid b$ be positive integers and $K=C_2\oplus C_{2a}\oplus C_{2b}$.
+Then
+\[
+ \nu(K)=D(K)-2=2(a+b)-2 .
+\]
+When $a=1$ or $2\mid a$, we also have $\nu_2(K)=D(K)-2$.
+Consequently for $m\in\{6,8,10\}$,
+\[
+ \boxed{D(C_m\oplus C_{ma}\oplus C_{mb})=m(1+a+b)-2.}
+\]
+\end{theorem}
+
+The invariant $\nu$ concerns the sums missing from a sequence,
+and $\nu_2$ requires a coset of index two. Precise definitions
+are given in Section~\ref{sec:universal}. The assertion about
+$\nu$ in Theorem~\ref{thm:double} uses the classical Davenport
+formula for first factor two and the inverse theorem in rank two.
+The finite input of Section~\ref{sec:finite} is needed only for the
+transfer to the larger first factors. For example, at $m=10$ and
+$(a,b)=(6,30)$ the formula gives $D(C_{10}\oplus C_{60}\oplus C_{300})=368$.
+
+There are no coprimality restrictions on $a,b,m$. At $m=5$ the
+formula gives $D(C_5\oplus C_{30}\oplus C_{150})=183$.
+The natural kernel $C_6\oplus C_{30}$ has three prime divisors.
+Its direct sum with $C_5^3$ would have exponent $30$, whereas the
+original group has exponent $150$.
+For $m=2$ the equality is classical, as recalled in \cite[Theorem~2.7]{GS}. The direct-sum
+families in \cite[Corollary~C]{PRT} have a primary kernel and
+quotient of modulus $2,3$ or $4$. Earlier work on fixed small
+factors includes \cite{Gao,BHS,BM}. Our claim concerns the whole range
+of the two varying invariant factors, including cases where the
+natural quotient does not split. No assertion of novelty is made
+for each special case.
+
+The essential point is to find many partitions with the \emph{same}
+first $D(H)-2$ blocks. An inverse zero-sum theorem in the kernel
+then maps all possible completions to one nonzero value in a quotient.
+Each of an odd number of sets splits the remaining positions into
+two blocks, and every remaining position lies in equally many sets. Counting their
+sums in two ways forces that value to vanish. This only needs the
+known ordinary invariant $\nu$. We also compute the index-$p$
+variant for rank-two groups in Corollary~\ref{cor:nup}.
+This prescribes a common field for the geometric argument in
+Section~\ref{sec:double}.
+
+
+To see the obstruction to the direct inductive method, consider $m=5$
+and a kernel $H$ with $D(H)=d\ge2$. The least length forcing $d$
+pairwise disjoint nonempty zero sums in $C_5^3$ is $5d+10$
+\cite[Theorem~1.1]{Yiu}. We need a bound of $5d+8$.
+Appending a balancing position gives a zero-sum sequence at length
+$5d+9$. We fix $d-2$ blocks and use several ways to split the rest.
+
+We call a nonempty set of positions of sum zero a \emph{block}.
+We write $\sigma(E)$ for the sum on $E$ and $g^{[j]}$ for $j$ copies
+of $g$. After a projection the word block refers to the projected
+sum, and we specify which group is used for subsequent sums.
+A cover of multiplicity $r$ is a list, with repetitions allowed,
+of blocks covering every position exactly $r$ times.
+The finite assertions are proved in Section~\ref{sec:finite}.
+
+\begin{lemma}\label{lem:kernel}
+For $m\in\{2,3,4,5\}$ one has $D(C_m^3)=3m-2$.
+\end{lemma}
+\begin{proof}
+For completeness, write $m=p^a$ and work in the group algebra over
+$\FF_p$ with basis $[x]$. Each $Y_i=[e_i]-1$ on a standard generator
+satisfies $Y_i^m=0$. Every $[x]-1$ lies in the ideal generated by
+the three $Y_i$. A product of $3m-2$ such differences vanishes by
+degree. The empty subset contributes $\pm1$ to the coefficient of
+$[0]$, so there is a nonempty zero sum. The generator construction
+gives equality.
+\end{proof}
+
+\section{Uniform covers and the kernel}\label{sec:universal}
+
+Let $\Sigma(T)$ include the empty subset sum. For a nontrivial finite
+abelian group $H$, write $\nu(H)$ for the least length from which
+every zero-sum-free sequence $T$ over $H$ has its missing sums
+$H\setminus\Sigma(T)$ contained in a coset disjoint from zero. This invariant of van Emde Boas was designed to study
+Davenport constants in rank three. See \cite[(1.1)--(1.2)]{GY}.
+One has $D(H)-2\le\nu(H)\le D(H)-1$. The lower value is known in
+rank at most two and for primary groups. It does not hold for every
+finite abelian group \cite{GWY}.
+
+\begin{prop}[Transfer by uniform covers]\label{prop:nu}
+Let $Q$ be a finite abelian group and $d=D(H)\ge2$ with
+$\nu(H)=d-2$. Suppose every zero-sum sequence of length $L+1$
+in $Q$ can be partitioned into $d-2$ nonempty zero-sum blocks and
+a nonempty zero-sum remainder. Require that the remainder admit
+$2r+1$ nonempty proper zero-sum blocks covering each position $r$
+times, for some $r\ge1$ depending on the sequence and partition.
+For every finite abelian group $G$ with subgroup $H$ and quotient
+$Q$, one has $D(G)\le L$.
+\end{prop}
+\begin{proof}
+Suppose $L$ terms in $G$ have no nonempty zero sum. Adjoin the
+negative of their sum to obtain a minimal zero sum $S$ of length
+$L+1$. In fact, a proper vanishing subsequence containing the new
+position would have a nonempty vanishing complement.
+Apply the hypothesis to the projection of $S$. Let $T$ be the
+sequence in $H$ of the sums of the $d-2$ fixed blocks, and let $R$
+denote the remaining positions.
+
+For each cover member $E$, the fixed blocks, $E$ and $R\setminus E$
+partition $S$. Their sums in $H$ form a minimal zero sum of length $d$.
+Consequently $T$ is zero-sum-free, and both $-\sigma(E)$ and
+$-\sigma(R\setminus E)$ lie outside $\Sigma(T)$. As $T$ is fixed,
+there is a single quotient map $\pi$ of $H$ and a single nonzero
+element $c$ in its target with
+\[
+ \pi(\sigma(E))=\pi(\sigma(R\setminus E))=c
+\]
+for every member of the cover. Thus $\pi(\sigma(R))=2c$.
+Sum the images of the block sums with repetitions, or count at
+each position first. This gives $(2r+1)c=2rc$, a contradiction.
+Only sums already in $H$ were passed to $\pi$.
+\end{proof}
+
+For $m\in\{2,3,4,5\}$ put $N_m(t)=m(t+3)-1$.
+A block in $C_m^3$ is called short if its length is at most $m$.
+The following finite input is proved in Section~\ref{sec:finite}.
+
+\begin{prop}\label{prop:small}
+For $m=2,3,4,5$ put $h_m=1,2,2,3$, respectively.
+Every sequence of length at least $N_m(h_m+1)$ over $C_m^3$
+has a short block. For $1\le t\le h_m$, every zero-sum sequence
+of length $N_m(t)$ without short blocks admits the removal of $t-1$
+disjoint blocks so that the nonempty remainder has a uniform cover
+as in Proposition~\ref{prop:nu}, with $r\le3$.
+\end{prop}
+
+\begin{lemma}\label{lem:partition}
+For each $m$ in Proposition~\ref{prop:small} the same removal and
+cover conclusion holds for every $t\ge1$ and every zero-sum sequence
+of length at least $N_m(t)$.
+\end{lemma}
+\begin{proof}
+Group positions into exactly $N_m(t)$ nonempty parts and work with
+their sums. Expanding whole parts preserves all incidence counts.
+Without a short block the result follows from Proposition~\ref{prop:small}.
+Otherwise remove one short block and induct if $t>1$.
+For $t=1$ the remaining zero-sum sequence has at least $3m-1$
+terms, and $D(C_m^3)=3m-2$ by the primary-group formula
+(Lemma~\ref{lem:kernel}). It therefore splits into two nonempty
+blocks. With the short block these give a cover of multiplicity one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ranktwo}]
+For the trivial kernel use $D(C_m^3)=3m-2$.
+Otherwise apply Proposition~\ref{prop:nu} and Lemma~\ref{lem:partition}
+with $t=D(H)-1$, so $L=N_m(t)-1=m(D(H)+2)-2$.
+For $G=C_m\oplus C_{ma}\oplus C_{mb}$ with $a\mid b$ take reduction
+modulo $m$ in each coordinate. The kernel $C_a\oplus C_b$ has
+$D(H)=a+b-1$ by \cite[Theorem~2.4]{Zhong}. For nontrivial $H$,
+$\nu(H)=D(H)-2$ by the cyclic case or the rank-two theorem
+\cite[Theorem~3.4.11]{GGZ} recalled in \cite[Introduction]{GY}.
+Lemma~\ref{lem:holes} below gives this last conclusion in a more
+precise form.
+The standard generator sequence gives the matching lower bound.
+\end{proof}
+
+A further example is $H=C_2^2\oplus C_{2n}$, $n\ge1$. Here
+$D(H)=2n+2$ and $\nu(H)=D(H)-2$ by \cite[Theorem~4.7]{GY}.
+The same reduction gives
+\[
+ D(C_{2m}^2\oplus C_{2mn})=2mn+4m-2\qquad (2\le m\le5).
+\]
+This application makes no priority claim for the individual families.
+
+\subsection{An index prescribed by the smaller factor}
+
+In the notation of \cite[Definition~3.1]{GY}, $\nu_p$ imposes the
+additional requirement that the subgroup have index $p$. The
+ordinary rank-two conclusion for $\nu$ is known
+\cite[Theorem~3.4.11]{GGZ}. For $C_a^2$ with $a\ge5$ under Property B,
+the common-value statement appears in \cite[Lemma~13(1)]{BHS}.
+We give the argument for arbitrary invariant factors and keep a
+specified target for the homomorphism.
+
+\begin{lemma}[A common value for all completions]\label{lem:holes}
+Let $H$ be a nontrivial finite abelian group of rank at most two. Let
+$T$ be a zero-sum-free sequence of length $D(H)-2$ and put
+\[
+ A(T)=\{z\in H: Tz\text{ is zero-sum-free}\}=H\setminus(-\Sigma(T)).
+\]
+If $A(T)$ is nonempty, there exist an integer $l>1$ and a homomorphism
+$\phi:H\to C_l$ such that $\phi(z)=1$ for every $z\in A(T)$.
+When $H=C_a\oplus C_{ma}$, $a\ge2$, we may take $l=a$.
+\end{lemma}
+
+\begin{proof}
+We seek a homomorphism taking the value $-1$ on all \emph{holes},
+the elements outside $\Sigma(T)$. Fix $z\in A(T)$ and append
+$-\sigma(Tz)$ to $Tz$. The resulting sequence $U$ is a minimal zero
+sum of length $D(H)$, since a proper vanishing subsequence or its
+complement would give a nonempty zero sum in $Tz$. Thus $T$ is obtained
+from one fixed $U$ by deleting two positions. We compute the holes
+from this one representation, without requiring any compatibility
+between different choices of $z$.
+
+In $C_l$ a minimal zero sum of length $l$ consists of $l$ copies of
+a generator. Indeed the initial $l$ partial sums, including zero, are
+distinct and run through the group. Interchanging adjacent entries
+can alter only one of these sums and hence leaves it fixed. This
+forces equality of all entries, and minimality gives the order.
+There is then just one hole, the negative of that generator.
+
+Let $H=C_a\oplus C_{ma}$, $a\ge2$, $m\ge1$. We have
+$D(H)=a+ma-1$. Use the rank-two inverse theorem in the form of
+\cite[Theorems~2.4 and~2.5]{Zhong}. We treat both types, with $l=a$.
+
+\smallskip\noindent
+\emph{Type I.} There is a basis $F,G$ of orders $u,v$ with
+$\{u,v\}=\{a,ma\}$, and
+\[
+ U=F^{[u-1]}\prod_{i=1}^v(G+c_iF),\qquad \sum_i c_i\equiv1\pmod u.
+\]
+The orders follow also from $uv=ma^2$ and $u+v=a+ma$. Let $j$ be the number of deletions among the copies of $F$ and write
+a hole as $xF+yG$, $0\le y<v$. Coordinates will be reduced modulo
+$a$ only after computing the attainable $x$ modulo $u$.
+
+If $j=0$, every height $0\le y\le v-2$ is filled, so $y=-1\bmod a$
+for all holes. If $j=1$, let $c_*$ denote the deleted coefficient.
+Each choice of $y$ surviving mixed terms with coefficient sum $w$
+fills every $x$ except $w-1\bmod u$. If the surviving coefficients
+are all equal to $c$, every hole satisfies $x-cy=-1\bmod a$.
+Otherwise every interior height $1\le y\le v-2$ is filled, by
+exchanging two different coefficients. The only possible holes have
+coordinates $( -1,0)$ and $(-c_*,v-1)$. For both,
+$x-(c_*-1)y=-1\bmod a$.
+
+Suppose $j=2$, so $u\ge3$. At height zero the empty and full choices
+of mixed terms have coefficients $0,1$, leaving only $x=-1\bmod u$.
+For a hole at $1\le y<v$, every $y$-term coefficient sum must belong
+to $\{x+1,x+2\}$ modulo $u$. The coefficients are not all equal
+since $a$ divides $u$ and $v$, whereas $\sum_i c_i\equiv1\pmod a$.
+There can be at most two distinct coefficients. Indeed, if three
+were distinct and $y\le v-2$, fix $y-1$ other positions and vary
+the last one among those three. For $y=v-1$ take complements.
+Exchanging positions shows that the two values are consecutive,
+say $c,c+1$. Let $h$ be the number of copies of $c+1$. Then
+$h\equiv1\pmod a$. The attainable sums at height $y$ are
+\[
+ cy+k,\qquad \max(0,y-v+h)\le k\le \min(y,h).
+\]
+At an interior hole this integer interval has exactly two terms:
+it has at least two by exchange, and three consecutive terms would
+be distinct modulo $u$. Its lower end is $0\bmod a$. Indeed, if it
+is positive, an interval of two terms forces $v-y=1$ or $v-h=1$.
+In the first case the lower end is $h-1$. In the second, $a\mid2$
+since $h\equiv1\pmod a$ and $v\equiv0\pmod a$. Thus $a=2$, and
+$u\ge3$ implies $v=2$, so a positive lower end is impossible.
+As $u\ge3$, the first of the two consecutive residues is $x+1$.
+Hence $x-cy=-1\bmod a$ at every hole, including height zero.
+If there are no interior holes, projection onto $x$ suffices.
+
+\smallskip\noindent
+\emph{Type II.} In this case $m\ge2$ and there are generators $F,G$
+of $H$ as a pair, with $\ord(G)=ma$ and $\ord(F)>a$, such that
+\[
+ U=F^{[sa-1]}G^{[(m-s)a+\epsilon]}
+       \prod_{i=1}^{a-\epsilon}(G-x_iF),
+ \quad x_i\ge1,\quad \sum_i x_i=a-1.
+\]
+Here $1\le s\le m-1$, $1\le\epsilon\le a-1$, $s>1$ implies $aF=aG$,
+and $\epsilon=1$ implies $aF\ne aG$.
+Pass to $H/\langle aG\rangle=C_a^2$, in which the images of $F,G$
+form a basis. Except when $\epsilon=1$ and both deletions are copies
+of $G$, set aside $(s-1)a$ copies of $F$ and $(m-s)a$ copies of $G$
+in $T$. These counts are available: if $s>1$, then $\epsilon\ge2$
+and $a\ge3$. The set-aside positions form $m-1$ blocks of size $a$,
+each summing to $aG$. Their unions realize the entire kernel.
+Consequently a hole must project to a hole for the remaining terms.
+These are a type I sequence in $C_a^2$ with two positions deleted:
+the original coefficients in the quotient have sum $-(a-1)$.
+The type I argument supplies the homomorphism, pulled back to $H$.
+
+In the exception, $s=1$ and $aF=w aG$ for some $2\le w\le m-1$,
+since $aH=\langle aG\rangle$ and $aF\ne0,aG$. Now
+\[
+ T=F^{[a-1]} G^{[(m-1)a-1]} (G-F)^{[a-1]}.
+\]
+Write a target as $rF+bG$ with $0\le r<a$ and $b$ modulo $ma$.
+Choosing $k$ mixed terms and the least nonnegative residue of $r+k$
+modulo $a$ as the number of copies of $F$ gives, after adding copies of $G$,
+all $b$ in the interval
+\[
+ [k,k+(m-1)a-1]-wa\,\mathbf1_{\{r+k\ge a\}} .
+\]
+For $0\le k<a-r$ the union is $[0,ma-2-r]$. If $r>0$, the remaining
+intervals cover $[a-r-wa,(m-w)a-2]$, containing $[-r-1,-1]$.
+Thus only $-G$ is missing. Projection to the $G$-coordinate modulo
+$a$ in the above quotient finishes the proof.
+\end{proof}
+
+\begin{cor}\label{cor:nup}
+For $H=C_a\oplus C_b$, $2\le a\mid b$, and a prime $p\mid b$,
+\[
+ \nu_p(H)=
+ \begin{cases}
+ D(H)-2& p\mid a,\\
+ D(H)-1& p\nmid a .
+ \end{cases}
+\]
+\end{cor}
+\begin{proof}
+If $p\mid a$, compose the homomorphism to $C_a$ constructed in
+Lemma~\ref{lem:holes} with reduction modulo $p$.
+A nonempty set of holes then maps to $-1$, giving index $p$.
+At length $D(H)-1$ there are no holes. The bounds in
+\cite[(3.2)]{GY} give the result. If $p\nmid a$ take
+$T=F^{[a-2]}G^{[b-1]}$ on the standard basis.
+The hole $-F$ maps to zero under every homomorphism to $C_p$,
+precluding any coset of index $p$ avoiding zero. This gives
+the second case.
+\end{proof}
+
+\section{The missing sums for a doubled group}\label{sec:double}
+
+We prove Theorem~\ref{thm:double}. Let
+\[
+ K=C_2\oplus C_{2a}\oplus C_{2b},\quad H=2K,\quad
+ Q=K/H=\FF_2^3,\quad d=D(H)=a+b-1.
+\]
+Then $D(K)=2d+2$ by \cite[Theorem~2.7]{GS}. Write $\bar u$ for the
+\emph{colour} of $u$ in $Q$. A line of the Fano plane means a triple
+of distinct nonzero colours summing to zero. Its complement among
+the seven points is an affine plane avoiding zero.
+For $d=1$ a zero-sum-free pair spans a plane in $K=Q$, and the
+missing sums form its complement. Assume $d\ge2$.
+
+Call a minimal zero sum an atom. Given a partition of an atom
+over $K$ into blocks of colour sum zero, the sums of the blocks,
+taken in $K$, form an atom over $H$. Indeed, a proper nonempty zero
+sum of blocks would give one in the original atom. Thus the number
+of blocks is at most $d$. When there are exactly $d$ blocks and
+we fix $d-2$ of their sums as a sequence $B$, both other sums lie
+in $A(B)$ as defined in Lemma~\ref{lem:holes}. The same
+homomorphism for $B$ works for every such partition, even if we
+vary the atom.
+
+\begin{lemma}\label{lem:parity}
+An atom of length $2d+2$ over $K$ contains no term of colour zero.
+Its colours of odd multiplicity form an affine plane avoiding zero.
+\end{lemma}
+\begin{proof}
+Take out the $k$ terms of colour zero singly and pair the other
+terms within each colour as far as possible. The remaining $s$
+distinct colours sum to zero. By taking complements among all
+seven points, $s$ is $0,3,4$ or $7$. The singletons and pairs
+already give $d+1+(k-s)/2$ blocks. For $s=0,3$ the total,
+including the remaining triple if present, exceeds $d$. For $s=4$
+we must have $k=0$. For $s=7$ we can take a line and its complement,
+forcing $k=1$ by parity and the block bound.
+
+In the last case fix the $d-2$ singleton and pair sums. By
+Lemma~\ref{lem:holes}, each of the seven line sums and each
+complementary sum maps to $1$ in the same nontrivial cyclic group.
+The total of the seven remaining terms maps to $2$. Each point
+occurs on three lines, so $7=3\cdot2$ in that group, a contradiction.
+Here we sum in $K$ before applying a homomorphism defined on $H$.
+\end{proof}
+
+\subsection{Reducing to six colours}
+Take a zero-sum-free sequence $T$ of length $2d$ with $A(T)$ nonempty.
+For every $x\in A(T)$, putting $y=-\sigma(T)-x$ gives an atom $Txy$,
+so $y\in A(T)$ too. We seek a homomorphism taking a common nonzero
+value on $A(T)$. This suffices since the missing sums are $-A(T)$,
+and a zero-sum-free sequence of length $D(K)-1$ has no missing sums.
+
+Fix a maximal pairing of equal colours in $T$, independently of $x$.
+Write $B$ for the pair sums and $R$ for the unpaired positions, of
+colour set $S$. By Lemma~\ref{lem:parity}, $|S|\in\{2,4,6\}$, since
+deleting two terms changes the parity of at most two colours. Put
+$P=\sum_{q\in S}q=\bar x+\bar y$. If $P\ne0$, the possible colours
+of completions occur in pairs $\{q,q+P\}$, with neither colour zero.
+If at most two pairs occur, their images in $Q/\langle P\rangle$
+are at most two distinct nonzero points of $\FF_2^2$. One linear
+form takes the value $1$ on both.
+
+If $|S|=2$, the two extra colours must complete $S$ to an affine
+plane avoiding zero. They are both outside the linear span of $S$,
+so we can pass to the quotient by that span.
+
+Suppose $|S|=4$. The sequence $B$ has length $d-2$. Fix the
+homomorphism $\phi$ supplied by Lemma~\ref{lem:holes} for $B$.
+Every split of $Rxy$ into two nonempty blocks of colour sum zero
+gives value $1$ on both sums. Such splits exist in both cases below.
+
+If $P=0$, the colours in $S$ span $Q$, and $\bar x=\bar y$.
+In particular $\phi(\sigma(R))=1$. Choose $J\subset R$ of colour
+sum $\bar x$. Both $J$ and $R\setminus J$ can be combined with $x$,
+leaving the other part with $y$. Hence
+\[
+ \phi(2x)=\phi(x+\sigma(J))+\phi(x+\sigma(R\setminus J))
+             -\phi(\sigma(R))=1.
+\]
+The homomorphism on $K$ is $u\mapsto\phi(2u)$. If $2\mid a$ we
+choose $\phi$ with target $C_2$ by Corollary~\ref{cor:nup}.
+
+If $P\ne0$, the three points outside $S$ in the Fano plane are
+independent, so their sum $P$ lies in $S$. Then $S\setminus\{P\}$
+is a line. Exactly one of the two extra colours is in $S$, since
+the resulting odd support has size four. This colour $q$ lies on
+the line, as the other colour is nonzero. Call the corresponding
+completion $x$, the term of colour $q$ in $R$ $s_q$, and the sum
+on the line $\ell$. The three sums $\ell,x+s_q,x+\ell-s_q$ belong
+to proper nonempty blocks of colour sum zero in $Rxy$. Thus
+\[
+ \phi(2s_q)=\phi(\ell)+\phi(x+s_q)-\phi(x+\ell-s_q)=1.
+\]
+If all three choices of $q$ occurred, summing would give $2=3$.
+This leaves at most two pairs, as required.
+
+\subsection{An incidence configuration}
+It remains to consider $|S|=6$. Now $P$ is the missing point of
+the Fano plane. Assume for a contradiction that all three pairs
+of colours occur among completions. The four lines avoiding $P$
+meet pairwise at the six points of $S$, with two lines through
+each point. Label the lines $1,2,3,4$ and their intersections by
+the edges $e=ij$ of the complete graph on these four labels. The
+colour of $e$ and that of its opposite edge $e^*=kl$ sum to $P$,
+since the other four colours form the symmetric difference of
+two lines. Write $s_e$ for the term of $R$ at $e$. For each pair
+of opposite edges choose one completing pair $x_e,x_{e^*}$, with
+$\bar x_e=\bar s_e$. In $H$ put
+\[
+ V=-\sigma(B),\qquad L_i=\sum_{e\ni i}s_e,\qquad
+ W_e=W_{e^*}=\sum_{h\ne e,e^*}s_h,\qquad X_e=x_e+s_e .
+\]
+In a sum over opposite pairs take just one $W$ per pair. We have
+\begin{equation}\label{eq:tetra}
+ W_{ij}=L_i+L_j-2s_{ij},\qquad
+ \sum_{\{e,e^*\}}W_e=\sum_i L_i,\qquad X_e+X_{e^*}+W_e=V .
+\end{equation}
+
+Here $|B|=d-3$. The sequence $B,X_e,X_{e^*},W_e$ is an atom of
+length $d$. For $i\notin e$ so is $B,L_i,X_e,V-L_i-X_e$, since
+the line at $i$ misses $e$ and the last block consists of the
+three unused positions. Apply Lemma~\ref{lem:holes} first with
+$B,L_i$ fixed and then with $B,X_{e^*}$ fixed. This gives
+homomorphisms satisfying
+\begin{align}
+ f_i(X_e)&=1\quad(i\notin e), & f_i(V-L_i)&=2,\label{eq:faces}\\
+ g_e(L_i)&=g_e(L_j)=1\quad(e=ij),&
+ g_e(W_e)&=g_e(X_e)=1. \label{eq:edges}
+\end{align}
+For the second line, both $i$ and $j$ are outside $e^*$.
+
+If $H$ is cyclic each $g_e$ can be taken injective by the cyclic
+proof of Lemma~\ref{lem:holes}. All $L_i,W_e$ are then equal,
+and the middle identity in \eqref{eq:tetra} forces their common
+value to be zero. Otherwise choose one prime $p\mid a$ for all
+the maps, taking $p=2$ if possible. By Corollary~\ref{cor:nup}
+we can work in $H/pH=\FF_p^2$, with the same notation. In
+particular $L_i,W_e,X_e$ are nonzero. The level sets $f_i=1$
+and $g_e=1$ are affine lines avoiding the origin.
+
+\subsection{Characteristic two}
+Suppose $p=2$. The map
+$\lambda:Q\to H/2H$, $\bar u\mapsto 2u\bmod 2H$, is well defined
+and surjective. By \eqref{eq:tetra} and \eqref{eq:edges},
+$g_e(2s_e)=1$. None of the six colours is in the kernel, so the
+kernel is $\{0,P\}$. Opposite edges have the same image and the
+three images are distinct and nonzero. In particular
+$\sum_i L_i=\sum_e 2s_e=0$, and the three $W$ sum to zero.
+Writing $A,B',C$ for the three nonzero points, we see that the
+$W$ take all three values and that each value among the four
+$L_i$ occurs an even number of times.
+
+First let $L_1=L_2=A$ and $L_3=L_4=B'$. On each edge between
+the two classes both $W$ and $X$ belong to $\{A,B'\}$ by
+\eqref{eq:edges}. Hence $W_{12}=C$. Using a crossing pair in
+\eqref{eq:tetra} gives $V\in\{A,B'\}$. Thus precisely one of
+$X_{12},X_{34}$ equals $C$, say $X_{34}$. The line $f_1=1$
+contains $C,X_{23},X_{24}$, so $X_{23}=X_{24}$. Similarly
+$X_{13}=X_{14}$ from $f_2$. This gives $W_{13}=W_{14}$, which
+is impossible.
+
+Now suppose all $L_i=A$. For the pair with $W=B'$ both $X$ lie
+in $\{A,B'\}$, and for the pair with $W=C$ both lie in $\{A,C\}$.
+Consequently $V=A$, so these two pairs of $X$ are exactly
+$\{A,B'\}$ and $\{A,C\}$. For the pair with $W=A$ the two $X$
+coincide, say at $E$. Choose one edge from each of the first two
+pairs with values distinct from one another and from $E$. These
+edges share a vertex and lie in a triangle whose third edge is
+from the remaining pair. This contradicts \eqref{eq:faces}, as
+a line has only two points.
+
+\subsection{Odd characteristic with repeated or collinear points}
+For $p$ odd put $D_i=(V-L_i)/2$. The line $f_i=1$ contains
+$D_i$ and the three $X_e$ for $i\notin e$.
+
+If the $L_i$ are distinct with exactly three collinear, the
+intersection of each pair of opposite side lines is one of
+the three collinear points. These intersections are the three
+$W$ by \eqref{eq:edges}, each collinear point occurring once.
+The sum identity forces the fourth point to be zero.
+If the values are $A,A,B',C$ with $A,B',C$ noncollinear, the
+intersections give $W_{13}=W_{14}=A$, hence $W_{12}=B'+C$.
+This contradicts $g_{34}(B')=g_{34}(C)=g_{34}(W_{12})=1$.
+
+Suppose next that all four are collinear with at least two
+distinct. Their line avoids zero by \eqref{eq:edges}, so write
+it as $f=1$. If each opposite pair has an edge with distinct
+endpoints, all three $W$ lie on this line. Applying $f$ to the
+sum identity gives $3=4$. Thus we need only consider the order
+$A,A,B',B'$. Here $W_{13},W_{14}$ and all four crossing $X$
+lie on $f=1$, whence $f(V)=3$ and $f(W_{12})=2$.
+At least one of $X_{12},X_{34}$ lies off the line, say $X_{34}$.
+Both $f_1=1$ and $f_2=1$ contain $X_{34}$ and
+$D_1=D_2=(V-A)/2$, the latter on $f=1$. The two lines coincide
+and meet $f=1$ only in $D_1$. Thus all crossing $X$ equal $D_1$,
+so $W_{13}=W_{14}=A$ and $W_{12}=2B'$. This contradicts
+$g_{34}(W_{12})=g_{34}(B')=1$.
+
+Finally suppose all $L_i=A$. At least one $W_e$ differs from $A$
+by the sum identity. For each such pair both $X_e,X_{e^*}$ lie on
+the line through $A,W_e$, so $V-3A$ is a multiple of $W_e-A$.
+If $V\ne3A$ all $W$ lie on one line through $A$ avoiding zero,
+again giving $3=4$. If $V=3A$ then $D_i=A$ for every $i$. From
+each pair with $W_e\ne A$ select an edge with $X\ne A$, possible
+by \eqref{eq:tetra}. Any two selected edges lie in a triangle.
+By \eqref{eq:faces} their $X$ are collinear with $A$. Thus all
+$W$ are again on the same line through $A$ avoiding zero.
+
+\subsection{Odd characteristic in general position}
+It remains to consider four distinct $L_i$ with no three collinear.
+Take an affine dependence $\sum_i\lambda_i L_i=0$,
+$\sum_i\lambda_i=0$ with not all coefficients zero. Every
+$\lambda_i$ is nonzero. Opposite side lines meet at $W_{ij}$
+and are distinct, so $\mu_{ij}=\lambda_i+\lambda_j\ne0$,
+for otherwise the dependence would make them parallel. Hence
+\[
+ W_{ij}=\frac{\lambda_i L_i+\lambda_j L_j}{\mu_{ij}} .
+\]
+Choose $b_i$ with $\sum_i b_i=3$ and $\sum_i b_iL_i=V$. This is
+possible even in characteristic three by expressing $V-3L_1$
+in terms of two independent differences. Define a matrix by
+\[
+ M_{ij}=\lambda_i(1-b_j)+b_i\lambda_j,\qquad
+ M_{ii}=\lambda_i .
+\]
+The positions of $X_{ij},X_{kl}$ on the two opposite side lines
+are determined uniquely by their sum $V-W_{ij}$, since the two
+directions are independent. Substituting gives
+\[
+ X_{ij}=b_iL_i+b_jL_j+(1-b_i-b_j)W_{ij}
+       =\frac{M_{ij}L_i+M_{ji}L_j}{\mu_{ij}} .
+\]
+For each triangle $ijk$ the three $X$ are collinear by
+\eqref{eq:faces}. Taking their determinant in affine coordinates
+relative to the three vertices yields
+\begin{equation}\label{eq:cycle}
+ M_{ij}M_{jk}M_{ki}+M_{ji}M_{kj}M_{ik}=0 .
+\end{equation}
+
+First exclude zero off-diagonal entries. Draw an arrow $i\to j$
+when $M_{ij}=0$ for $i\ne j$. Since $M_{ij}+M_{ji}=\mu_{ij}\ne0$,
+opposite arrows are impossible. By \eqref{eq:cycle}, $i\to j$
+implies $i\to k$ or $k\to j$ for each other $k$. Now
+\[
+ \sum_j M_{ij}=\lambda_i,\qquad \sum_i M_{ij}=3\lambda_j .
+\]
+The row sum forces a vertex with two outgoing arrows to have
+three. Three incoming arrows would give $2\lambda_j=0$ by the
+column sum. Thus if any arrow exists some $i$ has three outgoing
+arrows. Then $b_j=1+(b_i/\lambda_i)\lambda_j$ for $j\ne i$.
+On the other three vertices $j,k,l$ this gives $M_{jk}=\lambda_k$
+and likewise for each ordered pair. Equation~\eqref{eq:cycle}
+now reads $2\lambda_j\lambda_k\lambda_l=0$, impossible.
+
+All the off-diagonal entries are therefore nonzero. Choose
+$r_1=1$ and $r_j=-M_{1j}/M_{j1}$ for $j\ne1$.
+Using \eqref{eq:cycle} on triangles containing $1$ gives
+$r_iM_{ij}=-r_jM_{ji}$ for every $i\ne j$. Put
+\[
+ N_{ij}=M_{ij}/\lambda_i=1-b_j+(b_i/\lambda_i)\lambda_j,\qquad
+ D=\operatorname{diag}(r_i\lambda_i).
+\]
+Then $D(N-I)=-(N-I)^tD$ and $DND^{-1}=2I-N^t$. The formula
+for $N$ gives rank at most two, hence $2I-N$ also has rank at
+most two. Thus the eigenspaces of $N$ at
+$0$ and $2$ each have dimension at least two. Yet
+$N\mathbf1=\mathbf1$ by the row sums. The three eigenvalues
+are distinct, contradicting dimension four.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:double}]
+The six-colour configuration with all three pairs has been excluded.
+Hence in this case too a linear form on $Q/\langle P\rangle$
+takes the common value $1$ on the completion colours. This proves
+the assertion for $\nu$, and for $\nu_2$ when $2\mid a$ since all
+the final maps can then be taken with target $C_2$.
+The case $a=1$ for $\nu_2$ is \cite[Theorem~4.7]{GY}.
+
+Let $G=C_{2m}\oplus C_{2ma}\oplus C_{2mb}$ with $2\le m\le5$.
+Since $mG\simeq K$ and $G/mG\simeq C_m^3$, Theorem~\ref{thm:ranktwo}
+gives $D(G)\le m(D(K)+2)-2=2m(1+a+b)-2$.
+The standard generators give equality.
+\end{proof}
+
+\begin{remark}
+The two-dimensional space $H/pH$ is essential to the incidence
+argument. Replacing $K$ by a group with first factor $4$ can give
+a three-dimensional space, where two affine planes need not have
+a unique point of intersection. Iterating the conclusion would
+require an additional argument.
+\end{remark}
+
+\section{The finite inputs}\label{sec:finite}
+\subsection{The smaller moduli}\label{sec:minor}
+We prove Proposition~\ref{prop:small} for $m=2,3,4$. When $t=2$, one
+removed block must be common to every partition obtained from the
+cover. Our calculation tests this requirement explicitly.
+
+For $m=2$, any eight entries contain zero or a repeated value.
+Seven entries without either consist of the seven nonzero vectors.
+The seven triples $\{x,y,x+y\}$ for distinct nonzero $x,y$ form a
+cover of multiplicity three.
+
+For $m=4$, suppose the reductions modulo two span dimension $r\le2$.
+Work in the inverse image of that span and quotient by an elementary
+subgroup of order $2^r$ so that the quotient has exponent two and
+order eight. Indeed the inverse image has order $8\cdot2^r$ and its
+double is exactly such a subgroup. Every eight terms yield a block
+of length at most two in this quotient. From $14$ terms extract four
+successive such blocks, with at least eight terms before the last.
+Their sums in the subgroup contain a nonempty zero sum of length at
+most two, giving a short block. With no restriction on the span,
+reduce instead modulo two with kernel $C_2^3$. From $22$ terms
+one can take eight such blocks, with the same conclusion.
+For $m=3$, a sequence in a plane without short blocks has at most
+eight terms: there are four pairs of nonzero opposites and each
+pair contributes at most two terms of one sign.
+
+Consequently every word to be enumerated contains a basis. For $m=4$
+independence modulo two makes the determinant a unit modulo four.
+Map the basis to the three standard generators, put these first and
+sort only the remaining entries by their codes $x+my+m^2z$.
+Multiple representations are harmless. For the short-block bound
+over $C_3^3$ at length $17$, allow any total sum. In all other runs
+the last entry is forced by sum zero.
+
+More precisely, at each prefix maintain the sets $P_j$ of sums of at
+most $j$ positions, including the empty set, $0\le j<m$. Append
+$v$ precisely if $-v\notin P_{m-1}$ and the ordering permits it.
+Then in descending order replace $P_j$ by
+$P_j\cup(v+P_{j-1})$ for $1\le j<m$. This is exhaustive since
+a new short block must use the appended position. The length-$17$
+run has no legal leaf. The other runs give the following counts,
+where the last three columns refer to the multiplicity of the
+cover on the remainder.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\hline
+$m$ & Length & Normalized words & $r=1$ & $r=2$ & $r=3$\\
+\hline
+3 & 11 & 878 & 0 & 849 & 29\\
+3 & 14 & 0 & 0 & 0 & 0\\
+4 & 15 & $442\,192$ & $217\,014$ & $225\,066$ & 112\\
+4 & 19 & $1\,704$ & 0 & $1\,704$ & 0\\
+\hline
+\end{tabular}
+\end{center}
+Each row of the witness file gives $t-1$ masks followed by $2r+1$
+masks. Bit zero denotes the first position. Check the former for
+nonempty disjoint blocks and the latter for nonempty proper blocks
+in the complement. Count incidences separately at every position.
+The search algorithm is immaterial once these tests pass on each
+word from the independent traversal.
+For $m=5$, Proposition~\ref{prop:F} below gives precisely the
+remaining assertion, since $N_5(4)=34>33$.
+
+\subsection{The modulus-five assertion}
+
+Put $Q=\FF_5^3$. In what follows a proper block of a remainder
+is required to be a proper subset of that remainder.
+
+\begin{prop}[Finite assertion]\label{prop:F}
+The following statements hold over $Q$.
+\begin{enumerate}
+\item Every sequence of length $33$ has a short block.
+\item Let $1\le t\le3$. Suppose that $S$ has length $5t+14$, has
+sum zero and has no short block. One can remove $t-1$ disjoint
+blocks so that the nonempty remainder has a cover by $2r+1$ proper
+blocks of constant multiplicity $r$, with $1\le r\le3$.
+\end{enumerate}
+\end{prop}
+
+The first assertion is known, since $\eta(C_5^3)=33$ by
+\cite[Theorem~1.7]{GHST}. Here $\eta$ is the least length forcing a
+nonempty zero sum of length at most the exponent. We also check this
+assertion directly. The second assertion is the principal finite
+input.
+
+\subsection{Proof of Proposition~\ref{prop:F} by exhaustive verification}
+We describe the enumeration precisely enough to specify a verifier
+without the search procedure that found the certificates. The data
+and two checkers are available in \cite{data}. The reader can ignore
+the certificate generators. We use a basis normalization and subset-sum
+updates related to those in \cite[Sections~4--5]{Yiu}. Here the
+normalization must also work at the shorter lengths.
+
+\subsubsection*{Coordinates and rank}
+Encode $(x,y,z)$ as $x+5y+25z$ with digits between $0$ and $4$.
+Add coordinates independently modulo $5$. A sequence without a short
+block omits $0$ and has multiplicities at most four. Every sequence of
+rank at most two embeds in the plane $z=0$. Starting with the empty
+word, append values from $1$ to $24$ in nondecreasing order, allowing
+repetitions, and reject precisely the extensions creating a short block.
+This visits $288\,025$ prefixes including the empty one, with maximum
+length $12$. Reaching length $13$ would signal failure.
+
+For a full-rank multiset, successively choose a value of greatest
+multiplicity outside the span of the previously chosen ones. Send
+the three chosen values to $e_1,e_2,e_3$ by a linear automorphism.
+Their multiplicities satisfy $4\ge\alpha\ge\beta\ge\gamma\ge1$.
+The multiplicity cap is $\alpha$ on the first axis, $\beta$ off
+that axis in the first coordinate plane, and $\gamma$ outside
+the plane. Conversely, when the three standard basis vectors
+occur with the stated multiplicities and the caps hold, that basis
+is a valid greedy choice. This describes all ties without a
+canonical tie-breaking convention. There are $\binom63=20$
+triples of multiplicities.
+
+\subsubsection*{Enumerating normalized words}
+Insert all the prescribed copies of the standard basis vectors.
+No short block arises among them by independence. Fill the
+remaining positions in nondecreasing code order, excluding the
+three basis codes and respecting the caps. For a prefix $W$ let
+$D_h(W)$ be the negatives of the sums of exactly $h$ positions,
+$0\le h\le4$. Initially only $D_0=\{0\}$ is nonempty. Appending $v$
+is forbidden exactly when
+$v\in D_0\cup\cdots\cup D_4$. Otherwise update, in decreasing order,
+\[
+                 D_h\gets D_h\cup(D_{h-1}-v),\qquad h=4,3,2,1.
+\]
+This follows by separating the sums using the new position from those
+avoiding it. Descending order prevents reuse. A forbidden value stays
+forbidden. The code represents each set by $125$ bits and translates
+it by cyclic shifts in the three digits. At initialization all $125^2$
+translations of singletons are compared with coordinate addition.
+The shifts preserve unions.
+
+For clarity, the following is the recursion of \code{cover/check.cpp}.
+Here $C$ is the candidate set before removing newly forbidden values,
+$h$ is the number of positions left and $a$ the required remaining sum.
+For length $33$ the sum parameter is ignored.
+\begin{quote}\begin{minipage}{\linewidth}\small
+\begin{verbatim}
+visit(prefix, C, h, a):
+    remove all currently forbidden values from C
+    if h = 1:
+        if length = 33: fail if C is nonempty
+        otherwise: if a belongs to C, check the leaf prefix + [a]
+        return
+    while C is nonempty:
+        if alpha * size(C) < h: return
+        remove its smallest element v from C
+        C' = C
+        if the new count of v is below its cap: insert v into C'
+        visit(prefix + [v], C', h-1, a-v)
+\end{verbatim}
+\end{minipage}\end{quote}
+Every eligible completion is reached. Its next value is present in
+the loop, smaller values will never be needed, and a repeat remains
+available until its cap is reached. If $M_v$ copies of $v$ are already
+present and $a_v$ is its cap, an extension has at most
+$\sum_{v\in C}(a_v-M_v)\le\alpha|C|$ more positions. This justifies
+the capacity test. At the last position the target sum forces the
+value. At length $33$ even one legal last value would contradict the
+claim. This unrestricted run terminates normally after $280\,986\,047$
+recursive calls, with no such extension.
+
+\subsubsection*{Checking a leaf}
+For each row on the list of length $n$, check its length, zero sum and
+lack of short blocks. Expand it in every allowed greedy basis.
+For each basis evaluate all $125$ linear combinations and invert
+this table to express every value of the row in that basis.
+Store the three multiplicities followed by the sorted nonbasis
+codes, with repetitions, as a full key. Equality is checked on
+the entire key. Linear automorphisms preserve zero sums and the
+positions of equal values can be matched by an arbitrary bijection.
+
+Every leaf must match a stored key, with just one additional
+acceptance rule at length $19$. Two disjoint blocks of length six
+leave a block of length seven, so the three form a cover with $r=1$.
+To check this rule, enumerate possible first six-term zero sums
+as submultisets. For each, compute sums of exactly six remaining
+positions by the same descending recurrence with positive shifts.
+Accept only if $0$ is reachable. Choosing one copy among equal
+available values in this subroutine loses no possibilities because
+the remaining multiplicities are the same. An unmatched leaf that
+fails this test stops the verifier.
+
+\begin{table}[ht]
+\caption{Coverage of the normalized words. A dash means the extra
+test is not called.}\label{tab:coverage}
+\centering
+\begin{tabular}{rrrrr}
+\hline
+$n$ & Words & Key matches & $6+6+7$ & Listed rows\\
+\hline
+19 & $1\,714\,217$ & $414\,977$ & $1\,299\,240$ & $101\,822$\\
+24 & $115\,459$ & $115\,459$ & --- & $5\,764$\\
+29 & $147$ & $147$ & --- & $3$\\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:coverage} records the run. A second implementation,
+\code{enumeration/scan.cpp}, visits distinct values by decreasing
+multiplicity and reduces by changes of basis. It regenerates the three
+lists byte for byte. Its counts of normalized words agree separately
+for all twenty multiplicity triples at each length. Completeness of
+the first check does not require uniqueness of the listed rows.
+
+\subsubsection*{Checking the witnesses}
+Row $i$ of \code{enumeration/S19.txt}, for example, is paired with
+row $i$ of \code{linear/S19.cert}. Each certificate is a list of
+integers representing subsets by bit masks, with bit zero referring
+to the first position. The checker \code{linear/verify.py} tests
+these conditions.
+\begin{enumerate}
+\item Every block is nonempty, uses only existing positions and
+has sum zero in each of the three coordinates modulo five.
+\item The first $t-1$ masks are disjoint. Each subsequent mask is
+proper in the remaining positions and uses none of the removed ones.
+\item There are $2r+1$ subsequent masks with $1\le r\le3$ and each
+remaining position occurs in exactly $r$ of them.
+\end{enumerate}
+Together with the leaf check these conditions prove the second part
+of Proposition~\ref{prop:F}. Table~\ref{tab:cert} counts the
+witnesses actually supplied. The last column counts additional position-deletion tests of the
+incidence construction from the longer draft. Only the uniform
+covers themselves are needed here.
+
+\begin{table}[ht]
+\caption{Uniform covers in the certificate files.}\label{tab:cert}
+\centering
+\begin{tabular}{rrrrr}
+\hline
+$n$ & $r=1$ & $r=2$ & $r=3$ & Deletions checked\\
+\hline
+19 & 0 & $101\,817$ & 5 & $1\,934\,618$\\
+24 & $2\,054$ & $3\,710$ & 0 & $138\,336$\\
+29 & 0 & 3 & 0 & 87\\
+\hline
+\end{tabular}
+\end{table}
+This completes the computer-assisted proof of Proposition~\ref{prop:F}.
+\nobreak\hfill\qedsymbol
+
+\subsection{The three certificates at length 29}
+To illustrate the calculation we give all three highest-degree
+rows in a form that can be checked by hand. Each eight-digit string
+is a vector of multiplicities in the order of the eight codes
+in the first column. The triple $(A_1,A_2,R)$ consists of the two
+removed blocks and the remainder. The last column gives the five
+covering blocks.
+\begin{center}\small
+\begin{tabular}{lll}
+\hline
+Codes and input & $A_1,A_2,R$ & Cover of $R$\\
+\hline
+$1,5,6,25,26,32,37,57$ & \code{10014000} & \code{00020203 13010002}\\
+\code{44444333} & \code{11400000} & \code{02000230 11030020}\\
+ & \code{23030333} & \code{20000211}\\
+\hline
+$1,5,6,25,27,34,44,107$ & \code{10011210} & \code{04000230 20001130}\\
+\code{44444441} & \code{10032000} & \code{10300101 03101001}\\
+ & \code{24401231} & \code{11400000}\\
+\hline
+$1,5,6,25,32,38,49,69$ & \code{10013100} & \code{10020113 21000301}\\
+\code{44443433} & \code{11400000} & \code{12030001 02000121}\\
+ & \code{23030333} & \code{01010130}\\
+\hline
+\end{tabular}
+\end{center}
+For instance the first $A_1$ has ordinary coordinate sum $(5,0,5)$.
+Each covering vector is bounded by $R$ componentwise and their sum
+is $2R$. For each value of positive multiplicity in $R$, take its
+positions in cyclic order, continuing from one block to the next.
+No block uses a position twice and the list goes around exactly twice.
+Thus the table gives covers of positions, even in the presence of
+repeated values.
+
+
+
+\section*{Reproduction and scope of verification}
+For the additional runs at moduli three and four the local companion
+package supplies the two traversals, the masks and a separate checker.
+Extract the accompanying \code{Davenport-rank-three-research.zip}.
+From the extracted root run \code{python3 reproduce.py}. These runs
+are additional to the previously released modulus-five calculation.
+
+The modulus-five data in \cite{data} are pinned to a single Git commit.
+The SHA-256 digest of the standalone release asset
+\code{Davenport-C5-proof.zip} is the concatenation of the two lines
+\begin{center}\ttfamily\small
+8e6f0f49c4445a2ce7eb614f084e785f\\
+b89a19165df4d68aa07b7adf580793ca
+\end{center}
+After extraction, enter the \code{davenport} directory and run
+\begin{center}
+\code{python3 replay.py --regenerate --alternate}
+\end{center}
+with Python 3.10 or newer and a C++17 compiler supporting unsigned
+128-bit integers. This checks the manifest, regenerates the input
+lists, verifies coverage and integer moments, and checks the
+alternative offsets. The finite calculation uses exact arithmetic.
+Its correctness relies on the covering argument, the implementations,
+and the computing environment. The main verification requires only
+\code{python3 replay.py} and does not require the generators to be
+complete.
+
+The legacy \code{--lean lean} option checks selected auxiliary
+statements. Neither the completeness of the searches nor the full
+mathematical argument has been formalized. The smaller-modulus runs, the transfer and
+the doubled-group theorem are subsequent to the public second
+release. We make no assertion here for general first factors,
+in particular $7$ and $9$.
+
+\section*{Acknowledgements and development note}
+Generative AI tools, including OpenAI Codex, played a substantial
+role in proposing mathematical arguments, implementing and testing
+the verification programs, checking the arguments and writing this
+draft. The project was directed by a human user. Independent human
+verification of the whole manuscript is pending. The public repository identifies
+the depositing account. No author list has been assigned to this
+research draft. The results have not undergone journal peer review.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BHS}
+G.~Bhowmik, I.~Halupczok and J.-C.~Schlage-Puchta,
+\emph{Inductive methods and zero-sum free sequences}, \arx{0711.1262v2}.
+
+\bibitem{BM}
+A.~Biswas and E.~Mazumdar,
+\emph{Davenport constant for finite abelian groups with higher rank},
+\arx{2402.09999}.
+
+\bibitem{GS}
+B.~Girard and W.~A.~Schmid,
+\emph{Direct zero-sum problems for certain groups of rank three},
+\arx{1806.07636}.
+
+\bibitem{GGZ}
+A.~Geroldinger, D.~J.~Grynkiewicz and Q.~Zhong,
+\emph{Combinatorial Factorization Theory}, Mathematical Surveys and
+Monographs 296, American Mathematical Society, 2026.
+Theorem~3.4.11 is cited via \cite[Introduction]{GY}.
+
+\bibitem{GY}
+A.~Geroldinger and W.~Yang,
+\emph{On a classical zero-sum invariant}, \arx{2608.19090}.
+
+\bibitem{GWY}
+A.~Geroldinger, G.~Wang and W.~Yang,
+\emph{On a classical zero-sum invariant II: Disproof of a long-standing
+conjecture}, \arx{2609.17127}.
+
+\bibitem{Zhong}
+Q.~Zhong, \emph{On the inverse problem of the $k$-th Davenport
+constants for groups of rank 2}, Combinatorica \textbf{45} (2025),
+Article 31. \href{https://doi.org/10.1007/s00493-025-00153-3}{doi:10.1007/s00493-025-00153-3}.
+
+
+\bibitem{Gao}
+W.~Gao, \emph{On Davenport's constant of finite abelian groups with rank three},
+Discrete Math. \textbf{222} (2000), 111--124.
+
+\bibitem{GG}
+W.~Gao and A.~Geroldinger,
+\emph{Zero-sum problems in finite abelian groups. A survey},
+Expo. Math. \textbf{24} (2006), 337--369.
+\href{https://doi.org/10.1016/j.exmath.2006.07.002}{doi:10.1016/j.exmath.2006.07.002}.
+
+\bibitem{GGWZ}
+W.~Gao, A.~Geroldinger, G.~Wang and X.~Zeng,
+\emph{A disproof of the van Emde Boas--Kruyswijk conjecture on the
+Davenport constant}, preprint (2026), \arx{2611.24775v5}.
+
+\bibitem{GHST}
+W.~D. Gao, Q.~H. Hou, W.~A. Schmid and R.~Thangadurai,
+\emph{On short zero-sum subsequences. II},
+Integers \textbf{7} (2007), A21.
+\href{https://doi.org/10.5281/zenodo.8281159}{doi:10.5281/zenodo.8281159}.
+
+\bibitem{PRT}
+C.~G. Pop, G.~C. Rad and G.~C. \c{T}urca\c{s},
+\emph{Integral zero-sum incidence identities and Davenport constants
+in rank three}, preprint (2026), \arx{2611.20197v1}.
+
+\bibitem{Yiu}
+S.~C. Yiu,
+\emph{The fourth generalized Davenport constant of $C_5^3$},
+preprint (2026), \arx{2609.04950v1}.
+
+\bibitem{data}
+\emph{Integral zero-sum identities for $C_5^3$ and Davenport constants
+in rank three}, research data and verification code,
+\href{https://github.com/wanli1145/davenport-c5/releases/tag/v1.0.0}{GitHub release v1.0.0},
+\href{https://github.com/wanli1145/davenport-c5/tree/70b11b36deb29a682a96880be9a908b31aead8b1}{commit \code{70b11b36deb2}}.
+\end{thebibliography}
+\end{document}

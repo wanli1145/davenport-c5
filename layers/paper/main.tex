@@ -1,0 +1,1285 @@
+% This file uses only the standard AMS and LaTeX packages listed below.
+% The bibliography is embedded. No shell escape or external data files are required.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[textwidth=150mm,textheight=228mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite differences and Davenport constants in rank three},pdfauthor={}}
+
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\charac}{\operatorname{char}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\title[Finite differences and Davenport constants]{Finite differences and Davenport constants\\ in rank three}
+\date{Research draft v3.0.0, 15 December 2026}
+\subjclass[2020]{Primary 11B75. Secondary 11P70, 05D05, 20K01}
+\keywords{Davenport constant, van Emde Boas invariant, finite differences, zero-sum sequence}
+\begin{abstract}
+Let $q=p^h$ be a positive prime power and let $a\mid b$.
+We study $G=C_q\oplus C_{qa}\oplus C_{qb}$ and obtain
+$D(G)=q(1+a+b)-2$ and $\nu_p(G)=\nu(G)=D(G)-2$
+under $p^3\mid a$. For $p\notin\{7,11\}$ it suffices that $p^2\mid a$.
+For seven and eleven the same relaxation follows with a recent
+computational input. At five, a finite calculation allows $5\mid a$
+with no further restriction on the two ratios. For fixed $u$ we
+also treat $a=b=up$ for all sufficiently large primes $p$, uniformly
+in $h$, by applying the flag results of Gao, Geroldinger, Wang and Zeng.
+The common argument separates zero from all possible completions
+by a function whose difference degree is bounded by the deficit in
+length. This permits iteration through arbitrarily many extensions.
+We give higher-rank applications and a bound $\eta(C_{13}^3)\le205$.
+\end{abstract}
+
+\maketitle
+
+\section{The problem and the results}
+Write $C_n=\ZZ/n\ZZ$ and allow trivial factors $C_1$.
+Every sequence is indexed, with repetitions allowed. For a finite abelian
+group $M$ the Davenport constant $D(M)$ is the least length forcing
+a nonempty zero-sum subsequence. In invariant factor order, put
+\[
+ M=\bigoplus_{i=1}^r C_{n_i},\qquad n_1\mid\cdots\mid n_r,\qquad
+ d^*(M)=\sum_{i=1}^r(n_i-1),\quad D^*(M)=d^*(M)+1 .
+\]
+Taking $n_i-1$ copies of the $i$th standard generator shows that
+$D(M)\ge D^*(M)$. Equality holds for groups of rank at most two and
+for primary groups \cite[Theorem~3.1]{GG}. The rank-three problem
+asks for equality for all three invariant factors
+\cite[Conjecture~3.5]{GG}. In higher rank there are counterexamples
+even among groups with equal cyclic factors \cite{GGWZ}.
+
+Write $\sigma(S)$ for the sum of a sequence, and $\Sigma(S)$ for
+its set of subset sums, including the empty sum. For a nontrivial
+group $M$, let $\nu(M)$ be the least threshold such that every
+zero-sum-free sequence $S$ of at least this length has
+$M\setminus\Sigma(S)$ contained in one coset avoiding zero. For
+$p\mid |M|$, the invariant $\nu_p$ prescribes index $p$ for the
+subgroup of that coset. See \cite{GY} for the definitions and the
+primary case, and \cite{GWY} for the failure of $\nu=D-2$ in general.
+
+\begin{theorem}\label{thm:main}
+Let $p$ be prime, $h\ge1$, $q=p^h$, and $a\mid b$ positive integers.
+Put $G(q;a,b)=C_q\oplus C_{qa}\oplus C_{qb}$.
+Suppose $p^3\mid a$, or suppose $p^2\mid a$ and $p\notin\{7,11\}$.
+For $G=G(q;a,b)$ we have
+\[
+ \boxed{D(G)=q(1+a+b)-2,\qquad \nu_p(G)=\nu(G)=D(G)-2.}
+\]
+\end{theorem}
+
+We use the notation $G(q;a,b)$ also for arbitrary positive integer
+$q$ when discussing further extensions.
+For example, take $a=12$, $b=60$ and $q=2^h$. Then $D=73q-2$
+for all $h\ge1$, with no change of the two ratios as $h$ grows.
+In particular these groups are not primary. The two primes excluded
+from the weaker hypothesis arise only from our bounds for short
+zero sums. We obtain the full $p^3$ statement without enumeration.
+For the $p^2$ statement we give elementary refinements in
+characteristics two and three, use the known computation at five
+\cite{GHST}, and invoke the preprint bound of Han and Zhang \cite{HZ}
+for $p\ge17$. At thirteen, Section~\ref{sec:thirteen} proves
+$\eta(C_{13}^3)\le205$ by two applications of matroid union.
+We separate the cases $7,11$ in
+Corollary~\ref{cor:pw} to make the dependence on a recent
+computer-assisted preprint explicit.
+
+The problem for small fixed factors has been approached by inverse
+theorems and by incidence identities, for example in
+\cite{Gao,BHS,GS,BM,PRT}. The families in \cite[Corollary~C]{PRT}
+have a primary kernel. For $q=2$ the Davenport equality holds for
+all $a\mid b$ by \cite[Theorem~2.7]{GS}. Both conclusions are known
+in the primary case \cite{GG,GY} and also in part of the mixed case.
+Indeed, if $a=p^s$ and $v_p(b)>s$, put $m=qp^{v_p(b)}$ and
+$H=C_q\oplus C_{qa}$. Then $D(H)-1=q+qa-2\le m-2$ and
+\cite[Lemma~2.2 and Theorem~3.6]{GWY} apply to $H\oplus C_{qb}$.
+If a prime other than $p$ divides $a$, its primary component has
+rank two, so this last decomposition into a primary group and
+one cyclic summand is unavailable. We allow this situation even
+when $v_p(a)=v_p(b)$, keeping one characteristic for all the layers.
+
+\begin{theorem}\label{thm:higher}
+Let $r\ge3$, $1\le e_1\le\cdots\le e_{r-2}=h$, and
+\[
+ M=\bigoplus_{i=1}^{r-2}C_{p^{e_i}}\ \oplus\
+ C_{p^h a}\oplus C_{p^h b},\qquad a\mid b .
+\]
+If $p^{r+1}\mid a$, then $D(M)=D^*(M)$ and
+$\nu_p(M)=\nu(M)=D(M)-2$. For $p\ge5$ the condition
+$p^r\mid a$ suffices.
+\end{theorem}
+
+
+\begin{theorem}[One factor of the prime]\label{thm:one}
+The two equalities of Theorem~\ref{thm:main} hold also in each
+of the following ranges.
+\begin{enumerate}
+\item $p=5$ and $5\mid a\mid b$ \textup{(computer-assisted)}.
+\item $a=b=up$ for a fixed positive integer $u$ and all sufficiently
+large primes $p$ depending only on $u$.
+\end{enumerate}
+In both statements $h\ge1$ is arbitrary.
+\end{theorem}
+
+For instance $G(125;10,30)=C_{125}\oplus C_{1250}\oplus C_{3750}$
+has $D=5123$ and $\nu_5=\nu=5121$. The first assertion uses a
+small plane over $\FF_5$, regardless of the sizes of $a,b$.
+The second is a consequence of the ordinary flag theorem and
+the construction in the proof of \cite[Theorems~5.9 and~5.1]{GGWZ}.
+We give the details, including the uniformity in $h$, in the last
+two sections.
+
+\section{Functions on the set of completions}
+For a zero-sum-free sequence $S$ over $M$ let
+\[
+ A(S)=M\setminus(-\Sigma(S))=\{x\in M:Sx\text{ is zero-sum-free}\}.
+\]
+Here $Sx$ appends a single new position. Write $\tau_u f(x)=f(x+u)$
+and $\Delta_u=\tau_u-1$ for functions $M\to\FF_p$. We say that
+$\deg f\le k$ if every product of $k+1$ differences annihilates $f$.
+Repeated directions are permitted. Products of functions have degree
+bounded by the sum of the bounds, by iterating
+$\Delta_u(fg)=(\Delta_u f)(\tau_u g)+f\Delta_u g$.
+
+\begin{definition}
+For $k\ge0$ write $P_k(M)$, with the prime $p$ fixed, for the
+following property. For each zero-sum-free $S$ of length $d^*(M)-k$
+there is a function $f:M\to\FF_p$ satisfying
+\[
+ \deg f\le k,\qquad f(0)=1,\qquad f|_{A(S)}=0 .
+\]
+A negative prescribed length imposes no condition.
+Write $P_{\le K}$ for all these assertions up to and including $K$.
+\end{definition}
+
+For a primary $p$-group all these properties follow immediately
+from the group-algebra vanishing in \cite[Lemma~3.4]{GY}.
+Take the coefficient of $X^{-x}$ in $\prod_{s\in S}(1-X^s)$.
+Each further difference multiplies the group-algebra element by
+a factor $X^u-1$, and $k+1$ such factors force zero.
+The question here is how to preserve a range of these properties
+in the presence of other primes.
+
+\begin{lemma}\label{lem:meaning}
+$P_0(M)$ is equivalent to $D(M)=D^*(M)$. If the rank is at least
+two and $p\mid |M|$, then $P_{\le1}(M)$ implies
+$\nu(M)=\nu_p(M)=D(M)-2$.
+\end{lemma}
+\begin{proof}
+A degree-zero function with value one at zero is constant one.
+Thus $P_0$ says that no zero-sum-free sequence of length $d^*(M)$
+admits another term. This gives the equivalence by the standard lower bound.
+At length $D(M)-2$, the identity $\Delta_x\Delta_y f(0)=0$ makes
+$1-f$ additive. It takes $A(S)$ to $1$ and the missing sums to $-1$.
+If there are missing sums this map is onto. Otherwise any nonzero
+coset of an index-$p$ subgroup suffices, also at length $D(M)-1$.
+For the reverse bound remove one copy of each of two different
+nontrivial generators $e_i,e_j$ in the standard construction. The
+missing sums include $-e_i,-e_j,-e_i-e_j$. In a quotient a common
+value $c$ would satisfy $c=2c$, forcing zero.
+\end{proof}
+
+\begin{lemma}[Extension by zero]\label{lem:ext}
+If $N\le M$, $M/N\simeq C_p^r$ and $\deg f\le l$ on $N$, the
+extension $F$ vanishing off $N$ has degree at most $pl+r(p-1)$.
+\end{lemma}
+\begin{proof}
+Lift a basis of the quotient to $u_1,\ldots,u_r$. For $w\in N$
+and integers $0\le a_i<p$,
+\[
+ \Delta_{w+\sum a_i u_i}=(1+\Delta_w)\prod_i(1+\Delta_{u_i})^{a_i}-1.
+\]
+Give differences along $N$ weight $p$, and each $\Delta_{u_i}$
+weight one. Every term after expansion has weight at least one.
+In a product of $pl+r(p-1)+1$ differences commute factors and
+replace $\Delta_{u_i}^p$ by $\Delta_{pu_i}$. This identity holds
+in characteristic $p$, and preserves weight. At most $r(p-1)$
+unit-weight factors remain, leaving at least $l+1$ differences
+along $N$. Acting first, they annihilate $F$ on every coset.
+\end{proof}
+
+Let $T_r(p)=\eta(C_p^r)-1$ denote the greatest length with no
+nonempty zero sum of length at most $p$. Such a zero sum will
+be called short.
+
+\begin{prop}[Transfer]\label{prop:transfer}
+Suppose $M/N\simeq C_p^r$ and $d^*(M)=p d^*(N)+r(p-1)$.
+For $k\ge0$ the property $P_k(M)$ follows from $P_0(N)$ and $P_l(N)$
+for all
+\begin{equation}\label{eq:range}
+ 0\le l\le\left\lfloor\frac{k+T_r(p)-r(p-1)}{p}\right\rfloor .
+\end{equation}
+Consequently $P_{\le K}$ passes from $N$ to $M$ whenever
+\begin{equation}\label{eq:stable}
+ T_r(p)\le (K+r+1)(p-1).
+\end{equation}
+\end{prop}
+\begin{proof}
+Take $S$ as in $P_k(M)$. Remove short zero sums modulo $N$ until
+no further one is available. Use $j$ for the number of disjoint blocks,
+$pj-z$ for the number of positions used, and $R$ for the positions
+left. Then $z\ge0$ and $t=|R|\le T_r(p)$. The sequence $C$ of block
+sums in $N$ is zero-sum-free by disjointness. By $P_0(N)$,
+\begin{equation}\label{eq:balance}
+ l=d^*(N)-j\ge0,\qquad pl+r(p-1)+z=k+t .
+\end{equation}
+This $l$ lies in \eqref{eq:range}. Extend the function for $C$ in
+$P_l(N)$ by zero to $F$ on $M$. Define
+\begin{equation}\label{eq:f}
+ f_S(x)=\left[\prod_{i\in R}(1-\tau_{s_i})\right]F(x)
+       =\sum_{J\subseteq R}(-1)^{|J|}F(x+\sigma(J)),
+\end{equation}
+where $\sigma(J)$ sums the terms at those positions.
+
+A nonempty $J$ with $\sigma(J)\in N$ has $\sigma(J)\in A(C)$,
+since otherwise $J$ and some of the removed blocks give a nonempty
+zero sum in $S$. Thus only the empty choice contributes at zero.
+For $x\in A(S)$ and any $J$, even the empty one, membership of
+$x+\sigma(J)$ in $N$ implies membership in $A(C)$ by the same
+argument in $Sx$. Hence every term vanishes on $A(S)$.
+
+By Lemma~\ref{lem:ext}, taking $t$ differences gives degree at
+most $pl+r(p-1)-t=k-z$. If $z>k$, the product in \eqref{eq:f}
+would vanish identically, contradicting $f_S(0)=1$. This also
+explains why no exception occurs at $k=0$. Finally, for $k\le K$,
+\eqref{eq:stable} gives $pl\le K+(K+1)(p-1)=p(K+1)-1$.
+\end{proof}
+
+\begin{remark}
+The proof works with any fixed choice of blocks for which the
+resulting $l$ is in a known range. There is no need to compare
+the functions associated with two different partitions.
+\end{remark}
+
+\section{The rank-two input}
+\subsection{An index prescribed by the smaller factor}
+
+In the notation of \cite[Definition~3.1]{GY}, $\nu_p$ imposes the
+additional requirement that the subgroup have index $p$. The
+ordinary rank-two conclusion for $\nu$ is known
+\cite[Theorem~3.4.11]{GGZ}. For $C_a^2$ with $a\ge5$ under Property B,
+the common-value statement appears in \cite[Lemma~13(1)]{BHS}.
+We give the argument for arbitrary invariant factors and keep a
+specified target for the homomorphism.
+
+\begin{lemma}[A common value for all completions]\label{lem:holes}
+Let $H$ be a nontrivial finite abelian group of rank at most two. Let
+$T$ be a zero-sum-free sequence of length $D(H)-2$ and put
+\[
+ A(T)=\{z\in H: Tz\text{ is zero-sum-free}\}=H\setminus(-\Sigma(T)).
+\]
+If $A(T)$ is nonempty, there exist an integer $l>1$ and a homomorphism
+$\phi:H\to C_l$ such that $\phi(z)=1$ for every $z\in A(T)$.
+When $H=C_a\oplus C_{ma}$, $a\ge2$, we may take $l=a$.
+\end{lemma}
+
+\begin{proof}
+We seek a homomorphism taking the value $-1$ on all \emph{holes},
+the elements outside $\Sigma(T)$. Fix $z\in A(T)$ and append
+$-\sigma(Tz)$ to $Tz$. The resulting sequence $U$ is a minimal zero
+sum of length $D(H)$, since a proper vanishing subsequence or its
+complement would give a nonempty zero sum in $Tz$. Thus $T$ is obtained
+from one fixed $U$ by deleting two positions. We compute the holes
+from this one representation, without requiring any compatibility
+between different choices of $z$.
+
+In $C_l$ a minimal zero sum of length $l$ consists of $l$ copies of
+a generator. Indeed the initial $l$ partial sums, including zero, are
+distinct and run through the group. Interchanging adjacent entries
+can alter only one of these sums and hence leaves it fixed. This
+forces equality of all entries, and minimality gives the order.
+There is then just one hole, the negative of that generator.
+
+Let $H=C_a\oplus C_{ma}$, $a\ge2$, $m\ge1$. We have
+$D(H)=a+ma-1$. Use the rank-two inverse theorem in the form of
+\cite[Theorems~2.4 and~2.5]{Zhong}. We treat both types, with $l=a$.
+
+\smallskip\noindent
+\emph{Type I.} There is a basis $F,G$ of orders $u,v$ with
+$\{u,v\}=\{a,ma\}$, and
+\[
+ U=F^{[u-1]}\prod_{i=1}^v(G+c_iF),\qquad \sum_i c_i\equiv1\pmod u.
+\]
+The orders follow also from $uv=ma^2$ and $u+v=a+ma$. Let $j$ be the number of deletions among the copies of $F$ and write
+a hole as $xF+yG$, $0\le y<v$. Coordinates will be reduced modulo
+$a$ only after computing the attainable $x$ modulo $u$.
+
+If $j=0$, every height $0\le y\le v-2$ is filled, so $y=-1\bmod a$
+for all holes. If $j=1$, let $c_*$ denote the deleted coefficient.
+Each choice of $y$ surviving mixed terms with coefficient sum $w$
+fills every $x$ except $w-1\bmod u$. If the surviving coefficients
+are all equal to $c$, every hole satisfies $x-cy=-1\bmod a$.
+Otherwise every interior height $1\le y\le v-2$ is filled, by
+exchanging two different coefficients. The only possible holes have
+coordinates $( -1,0)$ and $(-c_*,v-1)$. For both,
+$x-(c_*-1)y=-1\bmod a$.
+
+Suppose $j=2$, so $u\ge3$. At height zero the empty and full choices
+of mixed terms have coefficients $0,1$, leaving only $x=-1\bmod u$.
+For a hole at $1\le y<v$, every $y$-term coefficient sum must belong
+to $\{x+1,x+2\}$ modulo $u$. The coefficients are not all equal
+since $a$ divides $u$ and $v$, whereas $\sum_i c_i\equiv1\pmod a$.
+There can be at most two distinct coefficients. Indeed, if three
+were distinct and $y\le v-2$, fix $y-1$ other positions and vary
+the last one among those three. For $y=v-1$ take complements.
+Exchanging positions shows that the two values are consecutive,
+say $c,c+1$. Let $h$ be the number of copies of $c+1$. Then
+$h\equiv1\pmod a$. The attainable sums at height $y$ are
+\[
+ cy+k,\qquad \max(0,y-v+h)\le k\le \min(y,h).
+\]
+At an interior hole this integer interval has exactly two terms, since
+it has at least two by exchange and three consecutive terms would
+be distinct modulo $u$. Its lower end is $0\bmod a$. Indeed, if it
+is positive, an interval of two terms forces $v-y=1$ or $v-h=1$.
+In the first case the lower end is $h-1$. In the second, $a\mid2$
+since $h\equiv1\pmod a$ and $v\equiv0\pmod a$. Thus $a=2$, and
+$u\ge3$ implies $v=2$, so a positive lower end is impossible.
+As $u\ge3$, the first of the two consecutive residues is $x+1$.
+Hence $x-cy=-1\bmod a$ at every hole, including height zero.
+If there are no interior holes, projection onto $x$ suffices.
+
+\smallskip\noindent
+\emph{Type II.} In this case $m\ge2$ and there are generators $F,G$
+of $H$ as a pair, with $\ord(G)=ma$ and $\ord(F)>a$, such that
+\[
+ U=F^{[sa-1]}G^{[(m-s)a+\epsilon]}
+       \prod_{i=1}^{a-\epsilon}(G-x_iF),
+ \quad x_i\ge1,\quad \sum_i x_i=a-1.
+\]
+Here $1\le s\le m-1$, $1\le\epsilon\le a-1$, $s>1$ implies $aF=aG$,
+and $\epsilon=1$ implies $aF\ne aG$.
+Pass to $H/\langle aG\rangle=C_a^2$, in which the images of $F,G$
+form a basis. Except when $\epsilon=1$ and both deletions are copies
+of $G$, set aside $(s-1)a$ copies of $F$ and $(m-s)a$ copies of $G$
+in $T$. These counts are available. If $s>1$, then $\epsilon\ge2$
+and $a\ge3$. The set-aside positions form $m-1$ blocks of size $a$,
+each summing to $aG$. Their unions realize the entire kernel.
+Consequently a hole must project to a hole for the remaining terms.
+These are a type I sequence in $C_a^2$ with two positions deleted, since
+the original coefficients in the quotient have sum $-(a-1)$.
+The type I argument supplies the homomorphism, pulled back to $H$.
+
+In the exception, $s=1$ and $aF=w aG$ for some $2\le w\le m-1$,
+since $aH=\langle aG\rangle$ and $aF\ne0,aG$. Now
+\[
+ T=F^{[a-1]} G^{[(m-1)a-1]} (G-F)^{[a-1]}.
+\]
+Write a target as $rF+bG$ with $0\le r<a$ and $b$ modulo $ma$.
+Choosing $k$ mixed terms and the least nonnegative residue of $r+k$
+modulo $a$ as the number of copies of $F$ gives, after adding copies of $G$,
+all $b$ in the interval
+\[
+ [k,k+(m-1)a-1]-wa\,\mathbf1_{\{r+k\ge a\}} .
+\]
+For $0\le k<a-r$ the union is $[0,ma-2-r]$. If $r>0$, the remaining
+intervals cover $[a-r-wa,(m-w)a-2]$, containing $[-r-1,-1]$.
+Thus only $-G$ is missing. Projection to the $G$-coordinate modulo
+$a$ in the above quotient finishes the proof.
+\end{proof}
+
+
+
+\subsection{Increasing the range in rank two}
+\begin{lemma}\label{lem:bounds}
+For every prime $p$,
+\[
+ T_2(p)\le 3(p-1),\qquad T_j(p)\le3(p^{j-1}-1)\quad(j\ge2).
+\]
+Also $T_3(2)\le7$ and $T_3(3)\le16$.
+\end{lemma}
+\begin{proof}
+Recall $D(C_p^j)=j(p-1)+1$. Indeed, in the group algebra over
+$\FF_p$, writing $Y_i=X^{e_i}-1$ gives $Y_i^p=0$. Hence a
+product of more than $j(p-1)$ factors $1-X^u$ vanishes. Its
+constant coefficient in the group basis would be one for a
+zero-sum-free sequence.
+
+Append a coordinate one to $3p-2$ terms of $C_p^2$. A zero sum
+in $C_p^3$ then has length $p$ or $2p$. In the latter case the
+first $2p-1$ of these terms contain a nonempty zero sum in the
+original plane. It and its complement in the $2p$ terms are
+nonempty zero sums, one of length at most $p$. All two-dimensional
+subspaces through a fixed one-dimensional subspace cover $C_p^j$.
+There are $(p^{j-1}-1)/(p-1)$ of them. Summing the plane bound gives
+the result, with overlaps harmless.
+
+Over $\FF_2$ each nonzero point occurs at most once in the absence
+of short zero sums. Over $\FF_3$ it occurs at most twice, and
+adjoining zero to the support gives a set with no three collinear
+points. Indeed an opposite pair or a collinear triple would suffice.
+Every affine plane contains at most four such points, since five
+points would give ten pairs in four directions, each allowing at
+most two pairs. If there were ten points in three dimensions,
+their counts on each triple of parallel planes would be $(4,4,2)$
+or $(4,3,3)$ in some order. There are thirteen plane directions,
+each contributing at most thirteen coplanar pairs. But each pair
+lies in four planes, giving $4\binom{10}2=180>169$. Thus at most
+nine points are possible after adjoining zero.
+\end{proof}
+
+\begin{cor}\label{cor:rank2}
+For $p^s\mid a\mid b$, $s\ge1$, the group $C_a\oplus C_b$
+has $P_{\le p^{s-1}}$.
+\end{cor}
+\begin{proof}
+For $s=1$ use the rank-two formula and compose the map in
+Lemma~\ref{lem:holes} with reduction modulo $p$. Subtract this
+homomorphism from one to get the required function, using the
+constant one when $A$ is empty. For each additional factor $p$
+apply Proposition~\ref{prop:transfer} with $N=pM$ and $r=2$.
+Here \eqref{eq:range} asks at most for
+$\lfloor(k+p-1)/p\rfloor=\lceil k/p\rceil$.
+\end{proof}
+
+\section{Two sharper starting points}
+\subsection{A cubic function in characteristic two}
+\begin{lemma}\label{lem:binary}
+For $4\mid a\mid b$, $M=C_a\oplus C_b$ has $P_3$ at $p=2$.
+\end{lemma}
+\begin{proof}
+Put $K=2M$, $N=4M$, $Q=M/K$ and $E=K/N$. Both quotient spaces
+are binary planes. For $|S|=d^*(M)-3$, take each zero colour
+modulo $K$ as a singleton and pair equal nonzero colours as far
+as possible. With the notation of \eqref{eq:balance},
+$l=(1+t-z)/2$, where $t\le3$ and $z$ counts singletons.
+For $l\le1$ the construction \eqref{eq:f} applies by
+Corollary~\ref{cor:rank2}. Otherwise $l=2,t=3,z=0$.
+
+Let the remaining terms be $s_q$ for $0\ne q\in Q$, with
+sum $h\in K$. The block sums form $C$ of length $d^*(K)-2$.
+The sequence $Ch$ is zero-sum-free. Every $x\in A(S)\cap K$
+belongs to $A(Ch)$. For $x\in A(S)$ of colour $q\ne0$,
+\begin{equation}\label{eq:rectangle}
+ y=x+s_q,\quad y+\beta_q=x+h-s_q\quad\text{belong to } A(C),
+ \qquad \beta_q=h-2s_q.
+\end{equation}
+These two choices use complementary subsets of the remaining terms.
+
+Use the low and high bits $(q,v)$ in the two coordinates modulo
+four. Thus $v\in E$, and on $K$ the high bits give the projection
+$\pi:K\to E$. Doubling induces an isomorphism $\lambda:Q\to E$.
+For each $q$ let $S_q$ consist of the high bits of elements of $A(S)$
+with low bits $q$. By $P_1(K)$ for $Ch$, the set $S_0$ lies in
+an affine line avoiding zero if nonempty, since an additive map
+to $\FF_2$ factors through $E$. Every nonempty subset of that line
+is an affine subspace. If $S_0$ is empty, take the indicator of $q=0$.
+
+For $q\ne0$ put $U_q=\langle S_q-S_q\rangle$ and
+$U=\bigcap_{q\ne0}U_q$. Suppose first that $S_0\cap U=\varnothing$.
+On $E/U$ a linear form takes the constant value one on the image
+of $S_0$, since this image is an affine subspace avoiding zero.
+Its pullback $L_0$ belongs to $U^\perp=\sum_{q\ne0}U_q^\perp$.
+Choose $L_q\in U_q^\perp$ so that $\sum_{q\in Q}L_q=0$.
+Then
+\[
+ f(q,v)=g(q)+L_q(v)
+\]
+works, where $g(0)=1$ and $g(q)$ for $q\ne0$ is the constant
+value of $L_q$ on $S_q$ (zero for an empty set).
+Indeed every low-bit function has degree at most two,
+being a linear combination of $1,q_1,q_2,q_1q_2$. The condition
+on the four forms makes $q\mapsto L_q$ affine. Each high bit has
+degree at most two since the carry in a sum is the product of the
+two low bits. Thus $\deg f\le3$.
+
+It remains to exclude $\delta\in S_0\cap U$. Take $x_0\in A(S)\cap K$
+with $\pi x_0=\delta\ne0$. For every $q\ne0$ choose $x_q,x'_q\in A(S)$
+of colour $q$ with $\pi(x'_q-x_q)=\delta$. This is possible because
+a two-point set realizes its nonzero difference, and a subset of
+the binary plane of size at least three meets every translate.
+Writing $e=\pi h$, equation \eqref{eq:rectangle} now yields
+\[
+ y,\ y+\beta_q,\ y',\ y'+\beta_q\in A(C),\quad
+ \pi(y'-y)=\delta,\qquad B=\pi\beta_q=e+\lambda(q),
+\]
+where $y'=x'_q+s_q$. The three values of $B$ exhaust $E\setminus\{e\}$.
+One is independent of $\delta$, whence $\pi(A(C))=E$.
+
+Pair $C$ again, this time modulo $N$. With $z'$ singletons and
+$t'\le3$ residual terms the block count is
+$d^*(N)+(z'-t')/2$, since $|C|=2d^*(N)$. It cannot exceed $d^*(N)$.
+Equality precludes a completion of colour zero, by $P_0(N)$.
+Thus $t'-z'=2$. If $t'=3,z'=1$, the three residual terms sum
+into $N$ and give one further block, again excluding colour zero.
+Hence $t'=2,z'=0$. The two terms $r_1,r_2$ project to a basis of
+$E$, and the block sums $C'$ have length $d^*(N)-1$. In particular
+$N$ is nontrivial.
+
+In this basis let $W(v)=v_1r_1+v_2r_2$ with integer bits $v_i$.
+For every $y\in A(C)$ one has $y+W(\pi y)\in A(C')$.
+By Lemma~\ref{lem:holes} fix a homomorphism $\phi$ on $N$ taking a
+common value $c\ne0$ on $A(C')$, and put $A_i=\phi(2r_i)$.
+Apply $\phi(y+W(\pi y))=c$ to the four points above with signs
+$+,-,-,+$. For $v=\pi y$ the coefficient of $r_i$ from the four
+$W$ terms is $-2(-1)^{v_i}B_i\delta_i$ by integer expansion of
+bit addition. Thus in the target of $\phi$ we have
+\[
+ \sum_i(-1)^{v_i}B_i\delta_i A_i=0
+ \qquad (B\in E\setminus\{e\}).
+\]
+Even though $v$ may vary, this forces both $\delta_i A_i=0$.
+Use the two unit vectors if available, and otherwise the available
+unit vector followed by $(1,1)$. No division by two is involved.
+
+Finally $Chx_0$ is zero-sum-free, so $h,x_0,h+x_0\in A(C)$.
+Adding the first two identities for these points and subtracting
+the third gives
+\[
+ c=\phi\big(W(e)+W(\delta)-W(e+\delta)\big)
+   =\sum_i e_i\delta_i A_i=0 .
+\]
+This contradiction finishes the construction.
+\end{proof}
+
+
+\subsection{A quadratic function in characteristic three}
+\begin{lemma}\label{lem:ternary}
+For $3\mid a\mid b$, $M=C_a\oplus C_b$ has $P_2$ at $p=3$.
+\end{lemma}
+\begin{proof}
+Take $N=3M$ and remove short blocks as in Proposition~\ref{prop:transfer}.
+Now $3l=t-z-2$ with $t\le6$. The case $l=0$ follows by \eqref{eq:f}.
+Otherwise $l=1$ and $t\ge5$, so $|C|=d^*(N)-1$ and $N$ is nontrivial.
+
+Take any five residual positions. Their images in $M/N$ contain
+neither zero, an opposite pair nor a triple summing to zero.
+At most three directions occur. Otherwise choose two points as
+a basis $x,y$. The other two are $\pm(x+y),\pm(x-y)$. The choice
+$-x-y$ already gives a zero triple, and with $x+y$ either sign of
+$x-y$ gives a zero triple using $x$ or $y$. Thus our positions
+are $X,X',Y,Y',Z$ with the paired colours equal in each pair,
+and the two doubled colours form a basis. Both coordinates of $Z$
+in this basis are $1$ or $-1$.
+
+For every target colour $g$ form two subsets of colour $g$, the
+first excluding $Z$ and the second including it. In each coordinate
+with pair $U,U'$, let $h$ be the target coordinate and $\epsilon$
+the coordinate of $Z$. The table gives the selections within the pair.
+\[
+\begin{array}{c|ccc}
+ &h=0&h=1&h=2\\ \hline
+ \epsilon=1&\varnothing\to UU'& U\to\varnothing& UU'\to U'\\
+ \epsilon=-1&\varnothing\to U& U'\to UU'& UU'\to\varnothing
+\end{array}
+\]
+The change of sum within this pair equals its change at $h=0$
+minus $(2U+U')I_\epsilon(h)$, where
+$I_1(h)=\one_{h\ne0}$ and $I_{-1}(h)=\one_{h=2}$.
+At $g=0$ the first subset is empty and the second gives a nonempty
+sum in $N$, hence a member of $A(C)$. Take $\psi$ on $N$ with
+common value $c\ne0$ on $A(C)$ by Lemma~\ref{lem:holes}.
+For arbitrary $g$ the difference
+of the two sums belongs to $N$ and its image under $\psi$ is
+\[
+ c-P I_{\epsilon_1}(g_1)-Q I_{\epsilon_2}(g_2),\qquad
+ P=\psi(2X+X'),\quad Q=\psi(2Y+Y').
+\]
+If $g=-\bar x$ for $x\in A(S)$, both choices after adding $x$ give
+members of $A(C)$, so this expression vanishes. Hence the feasible
+indicator pairs exclude $00$ and cannot include all of $10,01,11$,
+as that would give $P=Q=P+Q=c$. Any two of these last three vectors
+are independent over $\FF_3$. Choose $\alpha,\beta$ in that field
+so that $\alpha I_{\epsilon_1}+\beta I_{\epsilon_2}=1$ on all
+feasible pairs. The function
+\[
+ f(x)=1-\alpha I_{\epsilon_1}(-\bar x_1)
+        -\beta I_{\epsilon_2}(-\bar x_2)
+\]
+has the required values and degree at most two, since each
+one-variable indicator on $\FF_3$ is quadratic.
+\end{proof}
+
+
+\section{A short-zero-sum bound at thirteen}\label{sec:thirteen}
+
+\begin{prop}\label{prop:thirteen}
+We have $\eta(C_{13}^3)\le205$.
+\end{prop}
+
+At $p=13$, \cite[Theorem~3.3 and Table~2]{Eriksson} gives the bound
+$\max(205,211)=211$ for short zero sums. We use the interpolation
+of \cite[Section~3]{HZ}, mixed degrees as in \cite{Xiang,Eriksson}
+and the idea of reserving equal terms on a quadric as in
+\cite[proof of Theorem~5.3]{Eriksson} at seven. We apply matroid
+union twice, first to find a dense set of small evaluation rank
+if the full bases cannot be packed, then to choose simultaneous
+bases after reserving two equal terms.
+
+Throughout this section $p=13$, $V=\FF_p^3$, and $S$ is a putative
+sequence of 205 terms with no short zero sum. The multiplicity
+of a point is at most 12. Every affine line contains at most 24
+terms by the classical Erd\H{o}s--Ginzburg--Ziv theorem, and
+every affine plane contains at most 48 by Reiher's theorem
+\cite{Reiher}. Translation preserves the sum of 13 terms.
+A linear plane contains at most 36 terms by Lemma~\ref{lem:bounds}.
+Write $\Phi(x)$ for the ten evaluations of the monomials of total
+degree at most two at $x$. For a set $A$ of positions, let
+$d(A)$ be the rank of the columns $\Phi(x)$ on $A$.
+
+\begin{lemma}\label{lem:repetition}
+If $A$ is nonempty, $d=d(A)\le9$ and $|A|\ge22d-3$, then $d\ge5$
+and some value occurs at least twice on $A$.
+\end{lemma}
+\begin{proof}
+Let $b$ be the rank of the columns $v_x=(1,x)$, so $b\le d$.
+The dimension of the span of the matrices $v_xv_x^\top$ is $d$,
+by reading the upper triangle. If $b=d$, use $b$ independent
+columns as the start of a basis. In these coordinates all the
+matrices are diagonal since the $b$ basis matrices already span.
+Each $v_x$ thus has only one nonzero coordinate. Proportional
+columns in the original coordinates are equal, so $|A|\le12d$,
+impossible. If $b<d\le4$, the point, line and plane bounds
+$12,24,48$ for $b=1,2,3$ contradict the respective lower bounds
+$41,63,85$. Hence $d\ge5$.
+
+Now $|A|\ge107>96$, so the support spans the affine space and
+is contained in no union of two affine planes. There is a nonzero
+polynomial $Q$ of degree at most two vanishing on it. Any such
+polynomial must be quadratic and cannot be a product of affine
+forms over $\FF_p$. Some support point is smooth on $Q=0$, since
+otherwise all first derivatives, which are affine, would vanish
+identically. Translate that point to zero and write $Q=L+H$,
+with $L$ nonzero linear and $H$ homogeneous quadratic. Of the $183$
+projective directions, $14$ have $L=0$. Each of the other $169$
+lines through zero has at most one further point on the surface.
+In the tangent plane $L=0$ at most two directions have $H=0$, as
+$L$ does not divide $H$. These lines each have at most twelve
+further points. Thus the entire surface has at most
+$1+169+24=194$ points, enough when $d=9$.
+
+If $d\le8$, choose two independent vanishing polynomials and form
+their pencil of fourteen projectively distinct linear combinations.
+Each has at most 194 zeros by the preceding argument. Every point
+outside the common zero set lies on exactly one of these surfaces.
+Thus the size $N$ of the common zero set satisfies
+$13^3+13N\le14\cdot194$, so $N\le39<107$.
+\end{proof}
+
+For matroids on a common position set $U$ with ranks $r_i(T)$
+on subsets $T$, the matroid union rank formula
+\cite[Theorem~4]{Union} gives the following criterion.
+For $b_i\ge r_i(U)$, disjoint independent sets of sizes $b_i$ exist
+if and only if
+\begin{equation}\label{eq:union}
+ |U\setminus T|\ \ge\ \sum_i (b_i-r_i(T))
+               \qquad\text{for all } T\subseteq U.
+\end{equation}
+Indeed $T=U$ forces $b_i=r_i(U)$ if the inequalities hold.
+In the union one may assign shared positions to just one set.
+
+\begin{lemma}\label{lem:packing}
+One of the following configurations of disjoint positions exists.
+\begin{enumerate}
+\item Eleven bases of the full ten-dimensional evaluation space
+and two affine bases of $V$.
+\item Two singletons of the same value $a$, twenty-one sets whose
+$\Phi$-columns each span $\Phi(a)$, and two linear bases of $V$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If eleven disjoint full evaluation bases exist, 95 positions remain.
+Even after removing one affine basis the remaining points still
+span affinely by the plane bound. This gives the first case.
+
+Otherwise apply \eqref{eq:union} to eleven copies of the evaluation
+matroid with $b_i=10$. Some $A$ satisfies
+$205-|A|<11(10-d(A))$. Its rank is at most nine and
+$|A|\ge96+11d(A)\ge22d(A)-3$. Among all nonempty sets of rank
+at most nine satisfying $|A|\ge22d(A)-3$, choose $A$ of smallest
+rank $d$. By Lemma~\ref{lem:repetition}, $5\le d\le9$ and we can
+reserve two equal terms $a$ of $A$. Let $U$ be the remaining 203
+positions of $S$ and $A'=A\cap U$.
+
+Use twenty-one copies of the evaluation matroid on $A'$ with
+all positions outside $A'$ loops, and two copies of the linear
+matroid of the original vectors on $U$. For $T\subseteq U$ write
+$e=d(T\cap A')$ and $f=\dim\langle x:x\text{ occurs in }T\rangle$.
+With requested sizes $d$ and 3 we must check
+\begin{equation}\label{eq:two}
+ 203-|T|\ge21(d-e)+2(3-f).
+\end{equation}
+When $f=3$ and $0<e<d$, minimality gives $|T\cap A'|\le22e-4$.
+Thus $|A'\setminus T|\ge22(d-e)-1\ge21(d-e)$.
+For $e=0$ use $|A'|\ge22d-5\ge21d$, and for $e=d$ the bound
+is immediate.
+
+If $f=0$ then $T$ is empty. If $f=1$ then $|T|\le12$, so the
+left side is at least 191. This suffices unless $d=9,e=0$,
+when $|A'|\ge193$ and $T$ misses $A'$.
+If $f=2$ the left side is at least $203-36=167$, which suffices
+when $d-e\le7$. For $e=0$ and $d=8,9$ use
+$|A'|\ge22d-5\ge21d+2$. The remaining case $d=9,e=1$
+has $|T\cap A'|\le12$, since rank one of the evaluation columns
+forces equality of the points. Hence the left side is at least
+$193-12=181>170$.
+
+This proves \eqref{eq:two}. Each selected evaluation basis has
+rank $d$ inside the span on $A$, so it spans $\Phi(a)$ even
+though the two reserved occurrences have been removed.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:thirteen}]
+Let $J$ be the augmentation ideal of $\FF_{13}[V]$. In the variables
+$Y_i=X^{e_i}-1$ we have $J^{37}=0$. If the degree-at-most-$j$
+evaluation vector at $a$ lies in the span of those on a block $B$,
+choose coefficients $\lambda_x$ for this representation, indexed
+by positions. Then
+\[
+ F_B=\sum_{x\in B}\lambda_x X^x\equiv X^a\pmod {J^{j+1}}
+ \qquad (j=1,2).
+\]
+Indeed, each coefficient of $Y^\alpha$ for $|\alpha|\le j$ in
+$X^x$ is $\prod_i\binom{x_i}{\alpha_i}$, a polynomial of degree
+at most $j$.
+
+In the first case of Lemma~\ref{lem:packing} use $a=0$ on all
+thirteen blocks, with $j=2$ on the eleven evaluation bases and
+$j=1$ on the two affine bases. Then $\prod_B(1-F_B)=0$ since
+$11\cdot3+2\cdot2=37$. But the coefficient at the identity in the
+group basis is one. Only the empty choice can contribute since the
+blocks are disjoint and there is no short zero sum.
+
+In the second case adjoin one new zero to each linear basis,
+making both affine bases. Use the common target $a$ of the two
+reserved singletons, putting $F_B=X^a$ on each singleton. This
+gives 25 blocks with $F_B=X^a+\epsilon_B$. Two errors are zero,
+twenty-one belong to $J^3$, and the last two belong to $J^2$.
+For the elementary symmetric polynomial of order 13,
+\[
+ e_{13}((F_B)_B)
+ =\sum_{i=0}^{13}\binom{25-i}{13-i}(X^a)^{13-i}
+                 e_i((\epsilon_B)_B)=1 .
+\]
+The first binomial is one modulo 13, and those for $1\le i\le12$
+vanish modulo 13 by the binomial theorem in characteristic 13.
+Every surviving product of thirteen errors would have degree
+at least $11\cdot3+2\cdot2=37$ in the augmentation filtration.
+Reading the identity coefficient on the left requires a choice of
+thirteen positions summing to zero, one from each selected block.
+Removing at most two added zeros leaves a nonempty short zero sum
+in $S$. Both cases contradict the assumption.
+\end{proof}
+
+\section{Iteration and its limits}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set $M_i=G(p^i;a,b)$ for $0\le i\le h$. Then
+$M_0\simeq C_a\oplus C_b$, $pM_i\simeq M_{i-1}$ and
+$d^*(M_i)=p d^*(M_{i-1})+3(p-1)$ for $i\ge1$.
+It suffices to find $K\ge1$ for which $P_{\le K}(M_0)$ holds and
+\begin{equation}\label{eq:key}
+                   T_3(p)\le (K+4)(p-1).
+\end{equation}
+Indeed Proposition~\ref{prop:transfer} then applies at every step,
+and Lemma~\ref{lem:meaning} gives both conclusions at the last step.
+
+First suppose $p^3\mid a$. Corollary~\ref{cor:rank2} permits $K=p^2$.
+For odd $p$ we have $3(p+1)\le p^2+4$ and Lemma~\ref{lem:bounds}
+applies. For $p=2$ use $T_3(2)\le7$.
+
+Next suppose $p^2\mid a$. The particulars of \eqref{eq:key} are
+\[
+\begin{array}{c|r|c|l}
+ p & K &\mbox{bound for }T_3(p)&\mbox{input for the bound}\\ \hline
+ 2&3&7&\mbox{Lemma~\ref{lem:bounds}}\\
+ 3&4&16&\mbox{Lemma~\ref{lem:bounds}}\\
+ 5&4&32&\mbox{\cite[Theorem~1.7]{GHST}}\\
+  13&13&204&\mbox{Proposition~\ref{prop:thirteen}}\\
+ \ge17&p&19(p-1)&\mbox{\cite[Proposition~3.1]{HZ}}
+\end{array}
+\]
+At $p=2$, Corollary~\ref{cor:rank2} and Lemma~\ref{lem:binary}
+supply the range. At $p=3$ start with $C_{a/3}\oplus C_{b/3}$
+and use Lemma~\ref{lem:ternary} together with $P_{\le1}$.
+One rank-two step gives $P_{\le6}$, which suffices.
+For the last three rows Corollary~\ref{cor:rank2} alone supplies
+$P_{\le p}$. To see the last bound, append $p-1$ zeros to any
+sequence having no short zero sum. The enlarged sequence has
+no zero sum of length exactly $p$. The bound
+$s(C_p^3)\le\binom63(p-1)+1$ of Han and Zhang gives
+the indicated inequality. For completeness, the prime case of
+their argument is short. From $20(p-1)+1$ positions peel $2p-2$
+successive bases of the remaining degree-two evaluation columns,
+using at most ten terms each. Any one remaining term $a$ has its
+evaluation column in the span of each basis. With $\{a\}$ as the
+last block, take the elementary symmetric polynomial of order $p$
+on these $2p-1$ blocks as in Proposition~\ref{prop:thirteen}.
+All errors are in $J^3$, so their $p$-fold products vanish.
+The binomial coefficients vanish for the intermediate terms just
+as at thirteen. This forces a $p$-term zero sum.
+\end{proof}
+
+\begin{cor}[With the Peng--Wu input]\label{cor:pw}
+Taking the short-zero-sum bounds of \cite[Theorem~1]{PW} as input,
+the conclusions of Theorem~\ref{thm:main} hold for $p=7,11$ under
+$p^2\mid a$ as well.
+\end{cor}
+\begin{proof}
+The cited preprint gives $\eta(C_p^3)=8p-7$ for these primes, so
+$T_3(p)=8(p-1)$. Take $K=4$ in \eqref{eq:key}, using
+Corollary~\ref{cor:rank2}. We have not independently reproduced the
+finite calculations of \cite{PW}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:higher}]
+Start at $p^hM\simeq C_a\oplus C_b$ and pass successively from
+$p^{i+1}M$ to $p^iM$ as $i$ decreases. If the latter group has
+$j$ nontrivial factors, all are divisible by $p$, so the quotient
+has dimension $j$ and the required identity for $d^*$ holds.
+Here $3\le j\le r$. With $K=p^r$ and $p^{r+1}\mid a$ we have the
+starting range by Corollary~\ref{cor:rank2}. Since each nonzero
+element occurs at most $p-1$ times without a short zero sum,
+$T_j(p)\le(p^j-1)(p-1)$, which implies \eqref{eq:stable}.
+If $p\ge5$ and $p^r\mid a$, use $K=p^{r-1}$ and instead
+$T_j(p)\le3(p^{j-1}-1)\le K(p-1)$ by Lemma~\ref{lem:bounds}.
+Apply Lemma~\ref{lem:meaning} at the end.
+\end{proof}
+
+\begin{cor}[Using the companion computation]\label{cor:cover}
+Assume the hypotheses of Theorem~\ref{thm:main} or use
+Corollary~\ref{cor:pw} with its stated input. With the additional
+input of \cite[Theorem~1.1]{companion}, for each $m\in\{2,3,4,5\}$,
+\[
+ D(G(mq;a,b))=mq(1+a+b)-2 .
+\]
+\end{cor}
+\begin{proof}
+The subgroup of multiples of $m$ is $G(q;a,b)$ and the quotient
+is $C_m^3$. This subgroup satisfies the required ordinary $\nu$ identity
+by Theorem~\ref{thm:main} or Corollary~\ref{cor:pw}. The companion bound is
+$m(D(G(q;a,b))+2)-2$, which equals the standard lower bound.
+\end{proof}
+
+\begin{prop}[A limitation of the starting condition]\label{prop:limit}
+Write $a=p^s u$ with $u>1$ prime to $p$, $s\ge0$, and $a\mid b$.
+Then $P_{p^s}(C_a\oplus C_b)$ fails.
+\end{prop}
+\begin{proof}
+On the standard basis $F,G$ take
+$S=F^{[a-1-p^s]}G^{[b-1]}$. It has the required length and is
+zero-sum-free even after appending $x=p^sF$, since the first
+coordinate then has total weight at most $a-1$. But $x$ has
+order $u$. Every function of finite difference degree over $\FF_p$
+is invariant under translation by $x$. Indeed, for large $j$,
+$\Delta_{p^jx}=\Delta_x^{p^j}$ annihilates it and $p^jx$ generates
+$\langle x\rangle$. Thus the required values at zero and $x$
+are incompatible.
+\end{proof}
+
+In particular, simply demanding the same initial range when $a$
+has only one factor of two and an odd cofactor fails already at
+deficit two. This is a restriction on the proof. The unrestricted
+rank-three formula remains open in this work.
+
+\subsection{Comparison with the direct subgroup bound}
+The following comparison applies to both the equal-ratio case
+and the example $G(125;10,30)$.
+
+\begin{prop}\label{prop:comparison}
+Let $3\le q\mid n\mid m$, where $m/n$ is one or a prime.
+Let $G=C_q\oplus C_n\oplus C_m$ and $0<H<G$. Write $Q=G/H$,
+$e=\exp Q$ and $d=D-1$. The right hand side of the bound on $d(G)$
+in \cite[Lemma~3.4]{GWY} satisfies
+\[
+ e\,d(H)+\max\{d(Q),\eta(Q)-e-1\}>d^*(G).
+\]
+\end{prop}
+\begin{proof}
+Write $(n_1,n_2,n_3)=(q,n,m)$, $g_i=\gcd(e,n_i)$ and $K=eG\le H$.
+We have $e\mid m$, $G/K\simeq\bigoplus_i C_{g_i}$ and
+$K\simeq\bigoplus_i C_{n_i/g_i}$, both in invariant factor order
+by comparing valuations. Thus
+\[
+ d^*(G)-e\,d^*(K)
+ =d^*(G/K)-\sum_i(e-g_i)(n_i/g_i-1)\le d^*(G/K).
+\]
+Lifting a zero-sum-free sequence from $H/K$ and adjoining one in
+$K$ gives $d(H)\ge d^*(K)+d(H/K)$. If $d(H/K)\ge2$, use
+$d(Q)\ge e-1$ and $2e+e-1>3(e-1)\ge d^*(G/K)$.
+
+If $d(H/K)=1$, then $H/K$ has order two. Factoring out this
+subgroup from $G/K$ decreases $d^*$ by at most $e/2$.
+Indeed, in the $2$-primary part take a nonzero coordinate of the
+order-two generator in a cyclic factor of smallest order among
+its nonzero coordinates. Shears from that factor into equally
+large or larger factors clear the other coordinates. The quotient
+halves this cyclic order. Within ties put the halved factor first,
+so the list of $2$-parts stays sorted. Combining with the unchanged
+odd parts therefore halves one invariant factor, of size at most $e$.
+Thus $e+d(Q)>d^*(G/K)$.
+
+It remains to treat $H=K$. If the displayed sum of losses is
+positive, $d(Q)\ge d^*(G/K)$ suffices. Otherwise $e\mid n$ or
+$n\mid e$. Since $e\mid m$, $e<m$ and $m/n$ is one or a prime,
+we have $e\mid n$ in either case. Thus $Q=C_g\oplus C_e^2$ with
+$g=g_1\in\{q,e\}$. For $g\ge3$ take standard generators $x,y,z$.
+Use $g-1$ copies each of $x,x+z$ and $e-1$ copies each of
+$y,y+z,z$. There is no short zero sum. A selection using the last
+coordinate would need exactly $e$ terms with last coordinate one,
+leaving no room for any term with last coordinate zero.
+The first two coordinates would then force all of them to be $z$.
+Without the last coordinate the claim is immediate. Hence
+\[
+ \eta(Q)\ge e+2(g-1)+2(e-1)>d^*(Q)+e+1.
+\]
+If $g<3$ then $g=e=2$ and the seven distinct nonzero vectors give
+$\eta(Q)\ge8>3+2+1$. This proves the strict inequality.
+\end{proof}
+
+This comparison concerns the stated bound itself. It does not
+rule out refinements using further information about the sequence.
+
+\section{The first layer at five}\label{sec:five}
+
+\begin{prop}[Computer-assisted]\label{prop:five}
+Let $5\mid a\mid b$. Then $C_a\oplus C_b$ has $P_{\le4}$ at $p=5$.
+\end{prop}
+\begin{proof}
+Put $M=C_a\oplus C_b$, $N=5M$, $E=M/N=\FF_5^2$. Write bars
+for images in $E$. Corollary~\ref{cor:rank2} gives $P_{\le1}$.
+Let $2\le k\le4$ and take a zero-sum-free $S$ of length $d^*(M)-k$.
+Remove blocks as in Proposition~\ref{prop:transfer}. In the notation of
+\eqref{eq:balance}, $t\le12$ and $5l+8+z=k+t$, so $l\le1$.
+If $l=0$ use \eqref{eq:f}. Otherwise keep any $L=13-k$ of the
+$t=L+z$ remaining terms $r_i$, so $9\le L\le11$.
+The colours $v_i=\bar r_i$ admit no short zero sum but do admit
+a nonempty zero sum since $D(E)=9$.
+
+For a set $I$ of the retained positions write $r(I)=\sum_{i\in I}r_i$
+and $v(I)=\overline{r(I)}$. For $I\ne\varnothing$ with $v(I)=0$,
+disjointness gives $r(I)\in A(C)$ for the block-sum sequence $C$.
+As $|C|=D(N)-2$, the group $N$ is nontrivial and
+Lemma~\ref{lem:holes} gives a homomorphism with common value
+$c\ne0$ on $A(C)$. Embed its cyclic target in $\QQ/\ZZ$ and extend
+to $\psi:M\to\QQ/\ZZ$. Indeed, to adjoin a generator $u$ of
+order $d$ modulo the current subgroup, solve $dw=\psi(du)$
+and send $u$ to $w$. Divisibility permits this, and every relation
+with the subgroup is a consequence of the one for $du$.
+
+Put $B=-\overline{A(S)}$ and $w(I)=\psi(r(I))$.
+For any $g\in B$ choose $x\in A(S)$ with $-\bar x=g$. Whenever
+$v(I)=g$, disjointness in $Sx$ gives $x+r(I)\in A(C)$, so
+$w(I)=c-\psi(x)$ independently of $I$. On the other hand every
+nonempty $Z$ of colour zero has $w(Z)=c$. Thus if $I$ is disjoint
+from any such $Z$, its colour cannot belong to $B$, by comparing
+$I$ and $I\cup Z$. In particular $0\notin B$. Let $F$ be the
+nonzero colours left after these exclusions.
+
+We can use one weight $W_u$ per colour $u$ in all these equalities.
+Consider the nonempty zero-colour subsets and all representations
+of elements of $B$. If one of these uses a proper nonempty selection
+of the occurrences of $u$, exchanging any selected and unselected
+occurrence shows that their weights agree. This forces all weights
+of $u$ to agree. Otherwise the equalities use all or none of those
+occurrences, so take their average in $\QQ/\ZZ$, i.e.\ any solution
+of the multiplication equation for their total weight.
+
+For an integer vector $v$ indexed by the occurring colours, let
+$D_v$ denote the Boolean assertion $\sum_u v_u W_u=0$, invariant
+under $v\mapsto-v$. Use a Boolean $b_g$ for $g\in B$ at each $g\in F$.
+For a colour $g$ write $V_g$ for the count vectors of the nonempty
+subsets representing it. We impose the following necessary conditions.
+\begin{enumerate}
+\item For $v\in V_0$ require $\neg D_v$. For distinct $v,w\in V_0$
+require $D_{v-w}$.
+\item For $g\in F$ and distinct $v,w\in V_g$ require
+$b_g\Rightarrow D_{v-w}$.
+\item Take the vectors used as subscripts above up to sign, forming
+a set $U_0$. Adjoin their nonzero pairwise differences up to sign
+to form $U$. For $l\in U_0$ and $r,v\in U$ with $l+r=v$,
+any two of $D_l,D_r,D_v$ must imply the third.
+\end{enumerate}
+Only a restricted list of these additive implications is needed.
+There is no converse assumption about realizing Boolean values by weights.
+
+Here is the list of trial polynomials in the coordinates $x,y$ of $E$.
+All have degree at most $k$ and nonzero constant term.
+\begin{itemize}
+\item Use products of up to $k$ factors $1-\alpha x-\beta y$
+with $(\alpha,\beta)\ne(0,0)$.
+\item For $k=3$ add $x(x-1)(x-2)+(y-2)(y-3)(y-4)$ and its transpose.
+\item For $k=4$ add $u(x)-v(y)$ and its transpose for all functions
+$u,v:\FF_5\to\{0,1\}$ with $u(0)=1$, $v(0)=0$.
+Univariate interpolation has degree at most four. Also add
+$x(x-1)(x-2)(3x+2-y)+y^4-1$, its transpose, and
+\[
+ (x-2)(x-3)(x-4)(4-y-2x)+(y-4)(y-2)(y-1)y .
+\]
+\end{itemize}
+For each trial polynomial $P$ impose the failure clause
+$\bigvee_{g\in F,\ P(g)\ne0} b_g$, with empty disjunction false.
+Duplicate clauses and redundant factors in a product may be discarded.
+
+We specify the finite check. Choose a most frequent colour for
+the first basis vector and a most frequent colour outside its span
+for the second. Such a colour exists by $D(C_5)=5$. After these
+two positions, enumerate the rest in nondecreasing order of $x+5y$,
+retaining ties. Track sums of one through four positions, rejecting
+zero or a term whose negative is among these sums. Check the two
+frequency conditions at the final length. This covers every sequence
+up to a change of basis and permutation, without requiring unique
+representatives. The counts and results are
+\[
+\begin{array}{c|r|r|r}
+ k& L & \text{inputs} & \text{unsatisfiable}\\ \hline
+ 2&11&21&21\\
+ 3&10&60&60\\
+ 4&9&125&125
+\end{array}
+\]
+In each input enumerate subsets by position masks. For the sign
+convention use a positive integer code $\sum_u v_u 32^{j(u)}$,
+where $j(u)$ is the first position of $u$, starting at zero.
+Each digit in $U_0$ has absolute value at most four,
+since five equal terms are forbidden. In $U$ the bound is eight.
+In $l+r-v$ it is twenty, so testing the code for zero is exact by
+successive reduction modulo 32. Even $20\sum_{j=0}^{10}32^j<2^{63}$.
+
+The supplement gives the queries and reproduction instructions.
+Z3 checked the individual formulas. CaDiCaL checked a disjunction
+of all cases with selector variables, also with an alternative
+subset enumeration and radix 25. The checks share the reduction,
+the polynomial list and parts of the clause construction.
+
+Thus simultaneous failure is impossible for the actual $B$.
+For a successful $P$, take $f_S(x)=P(-\bar x)/P(0)$ on $M$.
+A difference lowers total polynomial degree, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}(1)]
+The input $\eta(C_5^3)=33$ from \cite[Theorem~1.7]{GHST} gives
+$T_3(5)=32=(4+4)(5-1)$. Apply Proposition~\ref{prop:five}
+and then iterate \eqref{eq:key} with $K=4$.
+\end{proof}
+
+For $5^s\mid a$, $s\ge1$, rank-two iteration now gives
+$P_{\le 4\cdot5^{s-1}}$ by the proof of Corollary~\ref{cor:rank2}.
+For $a=5u$ with $u>1$ prime to five, Proposition~\ref{prop:limit}
+shows that the upper endpoint four cannot be increased.
+
+\section{Starting from an ordinary flag}\label{sec:flag}
+We record a second way to initialize the transfer, using
+\cite[Section~5]{GGWZ}. This gives growing ranges of deficits
+when a large prime power has bounded cofactor.
+
+\begin{lemma}\label{lem:flag}
+Fix positive integers $s,u$. There exist $\epsilon>0$ and $Q_0$
+such that, for every prime power $Q=p^v\ge Q_0$ and $n=uQ$,
+$C_n^s$ has $P_{\le\lfloor\epsilon n\rfloor}$ in characteristic $p$.
+\end{lemma}
+\begin{proof}
+We first isolate exactly what we use from the proof of
+\cite[Theorem~5.1, pp.~20--21]{GGWZ}. For a basis $e_1,\ldots,e_s$ of
+$C_n^s$ choose $n-1-d_j$ positions in each row
+$e_j+\langle e_1,\ldots,e_{j-1}\rangle$, where $0\le d_j\le n-1$,
+and put $d=\sum_j d_j<Q$. Let $R$ consist of these chosen positions.
+Their construction gives a function $F:C_n^s\to\FF_p$ with
+\[
+ F(0)=1,\qquad \deg F\le d,\qquad
+ F(x)=0\quad\text{if }-x\notin\Sigma(R).
+\]
+Indeed their function $P_s$ is constructed before using any positions
+outside the rows. To meet the length hypothesis of their proof one
+can adjoin $d+1$ arbitrary extra positions to $R$, marking them
+as outside the selection. They pad each row with $d_j$ artificial positions
+and assign weight zero to any correction using an artificial position.
+A legal correction sums to $-x$. Their binomial monomials of total
+order at most $d$ have difference degree at most $d$ by Vandermonde's
+identity. The functions $\binom{z}{i}\bmod p$ for $i<Q$ are periodic
+modulo $n$ since $(1+X)^n=(1+X^Q)^u$ in characteristic $p$.
+
+Suppose $S$ is zero-sum-free of length $s(n-1)-k$ and contains
+such a selection. There are $d-k$ outside positions $I$.
+Use the function
+\[
+ f(x)=\left[\prod_{i\in I}(1-\tau_{s_i})\right]F(x).
+\]
+At zero only the empty subset contributes since no nonempty subset
+of $I$ can be cancelled by a subset of $R$. If $x\in A(S)$,
+no subset of $I$ together with $x$ can be cancelled by $R$.
+Thus $f(0)=1$, $f|_{A(S)}=0$, and $\deg f\le d-(d-k)=k$.
+
+If the lemma failed, choose $Q_i\ge i$, $n_i=uQ_i$ and a witness
+to failure for $0\le k_i\le n_i/i$. Its length divided by $n_i$
+tends to $s$. By \cite[Theorem~5.9]{GGWZ}, along a subsequence
+there are bases with $n_i+o(n_i)$ indexed terms in each ordinary row.
+The rows are disjoint. Retain at most $n_i-1$ in each, taking all
+available up to that cap. Then $d=o(n_i)<Q_i$ eventually because
+$u$ is fixed. The preceding construction contradicts failure.
+\end{proof}
+
+\begin{cor}\label{cor:flags}
+Fix $r>s\ge2$ and $u\ge1$. Let $Q=p^v$ be any sufficiently large
+prime power in terms of $r,s,u$, and put $n=uQ$.
+For arbitrary $1\le e_1\le\cdots\le e_{r-s}=h$ let
+\[
+ M=\bigoplus_{i=1}^{r-s} C_{p^{e_i}}\ \oplus\ (C_{p^h n})^s .
+\]
+Then $D(M)=D^*(M)$ and $\nu_p(M)=\nu(M)=D(M)-2$.
+\end{cor}
+\begin{proof}
+By \cite[Proposition~3.1]{HZ}, or by using the argument of
+Section~6 with degree at most $j-1$ in dimension $j$,
+\[
+ T_j(p)\le\left(\binom{2j}{j}-1\right)(p-1).
+\]
+Indeed there are at most $\binom{2j-1}{j}$ evaluation coordinates.
+Peeling $2p-2$ bases and retaining one further term suffices,
+since a product of $p$ errors in $J^j$ lies in $J^{jp}=0$.
+For the coefficient comparison the monomials in each coordinate
+can be taken with exponent less than $p$, as the higher powers
+of $X^{e_i}-1$ vanish. Append $p-1$ zeros as before.
+
+Start with $p^h M\simeq C_n^s$ and $K=\lfloor\epsilon n\rfloor$
+from Lemma~\ref{lem:flag}. Choose $Q$ large enough that
+$K\ge\binom{2r}{r}$. Each transition from $p^{i+1}M$ to $p^i M$
+has dimension $j\le r$, all nontrivial invariant factors in the
+larger group being divisible by $p$. Hence \eqref{eq:stable} holds
+at each step with the same $K$. Apply Proposition~\ref{prop:transfer}
+and Lemma~\ref{lem:meaning}.
+\end{proof}
+
+Taking $r=3$, $s=2$, $Q=p$ proves Theorem~\ref{thm:one}(2).
+We obtain no explicit threshold for $p$. The fixed-cofactor
+argument alone gives no uniform assertion for arbitrary $a\mid b$.
+
+\begin{remark}
+For the groups in Theorem~\ref{thm:higher} the preceding bound
+on $T_j$ shows more generally that an initial range $K\ge1$
+with $K+r+2\ge\binom{2r}{r}$ suffices, since
+$\binom{2j}{j}-j-2$ increases with $j$. For example at five
+one may use $K=4\cdot5^{s-1}$ if $5^s\mid a$.
+\end{remark}
+
+\section*{Scope and provenance}
+Generative AI contributed substantially to the mathematical
+arguments, computation and writing. This research draft awaits
+independent human review.
+The main arguments in Sections~2--6 use the indicated literature
+inputs. The rank-two analysis is reproduced from the companion
+draft, whose finite covers enter only Corollary~\ref{cor:cover}.
+Section~7 has a separate computational dependency, described in
+the supplement. Section~8 uses both the stability theorem and
+the correction function of \cite{GGWZ}. No claim of formal verification,
+exhaustive priority clearance or a solution for all rank-three
+groups is made.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BHS}
+G.~Bhowmik, I.~Halupczok and J.-C.~Schlage-Puchta,
+\emph{Inductive methods and zero-sum free sequences}, \arx{0711.1262v2}.
+
+\bibitem{BM}
+A.~Biswas and E.~Mazumdar,
+\emph{Davenport constant for finite abelian groups with higher rank},
+\arx{2402.09999}.
+
+\bibitem{GS}
+B.~Girard and W.~A.~Schmid,
+\emph{Direct zero-sum problems for certain groups of rank three},
+\arx{1806.07636}.
+
+\bibitem{GGZ}
+A.~Geroldinger, D.~J.~Grynkiewicz and Q.~Zhong,
+\emph{Combinatorial Factorization Theory}, Mathematical Surveys and
+Monographs 296, American Mathematical Society, 2026.
+Theorem~3.4.11 is cited via \cite[Introduction]{GY}.
+
+\bibitem{GY}
+A.~Geroldinger and W.~Yang,
+\emph{On a classical zero-sum invariant}, \arx{2608.19090}.
+
+\bibitem{GWY}
+A.~Geroldinger, G.~Wang and W.~Yang,
+\emph{On a classical zero-sum invariant II: Disproof of a long-standing
+conjecture}, \arx{2609.17127}.
+
+\bibitem{Zhong}
+Q.~Zhong, \emph{On the inverse problem of the $k$-th Davenport
+constants for groups of rank 2}, Combinatorica \textbf{45} (2025),
+Article 31. \href{https://doi.org/10.1007/s00493-025-00153-3}{doi:10.1007/s00493-025-00153-3}.
+
+
+\bibitem{companion}
+\emph{Davenport constants in rank three and missing sums in doubled groups},
+companion research draft dated 15 December 2026, supplied with this manuscript.
+
+\bibitem{Eriksson}
+L.~Eriksson, \emph{Improved uniform upper bounds for the Davenport
+constant $C_{53}$ of $C_n^3$ via two-pack Steinitz-exchange
+interpolation, quadric multiplicity absorption, and eight-core
+saturation}, working paper, 12 December 2026,
+\href{https://airr.science/papers/ARR-2026-0X5MY2WQD59SBS8A/versions/v1/}{AIRR version 1}.
+
+\bibitem{Xiang}
+C.~Xiang, \emph{Sharpened upper bounds for the Davenport constant
+$C_{53}$ of $C_n^3$: A machine-verified proof of $C_{53}\le56/17$},
+working paper, 9 December 2026,
+\href{https://doi.org/10.5281/zenodo.25004522}{Zenodo record 25004522}.
+
+\bibitem{Gao}
+W.~Gao, \emph{On Davenport's constant of finite abelian groups with rank three},
+Discrete Math. \textbf{222} (2000), 111--124.
+
+\bibitem{GG}
+W.~Gao and A.~Geroldinger,
+\emph{Zero-sum problems in finite abelian groups. A survey},
+Expo. Math. \textbf{24} (2006), 337--369.
+\href{https://doi.org/10.1016/j.exmath.2006.07.002}{doi:10.1016/j.exmath.2006.07.002}.
+
+\bibitem{GGWZ}
+W.~Gao, A.~Geroldinger, G.~Wang and X.~Zeng,
+\emph{A disproof of the van Emde Boas--Kruyswijk conjecture on the
+Davenport constant}, preprint (2026), \arx{2611.24775v5}.
+
+\bibitem{GHST}
+W.~D. Gao, Q.~H. Hou, W.~A. Schmid and R.~Thangadurai,
+\emph{On short zero-sum subsequences. II},
+Integers \textbf{7} (2007), A21.
+\href{https://doi.org/10.5281/zenodo.8281159}{doi:10.5281/zenodo.8281159}.
+
+\bibitem{HZ}
+D.~Han and H.~Zhang, \emph{On the Erd\H{o}s--Ginzburg--Ziv problem
+for $\ZZ_n^r$}, preprint (2026), \arx{2610.40095v1}.
+
+\bibitem{PW}
+Q.~Peng and P.~Wu, \emph{Exact Erd\H{o}s--Ginzburg--Ziv and short
+zero-sum constants of $\ZZ_p^3$ for $p=7$, $p=11$, and primes
+$p\ge 2^{131}$}, preprint dated 12 December 2026,
+\href{https://zenodo.org/records/25113585/files/egz_zp3_exact.pdf}{Zenodo record 25113585}.
+
+\bibitem{PRT}
+C.~G. Pop, G.~C. Rad and G.~C. \c{T}urca\c{s},
+\emph{Integral zero-sum incidence identities and Davenport constants
+in rank three}, preprint (2026), \arx{2611.20197v1}.
+
+\bibitem{Reiher}
+C.~Reiher, \emph{On Kemnitz' conjecture concerning lattice points in
+the plane}, \arx{1603.06161}.
+
+\bibitem{Union}
+M.~X.~Goemans, \emph{Advanced Combinatorial Optimization},
+\href{https://math.mit.edu/~goemans/18438F09/lec12.pdf}{Lecture 12},
+MIT 18.438, 27 October 2009, notes by C.~Chan.
+
+\end{thebibliography}
+\end{document}

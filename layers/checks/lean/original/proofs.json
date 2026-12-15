@@ -1,0 +1,41 @@
+{
+  "problem": {
+    "givens": [],
+    "keywords": "Davenport constant rank three finite abelian groups zero-sum subsequences",
+    "question": "Prove or disprove the full rank-three Davenport conjecture: for all positive integers 2 ≤ a | b | c, the least length forcing a nonempty zero-sum subsequence in every sequence on C_a ⊕ C_b ⊕ C_c equals a+b+c−2. All entries may repeat. Only distinct positions can be used. Prove both sharp bounds. The Lean goal uses lists of nonnegative integer representatives, congruences for their coordinate sums and positional sublists. Supply a rigorous general reduction or sharp partial theorem if open. Do not assume a restricted method is necessary.",
+    "target": "(∀ a b c : Nat, 2 ≤ a → 0 < b → 0 < c → a ∣ b → b ∣ c → ∀ s : List (Nat × Nat × Nat), s.length = a+b+c-2 → ∃ u : List (Nat × Nat × Nat), u.Sublist s ∧ u ≠ List.nil ∧ (u.map (fun v => v.1)).sum % a = 0 ∧ (u.map (fun v => v.2.1)).sum % b = 0 ∧ (u.map (fun v => v.2.2)).sum % c = 0) ∧ (∀ a b c : Nat, 2 ≤ a → 0 < b → 0 < c → a ∣ b → b ∣ c → ∃ s : List (Nat × Nat × Nat), s.length = a+b+c-3 ∧ ¬ (∃ u : List (Nat × Nat × Nat), u.Sublist s ∧ u ≠ List.nil ∧ (u.map (fun v => v.1)).sum % a = 0 ∧ (u.map (fun v => v.2.1)).sum % b = 0 ∧ (u.map (fun v => v.2.2)).sum % c = 0))",
+    "title": "Rank-three Davenport constant conjecture"
+  },
+  "certificates": {
+    "Fact_3": {
+      "statement": "∀ a b c : Nat, 2 ≤ a → 0 < b → 0 < c → a ∣ b → b ∣ c → ∃ s : List (Nat × Nat × Nat), s.length = a+b+c-3 ∧ ¬ (∃ u : List (Nat × Nat × Nat), u.Sublist s ∧ u ≠ List.nil ∧ (u.map (fun v => v.1)).sum % a = 0 ∧ (u.map (fun v => v.2.1)).sum % b = 0 ∧ (u.map (fun v => v.2.2)).sum % c = 0)",
+      "proof": "intro a b c ha hb hc hab hbc\nlet e₁ : Nat × Nat × Nat := ⟨1,0,0⟩\nlet e₂ : Nat × Nat × Nat := ⟨0,1,0⟩\nlet e₃ : Nat × Nat × Nat := ⟨0,0,1⟩\nlet s := List.replicate (a-1) e₁ ++ List.replicate (b-1) e₂ ++ List.replicate (c-1) e₃\nrefine ⟨s, ?_, ?_⟩\ncase refine_1 =>\n  simp only [s, List.length_append, List.length_replicate]\n  omega\ncase refine_2 =>\n  intro hex\n  obtain ⟨u, hs, hne, h1, h2, h3⟩ := hex\n  have mono : ∀ p q : List Nat, p.Sublist q → p.sum ≤ q.sum := by\n    intro p q h\n    induction h with\n    | slnil => exact Nat.le_refl 0\n    | cons x h ih =>\n      rw [List.sum_cons]\n      omega\n    | cons_cons x h ih =>\n      rw [List.sum_cons, List.sum_cons]\n      omega\n  let x := fun v : Nat × Nat × Nat => v.1\n  let y := fun v : Nat × Nat × Nat => v.2.1\n  let z := fun v : Nat × Nat × Nat => v.2.2\n  have hx := mono _ _ (hs.map x)\n  have hy := mono _ _ (hs.map y)\n  have hz := mono _ _ (hs.map z)\n  simp [x,y,z,s,e₁,e₂,e₃,List.sum_replicate_nat] at hx hy hz\n  have lm : ∀ l : List (Nat × Nat × Nat), (∀ v : Nat × Nat × Nat, v ∈ l → x v + y v + z v = 1) → l.length = (l.map x).sum + (l.map y).sum + (l.map z).sum := by\n    intro l\n    induction l with\n    | nil => intro h <;> rfl\n    | cons v l ih =>\n      intro h\n      have hv := h v List.mem_cons_self\n      have htail := ih (fun w hw => h w (List.mem_cons_of_mem v hw))\n      simp only [List.length_cons, List.map_cons, List.sum_cons]\n      omega\n  have hu : ∀ v : Nat × Nat × Nat, v ∈ u → x v + y v + z v = 1 := by\n    intro v hv\n    have h := hs.subset hv\n    simp only [s,List.mem_append,List.mem_replicate] at h\n    cases h\n    case inl h =>\n      cases h\n      case inl h => rw [h.2] <;> rfl\n      case inr h => rw [h.2] <;> rfl\n    case inr h => rw [h.2] <;> rfl\n  have hlen := lm u hu\n  dsimp only [x,y,z] at hlen\n  rw [Nat.mod_eq_of_lt (by omega)] at h1\n  rw [Nat.mod_eq_of_lt (by omega)] at h2\n  rw [Nat.mod_eq_of_lt (by omega)] at h3\n  apply hne\n  apply List.length_eq_zero_iff.mp\n  omega",
+      "dependencies": [],
+      "used_ids": [],
+      "imports": [
+        "Std"
+      ],
+      "source_sha256": "cb4f562dc9f1b8060cd0ee6e90295083f0b0efab4473a51ed4bed25f6e727b5d",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib_revision": null
+    },
+    "Fact_4": {
+      "statement": "(∀ a b c : Nat, 2 ≤ a → 0 < b → 0 < c → a ∣ b → b ∣ c → ∀ s : List (Nat × Nat × Nat), s.length = a+b+c-2 → ∃ u : List (Nat × Nat × Nat), u.Sublist s ∧ u ≠ List.nil ∧ (u.map (fun v => v.1)).sum % a = 0 ∧ (u.map (fun v => v.2.1)).sum % b = 0 ∧ (u.map (fun v => v.2.2)).sum % c = 0) → (∀ a b c : Nat, 2 ≤ a → 0 < b → 0 < c → a ∣ b → b ∣ c → ∃ s : List (Nat × Nat × Nat), s.length = a+b+c-3 ∧ ¬ (∃ u : List (Nat × Nat × Nat), u.Sublist s ∧ u ≠ List.nil ∧ (u.map (fun v => v.1)).sum % a = 0 ∧ (u.map (fun v => v.2.1)).sum % b = 0 ∧ (u.map (fun v => v.2.2)).sum % c = 0)) → ((∀ a b c : Nat, 2 ≤ a → 0 < b → 0 < c → a ∣ b → b ∣ c → ∀ s : List (Nat × Nat × Nat), s.length = a+b+c-2 → ∃ u : List (Nat × Nat × Nat), u.Sublist s ∧ u ≠ List.nil ∧ (u.map (fun v => v.1)).sum % a = 0 ∧ (u.map (fun v => v.2.1)).sum % b = 0 ∧ (u.map (fun v => v.2.2)).sum % c = 0) ∧ (∀ a b c : Nat, 2 ≤ a → 0 < b → 0 < c → a ∣ b → b ∣ c → ∃ s : List (Nat × Nat × Nat), s.length = a+b+c-3 ∧ ¬ (∃ u : List (Nat × Nat × Nat), u.Sublist s ∧ u ≠ List.nil ∧ (u.map (fun v => v.1)).sum % a = 0 ∧ (u.map (fun v => v.2.1)).sum % b = 0 ∧ (u.map (fun v => v.2.2)).sum % c = 0)))",
+      "proof": "intro a b\nexact ⟨a, b⟩",
+      "dependencies": [],
+      "used_ids": [],
+      "imports": [
+        "Std"
+      ],
+      "source_sha256": "d3d68decb545aa3824790ff52a0b395c2b27a9300454417fbfedefeb8f979e3c",
+      "axioms": [],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib_revision": null
+    }
+  },
+  "status": "paused"
+}

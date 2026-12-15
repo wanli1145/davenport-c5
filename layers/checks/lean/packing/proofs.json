@@ -1,0 +1,29 @@
+{
+  "problem": {
+    "givens": [],
+    "keywords": "Davenport constant rank three",
+    "question": "Verify the two numerical steps of the packing lemma. In the second implication n is the number of remaining positions of A, t the size of T and m the intersection size. The rank constraints and geometric estimates are inputs. No matroid or group theorem is asserted.",
+    "target": "(∀ d n : Nat, n ≤ 205 → d ≤ 10 → 205 - n < 11*(10-d) → d ≤ 9 ∧ 96 + 11*d ≤ n ∧ 22*d ≤ n+3) ∧ (∀ d e f n t m : Nat, 5 ≤ d → d ≤ 9 → e ≤ d → f ≤ 3 → 22*d ≤ n+5 → n ≤ 203 → t ≤ 203 → m ≤ t → n+t ≤ 203+m → (e = 0 → m = 0) → (e = 1 → m ≤ 12) → (0 < e → e < d → m+4 ≤ 22*e) → (f = 0 → t = 0) → (f = 1 → t ≤ 12) → (f = 2 → t ≤ 36) → 21*(d-e)+2*(3-f) ≤ 203-t)",
+    "title": "Numerical matroid union inequalities at p=13"
+  },
+  "certificates": {
+    "Goal": {
+      "statement": "(∀ d n : Nat, n ≤ 205 → d ≤ 10 → 205 - n < 11*(10-d) → d ≤ 9 ∧ 96 + 11*d ≤ n ∧ 22*d ≤ n+3) ∧ (∀ d e f n t m : Nat, 5 ≤ d → d ≤ 9 → e ≤ d → f ≤ 3 → 22*d ≤ n+5 → n ≤ 203 → t ≤ 203 → m ≤ t → n+t ≤ 203+m → (e = 0 → m = 0) → (e = 1 → m ≤ 12) → (0 < e → e < d → m+4 ≤ 22*e) → (f = 0 → t = 0) → (f = 1 → t ≤ 12) → (f = 2 → t ≤ 36) → 21*(d-e)+2*(3-f) ≤ 203-t)",
+      "proof": "constructor\n· intro d n hn hd bad\n  omega\n· intro d e f n t m hd hu he hf hn hn' ht hm hnt zero one small fzero fone ftwo\n  by_cases z : e = 0\n  · have mz := zero z\n    omega\n  · by_cases full : e = d\n    · omega\n    · have mm := small (by omega) (by omega)\n      omega",
+      "dependencies": [],
+      "used_ids": [],
+      "imports": [
+        "Std"
+      ],
+      "source_sha256": "a459476e01574f87fc76054c691ed6c21a09be1c0ed011728fd85c5f9c02f4de",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib_revision": null
+    }
+  },
+  "status": "solved"
+}

@@ -1,0 +1,28 @@
+{
+  "problem": {
+    "givens": [],
+    "keywords": "Davenport constant rank three",
+    "question": "With m=p−1, certify the arithmetic and induction step. For any family P of layer and deficit predicates, if a transfer at rank r can use every nonnegative deficit l satisfying l*(m+1)+r*m+z=k+t for a length t at most r*m+(K+1)*m and slack z≥0, prove that the entire range 0≤k≤K propagates through all layers. This statement contains no claim of a finite-difference construction.",
+    "target": "∀ m r K : Nat, 1 ≤ m → ∀ P : Nat → Nat → Prop, (∀ k : Nat, k ≤ K → P 0 k) → (∀ n k : Nat, (∀ l t z : Nat, t ≤ r*m+(K+1)*m → l*(m+1)+r*m+z = k+t → P n l ∧ l*(m+1)+r*m ≤ k+t) → P (n+1) k) → ∀ n k : Nat, k ≤ K → P n k",
+    "title": "Deficit bound and its iteration along prime-power layers"
+  },
+  "certificates": {
+    "Goal": {
+      "statement": "∀ m r K : Nat, 1 ≤ m → ∀ P : Nat → Nat → Prop, (∀ k : Nat, k ≤ K → P 0 k) → (∀ n k : Nat, (∀ l t z : Nat, t ≤ r*m+(K+1)*m → l*(m+1)+r*m+z = k+t → P n l ∧ l*(m+1)+r*m ≤ k+t) → P (n+1) k) → ∀ n k : Nat, k ≤ K → P n k",
+      "proof": "intro m r K hm P base step n\ninduction n with\n| zero => exact base\n| succ n ih =>\n  intro k hk\n  apply step\n  intro l t z ht he\n  constructor\n  · apply ih\n    apply Nat.le_of_not_gt\n    intro bad\n    have hl : K + 1 ≤ l := by omega\n    have hmul := Nat.mul_le_mul_right (m+1) hl\n    rw [Nat.mul_succ (K+1) m] at hmul\n    omega\n  · omega",
+      "dependencies": [],
+      "used_ids": [],
+      "imports": [
+        "Std"
+      ],
+      "source_sha256": "4d08370c71fd66666d26e5cbe2e7af4a548ff6505e58d67a8235d6aeecf29815",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib_revision": null
+    }
+  },
+  "status": "solved"
+}

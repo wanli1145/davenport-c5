@@ -1,0 +1,8 @@
+{
+  "title": "Deficit bound and its iteration along prime-power layers",
+  "question": "With m=p−1, certify the arithmetic and induction step. For any family P of layer and deficit predicates, if a transfer at rank r can use every nonnegative deficit l satisfying l*(m+1)+r*m+z=k+t for a length t at most r*m+(K+1)*m and slack z≥0, prove that the entire range 0≤k≤K propagates through all layers. This statement contains no claim of a finite-difference construction.",
+  "original_question": "Prove or disprove the full rank-three Davenport conjecture: for all positive integers 2 ≤ a | b | c, the least length forcing a nonempty zero-sum subsequence in every sequence on C_a ⊕ C_b ⊕ C_c equals a+b+c−2. All entries may repeat. Only distinct positions can be used. Prove both sharp bounds. The Lean goal uses lists of nonnegative integer representatives, congruences for their coordinate sums and positional sublists. Supply a rigorous general reduction or sharp partial theorem if open. Do not assume a restricted method is necessary.",
+  "remaining_gap": "Only the numerical recurrence is formalized. The finite-difference transfer, rank-two starting polynomials and any assumptions on group orders still require mathematical proofs. The unrestricted upper bound in rank three remains open here.",
+  "target": "∀ m r K : Nat, 1 ≤ m → ∀ P : Nat → Nat → Prop, (∀ k : Nat, k ≤ K → P 0 k) → (∀ n k : Nat, (∀ l t z : Nat, t ≤ r*m+(K+1)*m → l*(m+1)+r*m+z = k+t → P n l ∧ l*(m+1)+r*m ≤ k+t) → P (n+1) k) → ∀ n k : Nat, k ≤ K → P n k",
+  "keywords": "Davenport constant rank three"
+}
