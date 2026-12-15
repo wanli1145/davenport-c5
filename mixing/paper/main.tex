@@ -1,0 +1,762 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[textwidth=150mm,textheight=228mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mixing selections in a rank-three Davenport problem},pdfauthor={}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\calL}{\mathcal L}
+\raggedbottom
+\begin{document}
+\title{Mixing selections in a rank-three Davenport problem}
+\date{Research draft, 16 December 2026}
+\begin{abstract}
+We give a finite-support reduction for hypothetical zero-sum-free
+lists of length $4p-2$ over $C_p^2\oplus C_{2p}$ with integral
+lifts of total height $O(p)$. If all individual heights are $o(p)$,
+no condition on their directions is needed. One can also freeze
+a sparse set of larger positions whose subset sums lie on a
+bounded number of lines. Mixing selections in a finite lattice
+quotient makes a one-sided rounding argument possible even when
+only two independent multiplicities have room on both sides.
+With only the total height bound we show that failure of finite
+reduction requires infinite sets in convex position on finitely many
+affine planes with specified lattice contacts.
+The general upper bound remains unresolved.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $p$ tend to infinity through odd primes. Work in
+$\FF_p^3\oplus C_2\simeq C_p^2\oplus C_{2p}$.
+A list is \emph{critical} if it has $4p-2$ indexed positions
+and \emph{free} if no nonempty selection sums to zero.
+The three standard generators of the group in invariant factor
+form with multiplicities $p-1,p-1,2p-1$ give a free list one
+shorter. We study the hypothetical failure of the matching upper bound.
+
+An integer column $v$ represents $(v\bmod p,uv\bmod 2)$,
+where the parity row $u$ is common to the list. The coordinates
+and row may be chosen separately for each prime. Write
+$H(v)=\|v\|_1$. Let $F_p$ be a set of frozen positions and
+$\mathcal M_p$ the set of their integral subset sums, including zero.
+
+\begin{theorem}\label{main}
+Suppose a family of free critical lists has such representations with
+\[
+ \sum_i H(v_i)\le Cp,\qquad |F_p|=o(p),\qquad
+              \max_{i\notin F_p}H(v_i)=o(p).
+\]
+Suppose $\mathcal M_p$ is contained in a union of $B$ affine
+lines in $\RR^3$, where $C,B$ are fixed and the lines may depend on $p$.
+Along a subsequence there exist free critical lists, possibly changed,
+with the same frozen positions, coordinates and parity rule, no larger
+total height or maximum unfrozen height, and all but $o(p)$
+positions on a fixed finite set of integer columns.
+\end{theorem}
+
+\begin{cor}\label{diffuse}
+Assume the same free critical family and total height bound as in
+Theorem~\ref{main}. If after freezing at most $J$ positions the
+largest remaining height is $o(p)$, the conclusion holds. The finite set can then have size
+at most $\min(4\cdot5^T,(21T^2-7T+16)/2)$, where
+\[
+              T=2^J(2\lceil C\rceil+1)^3.
+\]
+\end{cor}
+There is no bound here on the coordinates of this set. The hypothesis
+on $\mathcal M_p$ also allows arbitrarily many frozen columns on
+one line through zero together with $J$ arbitrary exceptions.
+We give a further version for approximate lines in Section~\ref{scope}.
+
+The height hypothesis is motivated by the conditional reduction in
+\cite[Theorem 1.1]{H}. No result from that draft is needed for the
+proof here. The direction condition of \cite[Theorem 5.1]{H}
+controls the total distance of large columns from a line.
+For example, put $\lfloor\sqrt p\rfloor$ copies of
+$\lfloor\sqrt p\rfloor e_i$ on each of the three axes and fill the
+remaining places with $e_1$. The numerical hypotheses of
+Corollary~\ref{diffuse} hold with $J=0$ and $C=7$. For any line
+through zero, even after bounded deletions, the total transverse
+distance of the large columns is of order $p$. Indeed the three
+squared distances of the unit vectors sum to two. This comparison
+concerns height conditions only.
+
+\section{Mixing with a prescribed residue}
+Let $L\subset\ZZ^3$ be a full-rank lattice of index $g$.
+Use a common indexed array of columns of maximum height $h$.
+For a selection $A$ denote its integral sum by $s(A)$.
+
+\begin{lemma}\label{mix}
+Given $k$ selections $A_j$ whose sums are congruent modulo $L$,
+weights $\alpha_j\ge0$ summing to one and a real linear form $f$,
+there is a selection $A$ in the same residue class with
+\[
+ E=s(A)-\sum_j\alpha_j s(A_j),\qquad
+ H(E)\le3(k-1)gh,\qquad f(E)\ge0.
+\]
+The sign can be reversed.
+\end{lemma}
+\begin{proof}
+For two selections record the signed changes on their symmetric
+difference, from the first to the second. The changes sum to zero
+in $\ZZ^3/L$. Partition them into zero-sum blocks of at most $g$
+changes each. Among the initial $g+1$ partial sums including the
+empty one, two coincide whenever at least $g$ changes remain.
+If fewer remain, their total is zero.
+
+Write $b_i$ for the integral sum of a block. Starting with all
+$x_i=\alpha_2$, keep $\sum x_i b_i$ fixed in the unit cube.
+While more than three coordinates are fractional, move along a
+linear dependence on those coordinates until one more reaches an
+endpoint. Round each remaining fractional coordinate to the endpoint
+maximizing $x_i f(b_i)$. Each block toggles disjoint positions and
+has height at most $gh$. This proves the two-selection assertion.
+Successively combine the running selection with the next one, using
+normalized partial weights and ignoring zero weights. Each old error
+is multiplied by a number in $[0,1]$, proving both bounds.
+Replace $f$ by $-f$ for the reverse sign.
+\end{proof}
+
+We will also use the following simpler fact. If sums have different
+residues, one may change any selection toward a reference selection
+on at most $g-1$ positions to match its residue. Indeed delete
+zero-sum blocks from their signed differences until fewer than $g$
+remain, then toggle those remaining positions.
+
+\section{Extremality and selections after a change}
+For each prime fix the frozen positions including their integer columns. Among free critical lists
+using the given row, with the maximum unfrozen height bounded by
+the original maximum, minimize total height. Break ties by maximizing
+the sum of squares of the unfrozen multiplicities $n_v$. These
+choices are over finite sets. Pass to a subsequence with $n_v/p$
+convergent to $\lambda_v$ for every $v\in\ZZ^3$. Put
+$S=\{v:\lambda_v>0\}$. The bound $Cp/R$ on the number of columns of
+height greater than $R$ gives $\sum_{v\in S}\lambda_v=4$.
+
+Here are two elementary features of $S$.
+\begin{enumerate}
+\item $S$ spans $\RR^3$. In dimension $r$ over $\FF_p$ any list of
+more than $r(p-1)$ terms contains a nonempty zero sum. Indeed its
+zero-sum indicator on the Boolean cube is the product over coordinates
+of one minus the corresponding sum raised to $p-1$. Its degree
+is at most $r(p-1)$, whereas the indicator of the empty selection
+alone needs full degree, by uniqueness of multilinear interpolation.
+In a free list any nonempty zero sum in the projection to $\FF_p^3$
+has odd tag and no two are disjoint. A projected zero sum of length
+at most $p$ in a critical free list would leave at least $3p-2$
+positions, a contradiction. In any linear plane each nonempty
+projected zero sum is minimal and thus has length at most $2p-1$,
+by deleting a term and applying the dimension-two bound.
+Appending coordinate one to the plane coordinates therefore gives a
+free list in dimension three. Hence a plane contains at most $3p-3$
+positions. Any fixed finite coplanar subset of $S$ stays in a linear
+subspace of dimension at most two modulo $p$ if its real linear span
+has dimension at most two. Such subsets cannot exhaust mass four.
+\item Every line through zero contains at most one member of $S$.
+The zero column is forbidden. Opposite directions would give a
+nonempty bounded integral zero sum. For $v=aD,w=bD$ with integral
+$D$ and $1\le a<b$, replace $a$ copies of $w$ by $a$ of $v$.
+Every choice of up to $n_v+a$ copies of $v$ can be matched by the
+old copies together with either zero or $a$ of the removed $w$,
+since $aw=bv$ and $n_v\ge b-1$ eventually. A positive choice
+stays nonempty. This strictly decreases total height while preserving
+freeness, an impossibility.
+\end{enumerate}
+
+Consider all finitely supported integral changes $d$ on $S$ with
+\begin{equation}\label{aff}
+                 \sum d_v=0,\qquad\sum d_v v=0 .
+\end{equation}
+Each is a valid change of multiplicities for all sufficiently large
+$p$, respecting the height ceiling on individual unfrozen terms.
+If the new list has a nonempty zero sum, its integral sum is $pz$
+with $z\in\ZZ^3$ and $uz=0\bmod 2$. For each fixed $d$, eventually
+$\|z\|_1\le\lceil C\rceil$ by the original height bound, the $O_d(1)$
+change and integrality. Assign each frozen sum to one of the $B$
+covering lines. For Corollary~\ref{diffuse} instead use the chosen
+subset of the at most $J$ labelled positions as its class, keeping
+the number of such positions constant along a subsequence.
+
+For each triple of change, target $z$ and class, pass diagonally to
+a common subsequence. The triple is either eventually absent or has
+one chosen zero sum for every sufficiently large prime of the subsequence.
+In the latter case call the sequence of choices a \emph{witness}.
+Its frozen sum $m_p$ has a limit after division by $p$, and so do
+the unfrozen selected counts at every $v\in S$, with limits $t_v$
+in $[0,\lambda_v]$. All these extractions are countable.
+The same convention applies to further residue extractions below.
+We need only one witness per present triple.
+
+For a nonempty family of witnesses with the same target and class
+call $v\in S$ \emph{variable} if the $t_v$ are neither identically
+zero nor identically $\lambda_v$ over that family. The other two
+possibilities will be called empty and full. A variable column has
+strictly interior average count, on the scale $p$, in some finite
+mixture with positive weights. For finitely many such columns one
+can do this simultaneously by taking the union of the finite samples.
+We use this observation also for weights depending on $p$ with
+positive limits.
+
+\section{How many columns can vary?}\label{rank}
+Fix the target and class. Write the covering line as
+$a_p+\RR b_p$ with $a_p$ the point closest to the origin and
+$\|b_p\|_2=1$. Extract limits of $a_p/p$ and $b_p$ in each used
+class. Write $m_p=a_p+p s_p b_p$ for each witness and $s=\lim s_p$.
+If exactly two distinct limits occur, separate them into two
+groups. In all other cases use the whole class as a single group.
+A class with a fixed frozen selection forms a single group.
+Thus within a group either all frozen sums have the same normalized
+limit or at least three distinct scalar limits occur.
+
+In the latter case, given any fixed finite sample of witnesses
+we may enlarge it by three with strictly ordered limits, calling
+the middle one the anchor. There exist positive weights $\alpha_j(p)$
+on the enlarged sample summing to one, with positive limits, such that
+\begin{equation}\label{anchor}
+             \sum_j\alpha_j(p)m_{j,p}=m_{*,p}
+\end{equation}
+where $*$ denotes the anchor. Indeed assign small fixed positive
+weights to all except the two bracketing witnesses and solve the
+remaining two scalar equations for the weight sum and weighted
+average of $s_p$. The strict inequalities in the limit ensure
+positivity. For a common normalized limit use any positive fixed
+weights and any anchor, with error $o(p)$ in \eqref{anchor}.
+
+\begin{lemma}\label{three}
+In each group the variable columns span at most a plane.
+\end{lemma}
+\begin{proof}
+Otherwise take three independent variable columns as a basis and
+a finite sample with interior averages on all three. Enlarge and
+weight as above. Let $L$ be their integral span and $g$ its index
+in $\ZZ^3$. Write $R_j$ for the selection at all unfrozen positions
+outside the three basis types. Make each $R_j$ a selection on the
+original array by the following convention. Where a selected count
+exceeds $n_v$, reduce it by the smallest positive multiple of $g$
+that makes it fit. The excess is bounded and occurs at finitely
+many fixed types of positive limiting mass, so this is possible
+for large $p$ and changes the sum by $O(1)$ in $L$. At each
+type we may identify the remaining copies with original positions.
+
+Adjust the residues of these selections to that of the corrected
+anchor by at most $g-1$ flips each as in Section 2. This costs
+$o(p)$ in height. Lemma~\ref{mix} with $f=0$ gives one selection
+$R$ with this residue and sum within $o(p)$ of the original weighted
+sum of the $s(R_j)$. Use the anchor's frozen positions. The missing
+sum $pz-m_{*,p}-s(R)$ lies in $L$ by the anchor equation for the
+original witness and the residue convention. Its coordinates in
+the basis are therefore integers. By \eqref{anchor} with at most
+$o(p)$ error they equal the weighted average of the selected
+basis counts up to $o(p)$, since the basis is fixed. All three
+fit with linear room on both sides. This is a nonempty selection
+in the original list with sum $pz$ and the same tag zero,
+a contradiction.
+\end{proof}
+
+We give the two-dimensional step in detail. It is here that the
+direction of the rounding error matters. Take any group with
+variable span a plane $U$, and restrict it to witnesses whose
+changes $d$ are supported in $U$. Fix one column $c\in S\setminus U$.
+Set
+\[
+     L_U=\sum_{v\in S\cap U}\ZZ v,\qquad
+     L=L_U+\ZZ c,\qquad g=[\ZZ^3:L].
+\]
+These choices precede the next subdivision. Choose a finite
+$T_0\subset S\cap U$ generating $L_U$. Indeed two independent
+members already span a lattice of finite index in $U\cap\ZZ^3$,
+so only finitely many more generators are required.
+
+If the normalized frozen sums in this restricted group all have
+the same limit, keep it intact. Otherwise subdivide by the
+eventually constant residue of $m_p$ modulo $L$, after a common
+diagonal extraction. Within each residue class split exactly two
+distinct scalar limits if necessary, as before. The number of
+resulting families is finite.
+
+\begin{lemma}\label{two}
+In each resulting family the variable columns have rank at most one.
+\end{lemma}
+\begin{proof}
+Any variable column is in $U$. Suppose two of them, $a,b$, are
+independent. Take a finite sample with interior averages at $a,b$
+and use the preceding rule for weights and anchor within the family.
+Set $T=T_0\cup\{a,b\}$. Reserve all unfrozen copies of $T$ and
+$c$ for corrections. Write $x_{j,v}$ for the selected counts there
+and $R_j$ for the remaining unfrozen selections. Apply the same
+excess correction to $R_j$ as in Lemma~\ref{three}, now using $g$
+for $L$. Its change belongs to $L_U$ since all modified types
+lie in $U$. Thus the sums
+\[
+                      m_{j,p}+s(R_j)
+\]
+after correction are congruent to $pz$ modulo $L$.
+Let $f$ vanish on $U$ with $f(c)=1$. The count of $c$ was never
+changed by $d$. Its weighted average $\bar x_c$ is in $[0,n_c]$.
+We construct a remaining sum $Y$ in the same residue class with
+\begin{equation}\label{one}
+ E=Y-\sum_j\alpha_j(p)(m_{j,p}+s(R_j)),\qquad H(E)=o(p),
+ \qquad
+ \begin{cases}
+ f(E)\le0&\text{if }\bar x_c\le n_c/2,\\
+ f(E)\ge0&\text{otherwise}.
+ \end{cases}
+\end{equation}
+
+If all normalized frozen sums have the same limit, use the
+two-selection proof of Lemma~\ref{mix} with one extra signed
+change, switching the entire frozen choice between the two selections.
+Its height is $o(p)$, uniformly over the fixed finite sample.
+Each intermediate result still uses one of the sample's frozen
+choices. This gives \eqref{one} by the same bound and choice of sign.
+If there are at least three distinct scalar limits, the $m_{j,p}$
+all have the same residue modulo $L$. Hence so do the $s(R_j)$.
+Apply Lemma~\ref{mix} to the unfrozen selections alone, and add
+the anchor frozen sum. Now \eqref{anchor} holds exactly and gives
+\eqref{one} again. No arbitrary residue flips were used in either case.
+
+The desired count $q=f(pz-Y)$ is an integer since $pz-Y\in L$,
+and equals $\bar x_c-f(E)$ since the excess corrections were in $U$.
+It is admissible by the sign in \eqref{one} and
+$|f(E)|=o(p)<n_c/2$ eventually.
+The remaining sum $D=pz-Y-qc$ lies in $L_U$ and satisfies
+\[
+              D=\sum_{v\in T}\bar x_v v+o(p),
+       \qquad \bar x_v=\sum_j\alpha_j(p)x_{j,v}.
+\]
+Round the averaged counts on $T\setminus\{a,b\}$ to admissible
+integers, clipping bounded excesses. Adjust them a bounded amount
+so that their sum of columns is $D$ modulo $\ZZ a+\ZZ b$.
+Indeed their images generate the finite quotient
+$L_U/(\ZZ a+\ZZ b)$. For each generator at least one direction
+of count change has linear room. In that direction a complete
+period realizes every multiple of its image, so all required
+corrections can be made simultaneously. The remaining coordinates
+in $a,b$ are now integers within $o(p)$ of their averages. Both
+have linear room and give a nonempty selection. This contradicts
+freeness as in Lemma~\ref{three}.
+\end{proof}
+
+\section{Finishing the reduction}\label{end}
+For clarity we first give the qualitative argument and then count
+the signs more carefully. For every fixed target and first group,
+record the empty, full or variable status of a column. In the
+rank-two case also record these statuses for the restricted families
+in Lemma~\ref{two}. This is a finite string. If a first group has
+variable span of dimension at most one, at most one column is
+variable there by Section 3. The same holds in each restricted
+family by Lemma~\ref{two}.
+
+If five columns share a string there is a nonzero integral
+affine dependence $d$ on them, as in \eqref{aff}. Both signs
+preserve freeness for all sufficiently large primes in our
+subsequence. Indeed a contrary witness belongs to a first group.
+If the five columns are variable there, their span lies in its
+variable plane and the change qualifies for the corresponding
+restricted family. In that family they cannot all be variable.
+Thus in every case the five are all empty or all full for this
+witness. If empty, the selected counts on them are $o(p)$ and
+fit the original list. If full, keep their $o(p)$ omitted counts
+in the original list. This preserves the selected length and
+integral sum by \eqref{aff}, hence preserves nonemptiness and tag.
+Both cases contradict freeness.
+
+One sign decreases the height unless both preserve it. In the
+latter case the average of the two new sums of squares exceeds the
+original by $\sum d_v^2$. This contradicts extremality, proving
+finiteness of $S$. Since $\sum_{v\in S}\lambda_v=4$, only $o(p)$
+terms are outside $S$. This proves Theorem~\ref{main}.
+For a fixed frozen subset no residue subdivision or scalar split
+is needed and at most five statuses per target and subset suffice
+(empty, full, or variable with one of three further statuses,
+using one default in the absence of a restricted family).
+This proves the exponential bound in Corollary~\ref{diffuse}.
+
+\section{A polynomial support bound for bounded frozen sets}\label{poly}
+In Corollary~\ref{diffuse} put
+$T=2^J(2\lceil C\rceil+1)^3$. We prove the sharper alternative
+\begin{equation}\label{polybound}
+                       |S|\le (21T^2-7T+16)/2 .
+\end{equation}
+By the preceding proof we may work with the finite set $S$.
+For each nonempty witness family at a fixed target and fixed frozen
+selection, associate to a witness the point
+\[
+              y=\sum_{v\in S}t_v v\quad\text{in}\quad
+              Z=\sum_{v\in S}[0,\lambda_v]v .
+\]
+The sums here use only the types of positive limiting mass. Other
+positions may contribute a nonvanishing normalized sum.
+
+\begin{lemma}\label{face}
+All these points for one family lie in a common proper supporting
+face of $Z$. Let $U$ be the kernel plane of a corresponding
+supporting form, oriented to be maximized. If $S\cap U$ spans $U$,
+restrict to witnesses with $d$ supported in $U$.
+For that restricted family, if nonempty, the points
+$\sum_{v\in S\cap U}t_v v$ lie on a common proper supporting
+face of $\sum_{v\in S\cap U}[0,\lambda_v]v$ in $U$.
+\end{lemma}
+\begin{proof}
+These zonotopes are polytopes. If there is no such supporting
+face, choose one witness missing each facet. The average of the
+finite sample is interior in the indicated space. An interior
+point admits a representation with all counts strictly between
+the endpoints. Indeed the center has such a representation, and
+one may extend the segment from the center slightly past the
+point and interpolate, treating the center itself directly.
+
+In dimension three reserve all unfrozen positions of $S$ and
+work modulo $L_S=\sum_{v\in S}\ZZ v$. The remaining selections
+on the common array have equal residues since their target and
+frozen selection are fixed. Mix by Lemma~\ref{mix}. The residual
+target lies in $L_S$ and divided by $p$ tends to the interior
+average. Use its strictly interior representation, scaled by $p$,
+and adjust on three independent columns by $o(p)$ to hit the
+residual target exactly over the reals. Rounding down leaves a
+bounded error in $L_S$. Each of the finitely many possible errors
+has a fixed integral expression on $S$, which fits because all
+counts have linear room. This contradicts freeness.
+
+In dimension two reserve all unfrozen positions of $S\cap U$
+and one type $c\in S\setminus U$ as in Lemma~\ref{two}.
+The changes are confined to the reserved plane types.
+The common frozen selection requires no scalar or residue split.
+Mix the remaining selections with the sign of \eqref{one}
+modulo $L_U+\ZZ c$, and correct the $c$ count exactly as there.
+The residual target lies in $L_U$ and its normalized limit is
+the planar average. Its strictly interior representation rounds
+and corrects as in dimension three using two independent columns.
+This is again impossible.
+\end{proof}
+
+For each family choose one primary plane as in Lemma~\ref{face}.
+Every column strictly on the positive side is full in all its
+witnesses and every column strictly on the negative side is empty.
+When a change is supported on the plane its restricted family
+has the analogous signs within that plane, separated by one line
+through zero. If the restricted family is empty, choose an arbitrary
+line. If $S\cap U$ has rank less than two there is at most one
+column in the plane, so no further separation is required.
+
+Let $m\le T$ count the families, with $k$ distinct primary
+planes. If $m=0$, any five columns admit a change of both signs
+with no witnesses, giving $|S|\le4$. Otherwise $k$ central
+planes have at most $k(k-1)+2$ open three-dimensional regions.
+The first produces two, and the $j$th for $j\ge2$ adds at most
+$2(j-1)$ by the lines cut on it. Within each open region at most
+four columns occur by the argument of Section~\ref{end}.
+
+On a primary plane repeated $r$ times, draw the intersections
+with all other distinct primary planes and its at most $r$ secondary
+lines. The complement in the plane has at most $2(k-1+r)$ sectors,
+each containing at most three columns by the same argument.
+Any four in the plane are affinely dependent and every relevant
+primary or secondary sign is fixed on the sector. If the plane
+types have rank below two the count is immediate. The lines
+themselves carry at most $\binom k2+m$ columns in total by
+Section 3, counting each primary intersection only once. Thus
+\[
+ |S|\le 4(k(k-1)+2)+6k(k-1)+6m+\binom k2+m
+        =\tfrac{21}2 k(k-1)+7m+8 ,
+\]
+proving \eqref{polybound}.
+
+\section{Extensions and limits}\label{scope}
+There is an approximate-line version. For each of $B$ classes
+one may instead have
+\[
+        m_p=a_p+p s_p b_p+o(p)
+\]
+uniformly over the frozen sums assigned to it, with $a_p/p$ and
+$s_p$ bounded, unit $b_p\to b$, and $b$ contained in no plane
+spanned by two independent integer vectors. Exact lines and
+these approximate lines may coexist. Indeed Lemma~\ref{three}
+uses only an $o(p)$ error. In the case of three distinct scalar
+limits in Lemma~\ref{two}, choose the same fixed-residue sample.
+Since $f(b)\ne0$, the normalized $f(m_p)$ at the anchor is
+strictly bracketed in the limit. Solve for positive weights with
+positive limits matching this one coordinate exactly. The affine
+formula then gives \eqref{anchor} up to $o(p)$ with zero $f$-error.
+This is enough in \eqref{one}, and the common-limit case is unchanged.
+
+A total height bound alone allows unboundedly many individual
+columns of linear size on different scales. For instance take
+$\lfloor p/2^k\rfloor e_i$ for $i=1,2$ and
+$1\le k\le\lfloor\log_2 p\rfloor$, filling the remaining positions
+with $e_1$. For every fixed $r$ the first $r$ scales on both axes
+must eventually be frozen to leave maximum height $o(p)$.
+Their subset sums contain a grid with at least $r+1$ points on
+each side by taking prefixes independently. No fixed number of
+lines covers all such grids, since a line meets an $n$ by $n$
+grid in at most $n$ points. The same obstruction applies to
+uniform $o(p)$ errors by passing to the limit with fixed $r$.
+This is a numerical example only. The proof does not show that
+such a tail is possible in a free list. It also does not rule out
+the remaining finite supports, with their $o(p)$ exceptional terms.
+
+
+\section{A necessary configuration without a tail assumption}\label{free}
+We now drop all restrictions on directions and individual heights.
+A \emph{finite reduction} means existence, on a subsequence of the
+given primes, of free critical lists with the same parity rule,
+total height $O(p)$ and all but $o(p)$ positions on a fixed finite
+set. The implicit constant may change. No frozen terms are prescribed.
+
+\begin{theorem}\label{obstruction}
+Assume only free critical lists with the common parity rule per
+list and total height at most $Cp$. Pass to a subsequence with
+fixed row $u$. Suppose no finite reduction exists. For each prime
+choose free critical lists with this row and height bound minimizing
+$\sum_i\|v_i\|_2^2$. Pass to multiplicity limits as in Section 3
+with no frozen positions. Then $S$ is infinite, spans three
+dimensions and every point is an extreme point of
+$\operatorname{conv}S$. Apart from a finite set, $S$ is covered
+by finitely many rational affine planes $f=1$. For each plane
+in this cover, $\dim\operatorname{span}(S\cap\ker f)=2$ and
+there is a $y\in Z_S\cap A_S$ with $uy=0\bmod2$ and
+\begin{equation}\label{contact}
+   f(y)=\sum_{v\in S}\lambda_v\max(0,f(v))>0,\qquad
+   A_S=\sum_{v\in S}\ZZ v,\quad Z_S=\sum_{v\in S}[0,\lambda_v]v .
+\end{equation}
+In particular each such positive supporting value is rational.
+\end{theorem}
+
+\begin{proof}
+Tightness gives mass four and $\sum\lambda_v H(v)\le C$ by
+finite truncation. Section 3 gives rank three. If $S$ is finite
+we already have a finite reduction. If $c\in S$ is a convex
+combination of finitely many other members, use rational weights
+by solving on an affinely independent subset. Thus $qc$ equals
+the sum of $q$ other columns, repetitions allowed. Replace them
+by $q$ new copies of $c$. The original stock of $c$ is eventually
+at least $q-1$. Any selection can therefore use either zero or
+all of the new copies, with the same count of $c$ after reindexing.
+It lifts to the old list. Total height does not increase and the
+sum of squared Euclidean norms decreases strictly. This proves
+extremality of each point. In particular any affine line meets
+$S$ in at most two points.
+
+\subsection*{Boundary conditions sufficient for strict rounding}
+For $T\subseteq S$ use $A_T,Z_T$ as in \eqref{contact} and
+$L_T=\{y\in A_T:uy=0\bmod2\}$. The interval sums are compact
+by absolute uniform convergence. No nontrivial finite nonnegative
+combination of members of $S$ can be zero. After normalizing to
+coefficient sum one, a rational combination and clearing
+denominators would give a forbidden selection.
+
+For nonempty $T$, no point of $L_T$ lies in the relative interior
+of $Z_T$. Otherwise a finite subset of $T$ already has this point
+in the relative interior of its interval sum in $\operatorname{span}T$.
+Indeed take a small enclosing simplex around the point in $Z_T$
+and truncate the representations of its vertices, keeping the
+point strictly inside. Include generators for $A_T$, a subgroup
+of $\ZZ^3$ and hence finitely generated. As in the proof of
+Lemma~\ref{face}, represent the point with every count strictly
+interior. After scaling by $p$, round and correct the bounded error
+in $A_T$. This gives a nonempty zero sum in the chosen free lists.
+
+Build a finite tree starting at $T=S$. At a nonempty node $T$
+consider every nonzero $y\in L_T$ with $H(y)\le C+2$. For each
+$y\notin Z_T$ record its positive distance from $Z_T$. For each
+$y\in Z_T$ choose a nonzero supporting form $\phi$ on
+$\operatorname{span}T$ with
+\[
+             \phi(y)=\sum_{v\in T}\lambda_v\max(0,\phi(v)).
+\]
+For this contact add the child $T\cap\ker\phi$. Rank decreases.
+Partition $S$ into finitely many classes according to membership
+in the nodes and signs of the chosen forms within their nodes,
+refining by coordinate signs.
+
+Suppose nonnegative finitely supported weights $\beta_v$ on $S$
+have mass greater than four and $\sum\beta_v H(v)\le C+2$.
+Suppose also that every recorded exterior point stays outside
+the corresponding interval sum with weights $\beta$, and at each
+recorded contact
+\begin{equation}\label{ineq}
+             \sum_{v\in T}\beta_v\max(0,\phi(v))\le\phi(y).
+\end{equation}
+Here one may replace the forms by perturbed forms preserving all
+signs on the finite positive support, including zero signs.
+Use $\lceil p\beta_v\rceil-1$ copies at each positive weight.
+With $N$ positive weights the total length is at least
+$p\sum_v\beta_v-N$, enough for large $p$.
+A zero sum must have integral sum $py$ with $y\ne0$ by the
+nonnegative combination observation. At any node containing
+its columns, $py\in A_T$ implies $y\in A_T$ for large primes,
+since the saturation index is finite and the tree fixed.
+Thus $y\in L_T$, and the sum divided by $p$ places it in the
+new interval sum, excluding recorded exterior points.
+Using any positive-sign term gives strict inequality against
+$\phi(y)$ by \eqref{ineq} and rounding strictly down.
+Without such a term, equality forces every used term into the
+zero set, so descend to the child. This is impossible. Truncate
+the resulting free list to critical length, giving a finite reduction.
+
+\subsection*{Changing the mass}
+First replace $\lambda$ by finite weights preserving each class's
+mass and vector sum, retaining any prescribed finite set of weights,
+with arbitrarily small error in $\sum_v H(v)|\beta_v-\lambda_v|$.
+Retain a long finite prefix and replace the tail in each class by
+its mass times a finite convex representation of its barycenter.
+An integrable average on a countable set of positive weights is
+in the convex hull. It lies in the closed convex hull, and any
+proper relative supporting hyperplane at the average would force
+all points onto it. At relative interior a small enclosing simplex
+can be approximated by points in the convex hull. Coordinate signs
+preserve each tail's first height moment, bounding the error by
+twice its old moment. Contact equalities persist. Recorded exterior
+points stay exterior for small error since this error bounds the
+Hausdorff change of each interval sum.
+
+If the affine span of a class contains zero, choose finitely
+supported real coefficients on that class of sum one with vector
+sum zero. Retain the weights there and add a sufficiently small
+positive multiple of those coefficients. Every contact sum is
+unchanged by the common signs. The exterior conditions and height
+bound persist, giving a finite reduction. Hence all classes have
+affine dimension at most two and none has affine span containing
+zero. Each infinite class $B$ therefore spans a rational affine
+plane $f=1$. It spans three dimensions linearly, so it occurs
+only at the root.
+
+\subsection*{Why a two-dimensional zero layer is necessary}
+Choose $s_i\in B$ with $\|s_i\|_2\to\infty$ and
+$s_i/\|s_i\|_2\to r\in\ker f$. Consider all root contact forms
+positive on $B$. For each, $\phi(r)\ge0$. Write
+$W_\phi=\operatorname{span}(S\cap\ker\phi)$.
+Suppose none is a positive multiple of $f$ with $\dim W_\phi=2$.
+After finite replacement preserving three independent members of
+$B$, we can perturb the forms so that some $v\in\ker f$ has
+strictly positive value under every one of these forms.
+
+Indeed whenever $\phi(r)=0$ and $r\notin W_\phi$, tilt $\phi$
+slightly, preserving its vanishing on $W_\phi$, to make
+$\phi(r)>0$. Such tilts preserve the signs on the finite support
+and the contact equality. The difference of $y$ and the original
+full positive contribution lies in $W_\phi$ by a representation
+of $y$ in $Z_S$, and this contribution is unchanged by finite
+replacement. If the line of $r$ is irrational and $r\in W_\phi$,
+then $W_\phi$ must be the rational plane $\ker f$ since two
+distinct rational planes intersect in a rational line. This would
+be the excluded contact. In the irrational case take $v=r$.
+
+If the line of $r$ is rational, choose a rational transverse
+$t\in\ker f$ so that along a further subsequence the coefficient
+of $t$ in $s_i-s_1$ in the basis $(r,t)$ tends to positive
+infinity. This is possible up to changing sign, since this
+coefficient is discrete on integral differences and each level
+has at most two points. Thus every remaining form with $\phi(r)=0$
+has $\phi(t)\ge0$. In case of equality $W_\phi$ is just the
+line of $r$ under our supposition, so tilt to make $\phi(t)>0$
+keeping $\phi(r)=0$. Take $v=r+\delta t$ for sufficiently small
+$\delta>0$. There are only finitely many forms.
+
+Finally vary the three retained independent weights on $B$ so
+that the change of vector sum is $\epsilon(s_1-Mv)$ with $M$
+fixed large and $\epsilon>0$ sufficiently small. The mass grows
+by $\epsilon$ upon applying $f$. Every positive contact on $B$
+has its left side in \eqref{ineq} decreased, all other constraints
+are unchanged or have slack, and weights stay nonnegative.
+This gives a finite reduction, the final contradiction. Thus the
+excluded contact must occur and gives \eqref{contact}.
+\end{proof}
+
+Theorem~\ref{obstruction} concerns a new extremizer. It neither
+asserts that such planes occur nor identifies their number
+effectively. The strict rounding argument uses mass strictly above
+four. At mass four even a fixed finite support may lose more
+than two positions.
+
+\begin{cor}\label{budget}
+Use the distinct planes $f_j=1$ from the proof of
+Theorem~\ref{obstruction}, keeping just one class $B_j$ per
+plane. For each $w\in S$,
+\[
+                 \sum_j\max(0,f_j(w))\le1 .
+\]
+Consequently $f_i\le0$ on the members of $S$ on a different
+plane $f_j=1$, and the contact values satisfy
+$\sum_j f_j(y_j)\le4$.
+Every linear plane contains only finitely many points of $S$.
+\end{cor}
+\begin{proof}
+The last assertion follows at once by intersection with the
+finite affine cover and the bound of two points per affine line.
+
+First $f_j(w)\le1$ separately. Retain $w$ and three independent
+columns in $B_j$ in the finite replacement of Section 8.
+In units of a small $\epsilon$, remove one unit of weight at $w$
+and change the three weights to add vector sum $w$. This adds
+mass $f_j(w)$ at a cost of one. On a root contact positive on
+$B_j$ the change in the left side of \eqref{ineq} in these units
+is $\phi(w)-\max(0,\phi(w))\le0$. All other contacts can only
+decrease or stay fixed. Thus a strict excess would give a finite
+reduction. In particular distinct planes cannot have positively
+proportional forms, by testing each on the other. Moreover
+$f_i$ cannot be positive on all of $B_j$ for $i\ne j$.
+Otherwise rationality and the bound by one give only finitely
+many values on $B_j$. Each value cuts a line on $f_j=1$ unless
+the forms are proportional, and negative proportionality cannot
+give positive values. In fact $f_i$ is a positive multiple of
+a recorded form, hence has constant sign on $B_j$. This sign
+must be negative since $B_j$ spans three dimensions.
+
+Now fix $w$ and list the planes with $f_j(w)>0$ in any order.
+Retain $w$ and three independent columns of each listed class.
+Assign each root contact positive on at least one listed class to
+the first such class. If its form is a positive multiple of the
+assigned $f_j$, call it fixed. Such a contact is positive on
+no other listed class by the preceding paragraph.
+
+For each listed class use the direction argument in the proof of
+Theorem~\ref{obstruction} on just its assigned nonfixed contacts.
+It gives a $v_j\in\ker f_j$ strictly positive under every one
+of those forms after permissible tilts. If there are none, take
+$v_j=0$. These tilts cause no conflicts, since each contact is
+assigned once and signs on the entire finite support are
+unchanged. In units of $\epsilon$ subtract one at $w$ and on
+each listed class add vector sum $w-M_jv_j$ by changing its
+three retained weights. The net mass change in these units is
+$\sum_j\max(0,f_j(w))-1$.
+
+For a root contact let $I$ be the listed indices on which it
+was originally positive. With $\psi$ its final form, the left
+side of \eqref{ineq} changes, in the same units, by
+\[
+       -\max(0,\psi(w))+\sum_{i\in I}(\psi(w)-M_i\psi(v_i)).
+\]
+Choose the $M_j$ in reverse order of assignment. In every
+nonfixed constraint assigned to $j$ the contribution
+$\psi(w)-M_j\psi(v_j)$ can be made arbitrarily negative,
+later contributions have already been specified, and earlier
+ones vanish because the form was not positive on the earlier
+classes. A fixed constraint sees just $\phi(w)$ from its own
+class, canceled by the subtraction at $w$. Unassigned and lower
+constraints do not increase. The choices are finite, so a small
+enough $\epsilon$ preserves positive weights, the exterior
+conditions and the height allowance. A positive mass change is
+impossible by the strict rounding argument. Summing the proved
+inequality with weights $\lambda_w$ gives the contact bound.
+\end{proof}
+
+\section*{Verification}
+This unsigned research draft was developed with substantial AI
+assistance. The accompanying Lean check addresses only the final
+one-sided interval estimate. The lattice argument and the limiting
+arguments here are written proofs requiring independent mathematical
+review. No claim of priority or proof of the general conjecture is made.
+\begin{thebibliography}{9}
+\bibitem{H} \emph{Total height in a rank-three Davenport problem},
+local research draft, 16 December 2026.
+\end{thebibliography}
+\end{document}

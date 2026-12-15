@@ -1,4 +1,21 @@
-# Finite differences and Davenport constants in rank three
+# Mixing selections in a rank-three Davenport problem
+
+**Research draft v4.0.0** · Deposited by [@wanli1145](https://github.com/wanli1145) · [Release and checksums](https://github.com/wanli1145/davenport-c5/releases/tag/v4.0.0)
+
+[English paper, 10 pages](mixing/paper/main.pdf) · [LaTeX](mixing/paper/main.tex) · [Verification guide](mixing/README.txt) · [Standalone package](https://github.com/wanli1145/davenport-c5/releases/download/v4.0.0/Davenport-mixing-standalone-draft.zip)
+
+For odd primes $p$ tending to infinity, this draft studies hypothetical zero-sum-free sequences of length $4p-2$ over $C_p^2\oplus C_{2p}$. It assumes integer lifts with a common parity rule and total height $O(p)$.
+
+- **Finite support up to $o(p)$ exceptions.** If the largest height outside a bounded number of positions is $o(p)$, Corollary 1.2 allows the remaining columns to point in arbitrary directions. Along a subsequence one can choose new counterexamples with all but $o(p)$ positions in a fixed finite set. Theorem 1.1 treats a larger set of reserved positions under a condition on their subset sums.
+- **Geometry of a possible obstruction.** With only the common parity rule and total height bound, Theorem 8.1 describes the limiting support of an extremal family if the finite reduction fails. Apart from finitely many points, this support lies on finitely many rational affine planes $f_j=1$. Corollary 8.2 gives $\sum_j\max(0,f_j(v))\le 1$ for every point $v$ of that support.
+
+**The upper bound for this family and the general rank-three conjecture remain open in this work.** The Python tests check finite examples. The Lean file verifies one interval estimate in Lemma 4.2. Generative AI contributed substantially to the arguments, code and writing. Independent human verification, peer review and a systematic priority check are pending. No paper authors have been assigned.
+
+本版为未投稿的 AI 辅助研究草稿，给出带条件的有限支撑归约及归约失败时的必要条件。尚未解决该素数族或一般秩三 Davenport 猜想。仅标注 GitHub 发布账号，暂不列论文作者。
+
+---
+
+## Earlier paper · Finite differences and Davenport constants in rank three
 
 **Research draft v3.0.0** · Deposited by [@wanli1145](https://github.com/wanli1145) · [Release and checksums](https://github.com/wanli1145/davenport-c5/releases/tag/v3.0.0)
 
